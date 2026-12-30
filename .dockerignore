@@ -1,0 +1,6 @@
+.git
+.vs
+.vscode
+**/*.suo
+**/*.user
+**/obj/

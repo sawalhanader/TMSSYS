@@ -1,0 +1,77 @@
+name: Build and publish Windows container
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    env:
+      DOCKERHUB_REPOSITORY: ${{ vars.DOCKERHUB_REPOSITORY }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      SHOULD_PUSH: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate Windows Docker engine and image destination
+        shell: pwsh
+        run: |
+          if ($env:DOCKERHUB_REPOSITORY -notmatch '^[a-z0-9]+(?:[._-][a-z0-9]+)*/[a-z0-9]+(?:[._-][a-z0-9]+)*$') {
+            throw 'Set the DOCKERHUB_REPOSITORY Actions variable to the full Docker Hub image name, such as username/tmssys.'
+          }
+
+          $osType = (docker info --format '{{.OSType}}').Trim()
+          if ($LASTEXITCODE -ne 0 -or $osType -ne 'windows') {
+            throw "A Windows Docker engine is required to build this image. Docker reported OSType='$osType'."
+          }
+
+      - name: Log in to Docker Hub
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and publish image
+        shell: pwsh
+        run: |
+          $image = $env:DOCKERHUB_REPOSITORY
+          $refTag = ($env:GITHUB_REF_NAME -replace '[^a-zA-Z0-9_.-]', '-').Trim('._-')
+          if ([string]::IsNullOrWhiteSpace($refTag)) {
+            $refTag = 'ref'
+          }
+          if ($refTag.Length -gt 120) {
+            $refTag = $refTag.Substring(0, 120)
+          }
+          $shaTag = "sha-$($env:GITHUB_SHA.Substring(0, 12))"
+          $tags = @("$image`:$refTag", "$image`:$shaTag")
+
+          if ($env:GITHUB_REF -eq "refs/heads/$env:DEFAULT_BRANCH") {
+            $tags += "$image`:latest"
+          }
+
+          $buildArgs = @('build', '--pull')
+          foreach ($tag in $tags) {
+            $buildArgs += @('--tag', $tag)
+          }
+          $buildArgs += '.'
+
+          & docker @buildArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw 'docker build failed.'
+          }
+
+          if ($env:SHOULD_PUSH -eq 'true') {
+            foreach ($tag in $tags) {
+              & docker push $tag
+              if ($LASTEXITCODE -ne 0) {
+                throw "docker push failed for $tag."
+              }
+            }
+          }
