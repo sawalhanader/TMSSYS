@@ -1,9 +1,11 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="MovementOrder.aspx.vb" Inherits="MovementOrder" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="MovementOrder.aspx.vb" Inherits="MovementOrder" %>
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head id="Head1" runat="server">
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Movement Order - Home</title>
+    <link rel="stylesheet" href="css/tms-unified.css" />
 
     <style>
        body {
@@ -210,7 +212,18 @@ arrow.classList.toggle('rotate');
 function loadPage(page){
 document.getElementById('contentFrame').src = page;
 }
+
+function markEmbeddedContentFrame(frame){
+try{
+if(frame.contentDocument&&frame.contentDocument.body){
+frame.contentDocument.body.classList.add('tms-embedded-tab');
+}
+}catch(error){
+if(window.console)console.warn('Unable to apply embedded page styling:',error);
+}
+}
     </script>
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -248,8 +261,6 @@ document.getElementById('contentFrame').src = page;
             <asp:Panel ID="pnlReadReport" runat="server" Visible="false">
 <button type="button" onclick="loadPage('Order_dashboard.aspx')">تقرير إجمالي</button>    <br />          
     <button type="button"   onclick="loadPage('AnnouncementReadReport.aspx')">تقرير تأكيد قراءة التعاميم    </button><br />
-     <button type="button"   onclick="loadPage('UserActivityLog.aspx')">سجل المستخدم </button><br />
-       <button type="button"   onclick="loadPage('DriverBusManagement.aspx')"> إدارة السائقين و الحافلات  </button><br />
 
     </asp:Panel>
         </div>
@@ -266,7 +277,8 @@ document.getElementById('contentFrame').src = page;
     <main class="content">
         <iframe id="contentFrame"
                 src="order.aspx"
-                class="content-frame"></iframe>
+                class="content-frame"
+                onload="markEmbeddedContentFrame(this);"></iframe>
     </main>
 
 </div>

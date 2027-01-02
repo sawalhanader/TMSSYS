@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false"
+<%@ Page Language="VB" AutoEventWireup="false"
     CodeFile="LinkBusToDriver.aspx.vb"
     Inherits="LinkBusToDriver" %>
 
@@ -8,6 +8,7 @@
     <title>Link Bus to Driver</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style type="text/css">
         html,
@@ -547,6 +548,8 @@
             }
         }
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -556,9 +559,9 @@
 
     <div class="page-shell">
 
-        <div class="page-header">
+        <div class="page-header tms-page-actions">
             <div class="header-top">
-                <div class="title-block">
+                <div class="title-block tms-hide-tab-header">
                     <div class="page-title">Link Bus to Driver</div>
                     <div class="page-subtitle">
                         Enter the last three digits of the bus number to assign it to a driver.

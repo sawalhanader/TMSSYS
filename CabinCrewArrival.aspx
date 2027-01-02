@@ -1,5 +1,5 @@
-﻿<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="CabinCrewArrival.aspx.vb" Inherits="CabinCrewArrival" %>
-<!DOCTYPE html><html><head runat="server"><title>Cabin Crew Arrival</title>
+<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="CabinCrewArrival.aspx.vb" Inherits="CabinCrewArrival" %>
+<!DOCTYPE html><html><head runat="server"><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Cabin Crew Arrival</title>
 <style>
 :root{--navy:#142d49;--blue:#244d74;--accent:#c92136;--border:#d9e3ed;--muted:#62768c}
 *{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:#203247;margin:0;background:#f3f6fa}
@@ -51,7 +51,9 @@
 .roster-grid tr.no-dropoff-required{background:#edf0f3!important;color:#576574}
 .roster-grid tr.no-dropoff-required td{background:#edf0f3!important}
 .roster-grid tr.no-dropoff-required input[type=text]{background:#e0e4e9!important;color:#53606b!important}
-</style></head><body><form id="form1" runat="server"><header class="page-header"><div><h2>Cabin Crew Arrival Schedule</h2><p>Flight arrivals, crew drop-off and transportation assignments</p></div><div class="header-tag">TRANSPORTATION MANAGEMENT SYSTEM</div></header><main class="workspace">
+</style><link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
+</head><body><form id="form1" runat="server"><header class="page-header tms-hide-tab-header"><div><h2>Cabin Crew Arrival Schedule</h2><p>Flight arrivals, crew drop-off and transportation assignments</p></div><div class="header-tag">TRANSPORTATION MANAGEMENT SYSTEM</div></header><main class="workspace">
 <div class="arrival-tabs" role="tablist" aria-label="Arrival views">
 <button type="button" id="rosterTab" class="arrival-tab active" onclick="switchArrivalView('roster')">Crew Arrival Roster</button>
 <button type="button" id="adjTab" class="arrival-tab" onclick="switchArrivalView('adj')">ADJ Live Flights (Trial)</button>

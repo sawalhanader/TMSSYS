@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -74,11 +74,11 @@ Partial Public Class UserManagement
             "CASE WHEN ISNULL(per,0)=3 THEN 'Always' WHEN ISNULL(SpeedAlarmAccess,0)=1 THEN 'Granted' ELSE '-' END AS SpeedAlarmAccessText," &
             "CASE WHEN ISNULL(per,0)=3 THEN 'Always' WHEN ISNULL(SpeedAlarmSettingsAccess,0)=1 THEN 'Granted' ELSE '-' END AS SpeedAlarmSettingsAccessText," &
             "CASE WHEN ISNULL(per,0)=3 THEN 'Always' WHEN ISNULL(BusDriverManagementAccess,0)=1 THEN 'Granted' ELSE '-' END AS BusDriverManagementAccessText," &
-            "CASE ISNULL(per,0) WHEN 2 THEN 'Control Room Officer' WHEN 5 THEN 'Super Control Room' WHEN 3 THEN 'Admin' WHEN 4 THEN 'Transportation Officer' ELSE 'Unknown' END AS PermissionName " &
+            "CASE ISNULL(per,0) WHEN 2 THEN 'Control Room Officer' WHEN 5 THEN 'Super Control Room' WHEN 3 THEN 'Admin' WHEN 4 THEN 'Transportation Officer' WHEN 6 THEN 'Mobile Driver' ELSE 'Unknown' END AS PermissionName " &
             "FROM dbo.userr "
         Dim roleFilter As Integer = 0
         Dim hasRoleFilter As Boolean = Integer.TryParse(ddlUserTypeFilter.SelectedValue, roleFilter)
-        If hasRoleFilter AndAlso roleFilter <> 2 AndAlso roleFilter <> 3 AndAlso roleFilter <> 4 AndAlso roleFilter <> 5 Then
+        If hasRoleFilter AndAlso roleFilter <> 2 AndAlso roleFilter <> 3 AndAlso roleFilter <> 4 AndAlso roleFilter <> 5 AndAlso roleFilter <> 6 Then
             hasRoleFilter = False
         End If
         Dim filters As New System.Collections.Generic.List(Of String)()
@@ -128,6 +128,7 @@ Partial Public Class UserManagement
 
     Private Function ReadGrants(ByVal permissionValue As Integer) As UserGrants
         Dim g As New UserGrants()
+        If permissionValue = 6 Then Return g
         g.SQLDataTool = (permissionValue = 5 AndAlso chkSQLDataToolAccess.Checked)
         g.BusLocator = chkBusLocatorAccess.Checked
         g.CrewCard = (permissionValue <> 3 AndAlso chkCrewCardAccess.Checked)
@@ -209,7 +210,7 @@ Partial Public Class UserManagement
             If userName = "" OrElse userName.Length > 100 Then ShowError("User Name is required and must not exceed 100 characters.") : Return
             If password.Length > 50 Then ShowError("Password cannot exceed 50 characters.") : Return
             If ttime.Length > 20 Then ShowError("TTime cannot exceed 20 characters.") : Return
-            If perm <> 2 AndAlso perm <> 3 AndAlso perm <> 4 AndAlso perm <> 5 Then ShowError("Invalid permission.") : Return
+            If perm <> 2 AndAlso perm <> 3 AndAlso perm <> 4 AndAlso perm <> 5 AndAlso perm <> 6 Then ShowError("Invalid permission.") : Return
             If office < 1 OrElse office > 3 Then ShowError("Invalid office.") : Return
             If userID = 0 AndAlso password = "" Then ShowError("Password is required for a new user.") : Return
             If userID = 0 AndAlso UserIDExists(enteredID) Then ShowError("User ID already exists.") : Return
@@ -413,6 +414,8 @@ Partial Public Class UserManagement
                     txtPassword.Text = ""
                     txtExistingPassword.Text = Convert.ToString(r("ExistingPassword"))
                     pnlExistingPassword.Visible = True
+                    pnlMobileLoginToken.Visible = (Convert.ToInt32(r("per")) = 6)
+                    lblMobileTokenCode.Text = "------"
                     lblEditorTitle.Text = "Edit User"
                     btnSave.Text = "Update User"
                     lblSelectedUser.Text = " | Editing: " & Server.HtmlEncode(txtName.Text)
@@ -471,12 +474,76 @@ Partial Public Class UserManagement
         ddlUserTypeFilter.SelectedValue = ""
         LoadUsers()
     End Sub
+    Protected Sub btnIssueMobileToken_Click(ByVal sender As Object, ByVal e As EventArgs)
+        ClearMessage()
+        Try
+            RequireAdminForAction()
+
+            Dim userId As Integer = 0
+            If Not Integer.TryParse(hfUserID.Value.Trim(), userId) OrElse userId <= 0 Then
+                ShowError("Select and save a Mobile Driver user before issuing a login token.")
+                Return
+            End If
+
+            Dim issuedCode As Integer = 0
+            Using con As New SqlConnection(ConnectionString)
+                con.Open()
+                Using tran As SqlTransaction = con.BeginTransaction(IsolationLevel.Serializable)
+                    Using userCheck As New SqlCommand("SELECT COUNT(*) FROM dbo.userr WHERE ID=@UserID AND per=6", con, tran)
+                        userCheck.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+                        If Convert.ToInt32(userCheck.ExecuteScalar()) = 0 Then
+                            tran.Rollback()
+                            ShowError("Login tokens can only be issued for Mobile Driver (6) accounts.")
+                            Return
+                        End If
+                    End Using
+
+                    Using retireCmd As New SqlCommand(
+                        "UPDATE dbo.LoginAuth SET used=1 WHERE used=0 AND ([user]=@UserID OR [datetime] < DATEADD(MINUTE,-1,GETDATE()))", con, tran)
+                        retireCmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+                        retireCmd.ExecuteNonQuery()
+                    End Using
+
+                    Dim rngBytes(3) As Byte
+                    Using rng As System.Security.Cryptography.RandomNumberGenerator = System.Security.Cryptography.RandomNumberGenerator.Create()
+                        Do
+                            rng.GetBytes(rngBytes)
+                            Dim value As Integer = Math.Abs(BitConverter.ToInt32(rngBytes, 0)) Mod 900000
+                            issuedCode = 100000 + value
+                            Using codeCheck As New SqlCommand(
+                                "SELECT COUNT(*) FROM dbo.LoginAuth WITH (UPDLOCK,HOLDLOCK) WHERE code=@Code AND used=0 AND [datetime] >= DATEADD(MINUTE,-1,GETDATE())", con, tran)
+                                codeCheck.Parameters.Add("@Code", SqlDbType.Int).Value = issuedCode
+                                If Convert.ToInt32(codeCheck.ExecuteScalar()) = 0 Then Exit Do
+                            End Using
+                        Loop
+                    End Using
+
+                    Using insertCmd As New SqlCommand(
+                        "INSERT INTO dbo.LoginAuth (code,[datetime],[user],used) VALUES (@Code,GETDATE(),@UserID,0)", con, tran)
+                        insertCmd.Parameters.Add("@Code", SqlDbType.Int).Value = issuedCode
+                        insertCmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+                        insertCmd.ExecuteNonQuery()
+                    End Using
+
+                    tran.Commit()
+                End Using
+            End Using
+
+            pnlMobileLoginToken.Visible = True
+            lblMobileTokenCode.Text = issuedCode.ToString("000000")
+            ShowSuccess("Mobile login token issued for user #" & userId.ToString() & ". Valid for 1 minute.")
+            ClientScript.RegisterStartupScript(Me.GetType(), "mobileTokenCountdown", "window.addEventListener('load',function(){showEditor('account');startMobileTokenCountdown(60);});", True)
+        Catch ex As Exception
+            ShowError("Unable to issue mobile login token: " & ex.Message)
+        End Try
+    End Sub
+
     Private Sub ClearEditor()
         imgUserPhoto.Visible = False : imgUserPhoto.ImageUrl = ""
         lblUserNoPhoto.Visible = True : btnRemoveUserPhoto.Visible = False
         hfUserID.Value = "" : txtUserID.Text = "" : txtUserID.ReadOnly = False
         txtName.Text = "" : txtPassword.Text = "" : txtExistingPassword.Text = ""
-        pnlExistingPassword.Visible = False : txtTTime.Text = ""
+        pnlExistingPassword.Visible = False : pnlMobileLoginToken.Visible = False : lblMobileTokenCode.Text = "------" : txtTTime.Text = ""
         chkSQLDataToolAccess.Checked = False : chkBusLocatorAccess.Checked = False
         chkCrewCardAccess.Checked = False : chkPermanentDeleteAccess.Checked = False
         chkRosterViewAccess.Checked = False : chkRosterAmendAccess.Checked = False

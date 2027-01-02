@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:5000
+@token = replace-with-a-mobile-bearer-token
+
+### Password or login-code authentication
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "username": "1001",
+  "password": "replace-with-a-test-password",
+  "code": 0
+}
+
+### Register a push-notification device
+POST {{baseUrl}}/api/registerdevice?userid=1001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "onesignalid": "test-onesignal-subscription-id",
+  "deviceOS": "Android"
+}
+
+### Search employees by English name
+GET {{baseUrl}}/api/getemployees?q=Amman&page=1&pageSize=50
+Authorization: Bearer {{token}}
+
+### Search employees by Arabic name
+GET {{baseUrl}}/api/getemployees?q=عمان&page=1&pageSize=50
+Authorization: Bearer {{token}}
+
+### Get a driver's orders for a day
+GET {{baseUrl}}/api/getordersapp?uid=1001&date=2026-06-15
+Authorization: Bearer {{token}}
+
+### Get details for an assigned order
+GET {{baseUrl}}/api/getorders?id=123&uid=1001
+Authorization: Bearer {{token}}
+
+### Update odometer values for an assigned order
+POST {{baseUrl}}/api/push?orderId=123&uid=1001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "startKM": 12000,
+  "endKM": 12100
+}
+
+### Get the user's notifications
+GET {{baseUrl}}/api/notifications?uid=1001
+Authorization: Bearer {{token}}
+
+### Generate a mobile-driver login code (TMS administrator credentials required)
+POST {{baseUrl}}/api/generatelogincode
+Content-Type: application/json
+
+{
+  "admin_username": "replace-with-tms-admin",
+  "admin_password": "replace-with-admin-password",
+  "user_id": 1001
+}
+
+### Sign in with the issued one-time driver code
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "code": 123456
+}
+
+### Check a mobile login code (TMS administrator credentials required)
+POST {{baseUrl}}/api/checklogincode
+Content-Type: application/json
+
+{
+  "admin_username": "replace-with-tms-admin",
+  "admin_password": "replace-with-admin-password",
+  "login_code_id": 1
+}
+
+### Get the configured mobile map SDK token
+GET {{baseUrl}}/psdjt197648.txt

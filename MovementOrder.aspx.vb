@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -43,15 +43,40 @@ Partial Class MovementOrder
     End Sub
 
     ' Normal browser navigation guard; not a substitute for authenticated authorization.
-    ' Referrer is used because the current internal HTTP site may omit Fetch Metadata.
+    ' Allow the normal TMS workflow, same-origin iframe loads, and same-origin postbacks/AJAX requests.
+    Private Function IsSameOriginHost(ByVal candidate As Uri) As Boolean
+        If candidate Is Nothing OrElse Request.Url Is Nothing Then Return False
+        Return String.Equals(candidate.Host, Request.Url.Host, StringComparison.OrdinalIgnoreCase)
+    End Function
+
     Private Function IsOrderWorkflowEntry() As Boolean
+        Dim secFetchSite As String = Convert.ToString(Request.Headers("Sec-Fetch-Site"))
+        Dim secFetchDest As String = Convert.ToString(Request.Headers("Sec-Fetch-Dest"))
+        Dim isSameOriginFetch As Boolean = String.Equals(secFetchSite, "same-origin", StringComparison.OrdinalIgnoreCase)
+        Dim isPost As Boolean = String.Equals(Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase)
+
+        If isPost AndAlso Not String.Equals(secFetchSite, "cross-site", StringComparison.OrdinalIgnoreCase) Then
+            Return True
+        End If
+
+        If isSameOriginFetch Then
+            If String.Equals(secFetchDest, "iframe", StringComparison.OrdinalIgnoreCase) Then Return True
+        End If
+
         Dim source As Uri = Nothing
-        If Not Uri.TryCreate(Request.Headers("Referer"), UriKind.Absolute, source) Then Return False
-        If Not String.Equals(source.Scheme, Request.Url.Scheme, StringComparison.OrdinalIgnoreCase) OrElse
-           Not String.Equals(source.Host, Request.Url.Host, StringComparison.OrdinalIgnoreCase) OrElse source.Port <> Request.Url.Port Then Return False
-        For Each allowedPage As String In New String() {"~/TMS.aspx", "~/MovementOrder.aspx"}
-            If String.Equals(source.AbsolutePath, ResolveUrl(allowedPage), StringComparison.OrdinalIgnoreCase) Then Return True
-        Next
+        If Uri.TryCreate(Request.Headers("Referer"), UriKind.Absolute, source) AndAlso IsSameOriginHost(source) Then
+            For Each allowedPage As String In New String() {"~/TMS.aspx", "~/MovementOrder.aspx"}
+                If String.Equals(source.AbsolutePath, ResolveUrl(allowedPage), StringComparison.OrdinalIgnoreCase) Then Return True
+            Next
+        End If
+
+        If isPost Then
+            Dim origin As Uri = Nothing
+            If Uri.TryCreate(Request.Headers("Origin"), UriKind.Absolute, origin) AndAlso IsSameOriginHost(origin) Then
+                Return True
+            End If
+        End If
+
         Return False
     End Function
 

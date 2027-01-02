@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Configuration
 Imports System.Data
 Imports Microsoft.Data.SqlClient
@@ -10,7 +10,7 @@ Imports System.Web.Security
 Partial Class CrewCaseHistory
     Inherits System.Web.UI.Page
 
-    Private Const ResolvedCrewNameSql As String = "CASE WHEN ISNULL(fr.CEnName,N'') COLLATE Latin1_General_BIN LIKE N'%[A-Za-z]%' THEN fr.CEnName ELSE ISNULL((SELECT TOP 1 frn.CEnName FROM FullRoster frn WHERE frn.CID=fr.CID AND ISNULL(frn.CEnName,N'') COLLATE Latin1_General_BIN LIKE N'%[A-Za-z]%' ORDER BY frn.DAtee DESC),fr.CEnName) END"
+    Private Const ResolvedCrewNameSql As String = "COALESCE(NULLIF(LTRIM(RTRIM(CASE WHEN ISNULL(fr.CEnName,N'') COLLATE Latin1_General_BIN LIKE N'%[A-Za-z]%' THEN fr.CEnName ELSE (SELECT TOP 1 frn.CEnName FROM FullRoster frn WHERE frn.CID=fr.CID AND ISNULL(frn.CEnName,N'') COLLATE Latin1_General_BIN LIKE N'%[A-Za-z]%' ORDER BY frn.DAtee DESC) END)), N''), NULLIF(LTRIM(RTRIM(fr.CArName)), N''), (SELECT TOP 1 NULLIF(LTRIM(RTRIM(m.Name)), N'') FROM dbo.mobile m WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), m.id)))=LTRIM(RTRIM(CONVERT(NVARCHAR(50), fr.CID)))), N'')"
 
     Private ReadOnly Property CurrentConnectionString As String
         Get
@@ -240,16 +240,11 @@ Partial Class CrewCaseHistory
             lblCrewId.Text =
                 Server.HtmlEncode(cid)
 
-            lblCrewName.Text =
-                If(
-                    table.Rows.Count > 0,
-                    Server.HtmlEncode(
-                        Convert.ToString(
-                            table.Rows(0)("CEnName")
-                        )
-                    ),
-                    "-"
-                )
+            Dim resolvedName As String = If(table.Rows.Count > 0, Convert.ToString(table.Rows(0)("CEnName")).Trim(), "")
+            If resolvedName = "" Then
+                resolvedName = LookupCrewName(cid)
+            End If
+            lblCrewName.Text = If(resolvedName <> "", Server.HtmlEncode(resolvedName), "-")
 
             lblPeriod.Text =
                 historyStart.ToString(
@@ -280,8 +275,24 @@ Partial Class CrewCaseHistory
 
     End Sub
 
+    Private Function LookupCrewName(ByVal cid As String) As String
+        Const sql As String =
+            "SELECT COALESCE(" &
+            "(SELECT TOP 1 NULLIF(LTRIM(RTRIM(CEnName)), N'') FROM FullRoster WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), CID)))=@CID AND ISNULL(CEnName,N'') COLLATE Latin1_General_BIN LIKE N'%[A-Za-z]%' ORDER BY DAtee DESC)," &
+            "(SELECT TOP 1 NULLIF(LTRIM(RTRIM(CArName)), N'') FROM FullRoster WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), CID)))=@CID AND NULLIF(LTRIM(RTRIM(ISNULL(CArName,N''))),N'') IS NOT NULL ORDER BY DAtee DESC)," &
+            "(SELECT TOP 1 NULLIF(LTRIM(RTRIM(Name)), N'') FROM dbo.mobile WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), id)))=@CID AND NULLIF(LTRIM(RTRIM(ISNULL(Name,N''))),N'') IS NOT NULL)," &
+            "N'')"
+        Using connection As New SqlConnection(CurrentConnectionString)
+            Using command As New SqlCommand(sql, connection)
+                command.Parameters.Add("@CID", SqlDbType.NVarChar, 50).Value = cid.Trim()
+                connection.Open()
+                Return Convert.ToString(command.ExecuteScalar()).Trim()
+            End Using
+        End Using
+    End Function
+
     Private Function GetHistory(ByVal cid As String, ByVal historyStart As DateTime, ByVal historyEndExclusive As DateTime) As DataTable
-        Dim sql As String = "SELECT fr.DAtee AS CaseDate,LTRIM(RTRIM(fr.GPSNote)) AS GPSNote,fr.Flight,fr.PickupTime,fr.GPSCallTime,fr.CAdd,fr.DMnote," & ResolvedCrewNameSql & " AS CEnName,ISNULL(m.OtherCrewCount,0) AS OtherCrewCount,CASE WHEN ISNULL(m.OtherCrewCount,0)=0 THEN 'Alone' ELSE 'With '+CONVERT(varchar(10),m.OtherCrewCount)+' other crew' END AS MovementStatus FROM FullRoster fr OUTER APPLY (SELECT COUNT(DISTINCT CONVERT(nvarchar(50),frx.CID)) AS OtherCrewCount FROM FullRoster frx WHERE frx.CID<>fr.CID AND frx.DAtee>=DATEADD(day,DATEDIFF(day,0,fr.DAtee),0) AND frx.DAtee<DATEADD(day,DATEDIFF(day,0,fr.DAtee)+1,0) AND ((frx.PickupTime=fr.PickupTime) OR (frx.PickupTime IS NULL AND fr.PickupTime IS NULL))) m WHERE fr.CID=@CID AND fr.DAtee>=@HistoryStart AND fr.DAtee<@BeforeDate AND (LTRIM(RTRIM(ISNULL(fr.GPSNote,N'')))=N'NO SHOW' OR LTRIM(RTRIM(ISNULL(fr.GPSNote,N'')))=N'CANCEL ON CALL') ORDER BY fr.DAtee DESC,fr.PickupTime DESC"
+        Dim sql As String = "SELECT fr.DAtee AS CaseDate,LTRIM(RTRIM(fr.GPSNote)) AS GPSNote,fr.Flight,fr.PickupTime,fr.GPSCallTime,fr.CAdd,fr.DMnote," & ResolvedCrewNameSql & " AS CEnName,ISNULL(m.OtherCrewCount,0) AS OtherCrewCount,CASE WHEN ISNULL(m.OtherCrewCount,0)=0 THEN 'Alone' ELSE 'With '+CONVERT(varchar(10),m.OtherCrewCount)+' other crew' END AS MovementStatus FROM FullRoster fr OUTER APPLY (SELECT COUNT(DISTINCT CONVERT(nvarchar(50),frx.CID)) AS OtherCrewCount FROM FullRoster frx WHERE frx.CID<>fr.CID AND frx.DAtee>=DATEADD(day,DATEDIFF(day,0,fr.DAtee),0) AND frx.DAtee<DATEADD(day,DATEDIFF(day,0,fr.DAtee)+1,0) AND ((frx.PickupTime=fr.PickupTime) OR (frx.PickupTime IS NULL AND fr.PickupTime IS NULL))) m WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), fr.CID)))=@CID AND fr.DAtee>=@HistoryStart AND fr.DAtee<@BeforeDate AND (LTRIM(RTRIM(ISNULL(fr.GPSNote,N'')))=N'NO SHOW' OR LTRIM(RTRIM(ISNULL(fr.GPSNote,N'')))=N'CANCEL ON CALL') ORDER BY fr.DAtee DESC,fr.PickupTime DESC"
         Dim table As New DataTable()
         Using connection As New SqlConnection(CurrentConnectionString)
             Using command As New SqlCommand(sql, connection)

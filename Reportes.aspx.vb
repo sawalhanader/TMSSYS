@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Collections.Generic
 Imports System.Configuration
 Imports System.Data
@@ -449,7 +449,7 @@ Partial Class Reportes
     End Function
 
     Private Function BuildAbsoluteHistoryUrl(ByVal cid As String, ByVal fromDate As DateTime) As String
-        Return Request.Url.GetLeftPart(UriPartial.Authority) & ResolveUrl("~/" & BuildHistoryRelativeUrl(cid, fromDate))
+        Return "https://tmssys.app" & ResolveUrl("~/" & BuildHistoryRelativeUrl(cid, fromDate))
     End Function
 
     Private Sub DownloadOutlookDraft(ByVal subject As String, ByVal htmlBody As String, ByVal cid As String)

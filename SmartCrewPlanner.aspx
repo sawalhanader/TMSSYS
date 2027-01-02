@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="SmartCrewPlanner.aspx.vb" Inherits="SmartCrewPlanner" ResponseEncoding="utf-8" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="SmartCrewPlanner.aspx.vb" Inherits="SmartCrewPlanner" ResponseEncoding="utf-8" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 <head id="Head1" runat="server">
@@ -22,11 +22,13 @@
         return false;
     }
 </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
 <form id="form1" runat="server">
 <main>
-<section class="card intro">
+<section class="card intro tms-hide-tab-header">
   <div><h1>Smart Crew Transportation Planner</h1><p>Read-only drafts and an optional officer-style consolidation from <strong>FullRoster</strong>, with geographic locations from <strong>mobile</strong>. Creates Area-1 QAIA flight drafts with compatible ground-duty spare-seat pickups, and direct ADJ/Marka approach drafts; avoids incompatible Zarqa, Madaba and Marj Al-Hamam routes. Officers may confirm a draft to prepare, not save, a new movement order.</p></div>
   <div class="flag">PLANNER IS READ-ONLY — confirm a draft to PRE-FILL an order; only the officer can save it.</div>
 </section>

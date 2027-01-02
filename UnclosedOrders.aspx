@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB"
+<%@ Page Language="VB"
     AutoEventWireup="false"
     CodeFile="UnclosedOrders.aspx.vb"
     Inherits="UnclosedOrders"
@@ -333,11 +333,13 @@
             .top-title { font-size: 22px; }
         }
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
 <form id="form1" runat="server">
-    <div class="topbar">
+    <div class="topbar tms-hide-tab-header">
         <div class="topbar-flex">
             <div>
                 <div class="top-title">مركز مراقبة جودة البيانات</div>

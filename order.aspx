@@ -1,9 +1,10 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="order.aspx.vb" Inherits="order" MaintainScrollPositionOnPostback="true" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="order.aspx.vb" Inherits="order" MaintainScrollPositionOnPostback="true" %>
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" dir="rtl" lang="ar">
 <head id="Head1" runat="server">
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>أمر حركة مركبة</title>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
@@ -11,6 +12,7 @@
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
 <script src="js/Timepicker.js"></script>
 <link rel="stylesheet" href="css/timepicker-addon.css" />
+<link rel="stylesheet" href="css/tms-unified.css" />
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -159,15 +161,17 @@ function tmsPreserveManualOrder(){
 
 function sortableWidthHelper(event,row){var originals=row.children(),helper=row.clone();helper.children().each(function(index){$(this).width(originals.eq(index).outerWidth())});return helper}
 function initMovementTableSorting(){if(!window.jQuery||!$.fn.sortable)return;$(".trip-table tbody").each(function(){var body=$(this),table=body.closest(".trip-table"),headerRow=table.find("thead tr").first();if(headerRow.children(".drag-col").length===0){headerRow.prepend("<th class='drag-col noPrint' style='width:20px;min-width:20px'></th>")}body.children("tr").each(function(){var row=$(this);row.addClass("drag-row");if(row.children(".drag-handle").length===0){row.prepend("<td class='drag-handle drag-col noPrint' title='اسحب لتغيير الترتيب'>☰</td>")}});if(body.hasClass("ui-sortable")){try{body.sortable("destroy")}catch(error){}}body.sortable({items:"> tr",handle:".drag-handle",helper:sortableWidthHelper,placeholder:"row-placeholder",cursor:"move",axis:"y",tolerance:"pointer",start:function(event,ui){ui.placeholder.html("<td colspan='5'>&nbsp;</td>");ui.placeholder.height(ui.item.outerHeight())}})})}
-function SetNextFocusOnEnter(e){e=e||window.event;var key=e.keyCode||e.which;if(key!==13)return true;var obj=e.target||e.srcElement;var id=obj.id;var nextId="";if(id.indexOf("txtUpID_")>=0||id.indexOf("txtUpName_")>=0){var n=parseInt(id.substring(id.lastIndexOf("_")+1),10);if(n<10)nextId=id.substring(0,id.lastIndexOf("_")+1)+(n+1)}else if(id.indexOf("arrid")>=0){var m=id.match(/arrid(\d+)$/);if(m&&parseInt(m[1],10)<10)nextId=id.replace(/arrid\d+$/,"arrid"+(parseInt(m[1],10)+1))}else if(id.indexOf("arrname")>=0){var m2=id.match(/arrname(\d+)$/);if(m2&&parseInt(m2[1],10)<10)nextId=id.replace(/arrname\d+$/,"arrname"+(parseInt(m2[1],10)+1))}if(nextId!==""){var hf=document.getElementById('<%= hfNextFocus.ClientID %>');if(hf)hf.value=nextId}return true}
+function tmsLookupBusOnEnter(e){e=e||window.event;var key=e.keyCode||e.which;if(e.key==='Enter'||key===13){if(e.preventDefault)e.preventDefault();e.returnValue=false;var lookup=document.getElementById('btnLookupBus');if(lookup){lookup.click();}return false;}return true;}
+function SetNextFocusOnEnter(e){e=e||window.event;var key=e.keyCode||e.which;if(e.key!=='Enter'&&key!==13)return true;if(e.preventDefault)e.preventDefault();e.returnValue=false;var obj=e.target||e.srcElement;var id=obj.id;var nextId="";if(id.indexOf("txtUpID_")>=0||id.indexOf("txtUpName_")>=0){var n=parseInt(id.substring(id.lastIndexOf("_")+1),10);if(n<10)nextId=id.substring(0,id.lastIndexOf("_")+1)+(n+1)}else if(id.indexOf("arrid")>=0){var m=id.match(/arrid(\d+)$/);if(m&&parseInt(m[1],10)<10)nextId=id.replace(/arrid\d+$/,"arrid"+(parseInt(m[1],10)+1))}else if(id.indexOf("arrname")>=0){var m2=id.match(/arrname(\d+)$/);if(m2&&parseInt(m2[1],10)<10)nextId=id.replace(/arrname\d+$/,"arrname"+(parseInt(m2[1],10)+1))}if(nextId!==""){var hf=document.getElementById('<%= hfNextFocus.ClientID %>');if(hf)hf.value=nextId}if(typeof __doPostBack==="function"&&obj.name){__doPostBack(obj.name,"")}else if(obj.onchange){obj.onchange()}return false}
 function AttachEnterMove(){var inputs=document.getElementsByTagName("input");for(var i=0;i<inputs.length;i++){var id=inputs[i].id;if(id.indexOf("txtUpID_")>=0||id.indexOf("txtUpName_")>=0||id.indexOf("arrid")>=0||id.indexOf("arrname")>=0)inputs[i].onkeydown=SetNextFocusOnEnter}}
 </script>
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
 <form id="form1" runat="server">
 <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 
-<asp:UpdatePanel ID="upMain" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
+<asp:UpdatePanel ID="upMain" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true">
 <ContentTemplate>
 <asp:HiddenField ID="hfNextFocus" runat="server" />
 <asp:HiddenField ID="HiddenField1" runat="server" />
@@ -187,9 +191,9 @@ function AttachEnterMove(){var inputs=document.getElementsByTagName("input");for
 </asp:Panel>
 
 <div id="printArea" runat="server" ClientIDMode="Static"><div class="page">
-<header class="page-header"><div class="page-title">أمر حركة مركبة</div><div class="order-number"><span id="spOrderNumber" runat="server" class="order-number-label">رقم أمر الحركة:</span><asp:Label ID="lblOrderNumber" runat="server" CssClass="order-number-value"></asp:Label></div></header>
+<header class="page-header"><div class="page-title tms-hide-tab-header">أمر حركة مركبة</div><div class="order-number"><span id="spOrderNumber" runat="server" class="order-number-label">رقم أمر الحركة:</span><asp:Label ID="lblOrderNumber" runat="server" CssClass="order-number-value"></asp:Label></div></header>
 <section class="card"><div class="card-header"><h2 class="card-title">بيانات المركبة</h2><div class="order-number"><span class="order-number-label">  مأمور النقليات:</span><asp:Label ID="Label2" runat="server" CssClass="order-number-value"></asp:Label></div></div>
-<div class="grid-2"><div class="field"><label>رقم المركبة</label><asp:TextBox ID="TextBox21" runat="server" CssClass="asp-input" AutoPostBack="true"></asp:TextBox></div><div class="field"><label>اسم السائق</label><asp:TextBox ID="txtDriverName" runat="server" CssClass="asp-input" Enabled="False"></asp:TextBox></div><div class="field"><label>تاريخ التحرك</label><asp:TextBox ID="TextBox10" runat="server" CssClass="asp-input" ForeColor="#CE3000" placeholder="yyyy-MM-dd" autocomplete="off"></asp:TextBox></div><div class="field"><label>الساعة</label><asp:TextBox ID="txtStartTime" runat="server" CssClass="asp-input" placeholder="HH:mm" autocomplete="off"></asp:TextBox></div></div></section>
+<div class="grid-2"><div class="field"><label>رقم المركبة</label><asp:TextBox ID="TextBox21" runat="server" CssClass="asp-input" AutoPostBack="true" onkeydown="return tmsLookupBusOnEnter(event);"></asp:TextBox><asp:Button ID="btnLookupBus" runat="server" ClientIDMode="Static" Text="Lookup bus" CausesValidation="false" UseSubmitBehavior="false" OnClick="btnLookupBus_Click" Style="display:none" /></div><div class="field"><label>اسم السائق</label><asp:TextBox ID="txtDriverName" runat="server" CssClass="asp-input" Enabled="False"></asp:TextBox></div><div class="field"><label>تاريخ التحرك</label><asp:TextBox ID="TextBox10" runat="server" CssClass="asp-input" ForeColor="#CE3000" placeholder="yyyy-MM-dd" autocomplete="off"></asp:TextBox></div><div class="field"><label>الساعة</label><asp:TextBox ID="txtStartTime" runat="server" CssClass="asp-input" placeholder="HH:mm" autocomplete="off"></asp:TextBox></div></div></section>
 <section class="card"><div class="card-header"><h2 class="card-title">تفاصيل الرحلة</h2></div><div class="grid-responsive-2 print-two-columns">
 <div class="sub-card"><div class="sub-card-title">جدول الصعود</div><div class="noPrint"><asp:TextBox ID="PICKDATE" runat="server" CssClass="asp-input1" ForeColor="#CE3000" placeholder="yyyy-MM-dd" autocomplete="off"></asp:TextBox></div><table class="trip-table"><thead><tr><th class="style1">الرقم</th><th class="style3">الاسم</th><th class="style4">العنوان</th><th class="style5">الوقت</th></tr></thead><tbody id="pickupBody">
 <tr>
@@ -317,10 +321,10 @@ function AttachEnterMove(){var inputs=document.getElementsByTagName("input");for
 </tbody></table></div></div>
 <div class="noPrint" style="margin-top:12px"><asp:LinkButton ID="lnkShowCrewMap" runat="server" CssClass="mapLink" CausesValidation="false" OnClick="lnkShowCrewMap_Click">🗺 عرض على الخريطه</asp:LinkButton></div></section>
 <section class="card"><div class="grid-3"><div class="field"><label>الملاحظات</label><asp:TextBox ID="txtNotes" runat="server" TextMode="MultiLine" Rows="3" CssClass="asp-input"></asp:TextBox></div></div></section>
-<section class="card"><div class="card-header"><h2 class="card-title">بيانات العداد والعودة</h2></div><div class="grid-3"><div class="field"><label>رقم العداد عند التحرك</label><asp:TextBox ID="txtStartMileage" runat="server" CssClass="asp-input"></asp:TextBox></div><div class="field"><label>رقم العداد عند العودة</label><asp:TextBox ID="txtEndMileage" runat="server" CssClass="asp-input"></asp:TextBox></div><div class="field"><label>ساعة العودة</label><asp:TextBox ID="txtEndTime" runat="server" CssClass="asp-input" autocomplete="off"></asp:TextBox></div></div></section>
+<asp:Panel ID="pnlMileageReturn" runat="server"><section class="card"><div class="card-header"><h2 class="card-title">بيانات العداد والعودة</h2></div><div class="grid-3"><div class="field"><label>رقم العداد عند التحرك</label><asp:TextBox ID="txtStartMileage" runat="server" CssClass="asp-input"></asp:TextBox></div><div class="field"><label>رقم العداد عند العودة</label><asp:TextBox ID="txtEndMileage" runat="server" CssClass="asp-input"></asp:TextBox></div><div class="field"><label>ساعة العودة</label><asp:TextBox ID="txtEndTime" runat="server" CssClass="asp-input" autocomplete="off"></asp:TextBox></div></div></section></asp:Panel>
 </div></div>
 </ContentTemplate>
-<Triggers><asp:PostBackTrigger ControlID="lnkShowCrewMap" /></Triggers>
+<Triggers><asp:AsyncPostBackTrigger ControlID="TextBox21" EventName="TextChanged" /><asp:AsyncPostBackTrigger ControlID="btnLookupBus" EventName="Click" /><asp:PostBackTrigger ControlID="lnkShowCrewMap" /></Triggers>
 </asp:UpdatePanel>
 
 <asp:UpdatePanel ID="upSave" runat="server" UpdateMode="Conditional"><ContentTemplate><div class="page"><div class="noPrint"><section class="card"><asp:Panel ID="pnlCreateRepeatConfirm" runat="server" Visible="false" CssClass="noPrint" Style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1100000;display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;">

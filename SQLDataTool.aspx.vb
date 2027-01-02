@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -6,7 +6,9 @@ Imports System.Collections.Generic
 Imports System.Text
 Imports System.Web.Script.Serialization
 Imports System.IO
-Imports ClosedXML.Excel
+Imports DocumentFormat.OpenXml
+Imports DocumentFormat.OpenXml.Packaging
+Imports DocumentFormat.OpenXml.Spreadsheet
 
 Partial Class SQLDataTool
     Inherits System.Web.UI.Page
@@ -1044,394 +1046,93 @@ Partial Class SQLDataTool
             ' CREATE EXCEL WORKBOOK
             ' ====================================================
 
-            Using workbook As New XLWorkbook()
+            Dim tablePart As String = "Query"
+            If ddlTables.SelectedValue <> "" Then
+                Dim tableParts() As String = ddlTables.SelectedValue.Split("."c)
+                If tableParts.Length = 2 Then tablePart = tableParts(1)
+            End If
+            Dim fileName As String = tablePart & "_" & DateTime.Now.ToString("yyyyMMdd_HHmmss") & ".xlsx"
 
+            Using ms As New MemoryStream()
+                Using document As SpreadsheetDocument = SpreadsheetDocument.Create(ms, SpreadsheetDocumentType.Workbook)
+                    Dim workbookPart As WorkbookPart = document.AddWorkbookPart()
+                    workbookPart.Workbook = New Workbook()
+                    Dim worksheetPart As WorksheetPart = workbookPart.AddNewPart(Of WorksheetPart)()
+                    Dim sheetData As New SheetData()
+                    worksheetPart.Worksheet = New Worksheet(sheetData)
 
-                Dim ws As IXLWorksheet =
-                    workbook.Worksheets.Add(
-                        "Query Results"
-                    )
+                    Dim sheets As Sheets = document.WorkbookPart.Workbook.AppendChild(New Sheets())
+                    sheets.Append(New Sheet With {
+                        .Id = document.WorkbookPart.GetIdOfPart(worksheetPart),
+                        .SheetId = 1UI,
+                        .Name = "Query Results"
+                    })
 
+                    Dim headerRow As New Row()
+                    For col As Integer = 0 To dt.Columns.Count - 1
+                        headerRow.Append(New Cell With {
+                            .DataType = CellValues.InlineString,
+                            .InlineString = New InlineString(New Text(dt.Columns(col).ColumnName))
+                        })
+                    Next
+                    sheetData.Append(headerRow)
 
-                ' =================================================
-                ' HEADERS
-                ' =================================================
-
-                For col As Integer =
-                    0 To dt.Columns.Count - 1
-
-                    ws.Cell(
-                        1,
-                        col + 1
-                    ).Value =
-                        dt.Columns(col).ColumnName
-
-                Next
-
-
-                ' =================================================
-                ' DATA
-                ' =================================================
-
-                For row As Integer =
-                    0 To dt.Rows.Count - 1
-
-
-                    For col As Integer =
-                        0 To dt.Columns.Count - 1
-
-
-                        Dim value As Object =
-                            dt.Rows(row)(col)
-
-
-                        Dim cell As IXLCell =
-                            ws.Cell(
-                                row + 2,
-                                col + 1
-                            )
-
-
-                        If value Is Nothing OrElse
-                           value Is DBNull.Value Then
-
-                            cell.Value = ""
-
-                        Else
-
-                            Dim dataType As Type =
-                                dt.Columns(col).DataType
-
-
-                            ' =====================================
-                            ' DATE
-                            ' =====================================
-
-                            If dataType Is GetType(DateTime) Then
-
-                                Dim dateValue As DateTime =
-                                    Convert.ToDateTime(value)
-
-                                cell.Value =
-                                    dateValue
-
-
-                                ' Date only if midnight
-
-                                If dateValue.TimeOfDay =
-                                   TimeSpan.Zero Then
-
-                                    cell.Style.DateFormat.Format =
-                                        "dd/MM/yyyy"
-
-                                Else
-
-                                    cell.Style.DateFormat.Format =
-                                        "dd/MM/yyyy HH:mm"
-
-                                End If
-
-
-                                ' =====================================
-                                ' INTEGER
-                                ' =====================================
-
-                            ElseIf dataType Is GetType(Int16) OrElse
-                                   dataType Is GetType(Int32) OrElse
-                                   dataType Is GetType(Int64) OrElse
-                                   dataType Is GetType(Integer) Then
-
-
-                                cell.Value =
-                                    Convert.ToInt64(value)
-
-
-                                ' =====================================
-                                ' DECIMAL / DOUBLE
-                                ' =====================================
-
-                            ElseIf dataType Is GetType(Decimal) OrElse
-                                   dataType Is GetType(Double) OrElse
-                                   dataType Is GetType(Single) Then
-
-
-                                cell.Value =
-                                    Convert.ToDouble(value)
-
-
-                                ' =====================================
-                                ' BOOLEAN
-                                ' =====================================
-
-                            ElseIf dataType Is GetType(Boolean) Then
-
-                                cell.Value =
-                                    Convert.ToBoolean(value)
-
-
-                                ' =====================================
-                                ' TIME
-                                ' =====================================
-
-                            ElseIf dataType Is GetType(TimeSpan) Then
-
-                                Dim ts As TimeSpan =
-                                    CType(
-                                        value, 
-                                        TimeSpan
-                                    )
-
-                                cell.Value =
-                                    ts.ToString(
-                                        "hh\:mm"
-                                    )
-
-
-                                ' =====================================
-                                ' TEXT
-                                ' =====================================
-
+                    For rowIdx As Integer = 0 To dt.Rows.Count - 1
+                        Dim dataRow As New Row()
+                        For col As Integer = 0 To dt.Columns.Count - 1
+                            Dim value As Object = dt.Rows(rowIdx)(col)
+                            If value Is Nothing OrElse value Is DBNull.Value Then
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.InlineString,
+                                    .InlineString = New InlineString(New Text(""))
+                                })
+                            ElseIf TypeOf value Is DateTime Then
+                                Dim dateValue As DateTime = Convert.ToDateTime(value)
+                                Dim formatted As String = If(dateValue.TimeOfDay = TimeSpan.Zero, dateValue.ToString("dd/MM/yyyy"), dateValue.ToString("dd/MM/yyyy HH:mm"))
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.InlineString,
+                                    .InlineString = New InlineString(New Text(formatted))
+                                })
+                            ElseIf TypeOf value Is TimeSpan Then
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.InlineString,
+                                    .InlineString = New InlineString(New Text(CType(value, TimeSpan).ToString("hh\:mm")))
+                                })
+                            ElseIf TypeOf value Is Short OrElse TypeOf value Is Integer OrElse TypeOf value Is Long OrElse TypeOf value Is Decimal OrElse TypeOf value Is Double OrElse TypeOf value Is Single Then
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.Number,
+                                    .CellValue = New CellValue(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture))
+                                })
+                            ElseIf TypeOf value Is Boolean Then
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.Boolean,
+                                    .CellValue = New CellValue(If(Convert.ToBoolean(value), "1", "0"))
+                                })
                             Else
-
-                                cell.Value =
-                                    value.ToString()
-
+                                dataRow.Append(New Cell With {
+                                    .DataType = CellValues.InlineString,
+                                    .InlineString = New InlineString(New Text(value.ToString()))
+                                })
                             End If
-
-                        End If
-
+                        Next
+                        sheetData.Append(dataRow)
                     Next
 
-                Next
-
-
-                ' =================================================
-                ' HEADER STYLE
-                ' =================================================
-
-                Dim headerRange As IXLRange =
-                    ws.Range(
-                        1,
-                        1,
-                        1,
-                        dt.Columns.Count
-                    )
-
-
-                headerRange.Style.Font.Bold =
-                    True
-
-
-                headerRange.Style.Alignment.Horizontal =
-                    XLAlignmentHorizontalValues.Center
-
-
-                headerRange.Style.Alignment.Vertical =
-                    XLAlignmentVerticalValues.Center
-
-
-                headerRange.Style.Fill.BackgroundColor =
-                    XLColor.FromHtml(
-                        "#7B1E24"
-                    )
-
-
-                headerRange.Style.Font.FontColor =
-                    XLColor.White
-
-
-                ' =================================================
-                ' BORDERS
-                ' =================================================
-
-                If dt.Rows.Count > 0 Then
-
-                    Dim allRange As IXLRange =
-                        ws.Range(
-                            1,
-                            1,
-                            dt.Rows.Count + 1,
-                            dt.Columns.Count
-                        )
-
-
-                    allRange.Style.Border.TopBorder =
-                        XLBorderStyleValues.Thin
-
-                    allRange.Style.Border.BottomBorder =
-                        XLBorderStyleValues.Thin
-
-                    allRange.Style.Border.LeftBorder =
-                        XLBorderStyleValues.Thin
-
-                    allRange.Style.Border.RightBorder =
-                        XLBorderStyleValues.Thin
-
-                End If
-
-
-                ' =================================================
-                ' AUTO FILTER
-                ' =================================================
-
-                If dt.Rows.Count > 0 Then
-
-                    ws.Range(
-                        1,
-                        1,
-                        dt.Rows.Count + 1,
-                        dt.Columns.Count
-                    ).SetAutoFilter()
-
-                Else
-
-                    ws.Range(
-                        1,
-                        1,
-                        1,
-                        dt.Columns.Count
-                    ).SetAutoFilter()
-
-                End If
-
-
-                ' =================================================
-                ' FREEZE HEADER
-                ' =================================================
-
-                ws.SheetView.FreezeRows(
-                    1
-                )
-
-
-                ' =================================================
-                ' AUTO FIT COLUMNS
-                ' =================================================
-
-                ws.Columns().AdjustToContents()
-
-
-                ' =================================================
-                ' MAXIMUM COLUMN WIDTH
-                ' =================================================
-
-                For col As Integer =
-                    1 To dt.Columns.Count
-
-
-                    If ws.Column(col).Width > 50 Then
-
-                        ws.Column(col).Width =
-                            50
-
-                        ws.Column(col).Style.Alignment.WrapText =
-                            True
-
-                    End If
-
-                Next
-
-
-                ' =================================================
-                ' VERTICAL ALIGNMENT
-                ' =================================================
-
-                ws.CellsUsed().Style.Alignment.Vertical =
-                    XLAlignmentVerticalValues.Center
-
-
-                ' =================================================
-                ' FILE NAME
-                ' =================================================
-
-                Dim tablePart As String =
-                    "Query"
-
-
-                If ddlTables.SelectedValue <> "" Then
-
-                    Dim tableParts() As String =
-                        ddlTables.SelectedValue.Split("."c)
-
-
-                    If tableParts.Length = 2 Then
-
-                        tablePart =
-                            tableParts(1)
-
-                    End If
-
-                End If
-
-
-                Dim fileName As String =
-                    tablePart &
-                    "_" &
-                    DateTime.Now.ToString(
-                        "yyyyMMdd_HHmmss"
-                    ) &
-                    ".xlsx"
-
-
-                ' =================================================
-                ' SAVE TO MEMORY
-                ' =================================================
-
-                Using ms As New MemoryStream()
-
-
-                    workbook.SaveAs(
-                        ms
-                    )
-
-
-                    Dim fileBytes() As Byte =
-                        ms.ToArray()
-
-
-                    ' =============================================
-                    ' SEND XLSX TO BROWSER
-                    ' =============================================
-
-                    Response.Clear()
-                    Response.ClearContent()
-                    Response.ClearHeaders()
-
-                    Response.Buffer = True
-
-
-                    Response.ContentType =
-                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-
-
-                    Response.AddHeader(
-                        "Content-Disposition",
-                        "attachment; filename=""" &
-                        fileName &
-                        """"
-                    )
-
-
-                    Response.AddHeader(
-                        "Content-Length",
-                        fileBytes.Length.ToString()
-                    )
-
-
-                    Response.BinaryWrite(
-                        fileBytes
-                    )
-
-
-                    Response.Flush()
-
-
-                    HttpContext.Current.ApplicationInstance.CompleteRequest()
-
+                    workbookPart.Workbook.Save()
                 End Using
 
+                Dim fileBytes() As Byte = ms.ToArray()
+                Response.Clear()
+                Response.ClearContent()
+                Response.ClearHeaders()
+                Response.Buffer = True
+                Response.ContentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                Response.AddHeader("Content-Disposition", "attachment; filename=""" & fileName & """")
+                Response.AddHeader("Content-Length", fileBytes.Length.ToString())
+                Response.BinaryWrite(fileBytes)
+                Response.Flush()
+                HttpContext.Current.ApplicationInstance.CompleteRequest()
             End Using
-
 
         Catch ex As Exception
 

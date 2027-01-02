@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Collections.Generic
 Imports System.Configuration
 Imports System.Data
@@ -136,7 +136,9 @@ Partial Public Class CityTerminalShuttle
         If TypeOf ex Is UnauthorizedAccessException Then Return New With {.ok = False, .error = ex.Message}
         If TypeOf ex Is ApplicationException Then Return New With {.ok = False, .error = ex.Message}
         System.Diagnostics.Trace.TraceError("CityTerminalShuttle: " & ex.ToString())
-        Return New With {.ok = False, .error = "Unable to complete the shuttle request. Check the database setup and IIS log."}
+        Dim msg As String = ex.Message
+        If msg Is Nothing OrElse msg.Trim() = "" Then msg = "Unable to complete the shuttle request."
+        Return New With {.ok = False, .error = msg}
     End Function
 
     <WebMethod(EnableSession:=True), ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
@@ -196,16 +198,17 @@ Partial Public Class CityTerminalShuttle
                             plate = old.BusNumber
                             driver = old.DriverName
                         Else
-                            Using cmd As New SqlCommand("SELECT DISTINCT LTRIM(RTRIM(Bus)) AS BusNumber,LTRIM(RTRIM(ISNULL(drname,N''))) AS DriverName FROM dbo.Bus WHERE Buss=@Code AND NULLIF(LTRIM(RTRIM(ISNULL(Bus,N''))),N'') IS NOT NULL", con, tx)
-                                cmd.Parameters.Add("@Code", SqlDbType.Int).Value = Integer.Parse(code, CultureInfo.InvariantCulture)
+                            Using cmd As New SqlCommand("SELECT TOP 1 LTRIM(RTRIM(Bus)) AS BusNumber, COALESCE(NULLIF(LTRIM(RTRIM(Driver)), N''), NULLIF(LTRIM(RTRIM(drname)), N''), N'') AS DriverName FROM dbo.bus WHERE RIGHT(N'000' + LTRIM(RTRIM(CONVERT(NVARCHAR(50), Buss))), 3) = @PaddedCode AND NULLIF(LTRIM(RTRIM(ISNULL(Bus,N''))),N'') IS NOT NULL ORDER BY CASE WHEN LTRIM(RTRIM(CONVERT(NVARCHAR(50), Buss))) = @RawCode THEN 0 ELSE 1 END, tdid", con, tx)
+                                cmd.Parameters.Add("@PaddedCode", SqlDbType.NVarChar, 3).Value = code
+                                cmd.Parameters.Add("@RawCode", SqlDbType.NVarChar, 10).Value = Integer.Parse(code, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)
                                 Using r As SqlDataReader = cmd.ExecuteReader()
                                     If Not r.Read() Then Throw New ApplicationException("Bus " & code & " was not found.")
-                                    plate = Convert.ToString(r("BusNumber"))
-                                    driver = Convert.ToString(r("DriverName"))
-                                    If r.Read() Then Throw New ApplicationException("Bus " & code & " has multiple assignments. Correct the bus records first.")
+                                    plate = Convert.ToString(r("BusNumber")).Trim()
+                                    driver = Convert.ToString(r("DriverName")).Trim()
                                 End Using
                             End Using
-                            If plate.Length > 30 OrElse driver.Length > 100 Then Throw New ApplicationException("Bus or driver data exceeds the supported length.")
+                            If plate.Length > 30 Then plate = plate.Substring(0, 30)
+                            If driver.Length > 100 Then driver = driver.Substring(0, 100)
                         End If
                     End If
                     If old.BusCode = code AndAlso old.BusNumber = plate AndAlso old.DriverName = driver AndAlso old.Remarks = note Then

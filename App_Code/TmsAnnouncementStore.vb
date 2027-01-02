@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -53,16 +53,16 @@ Public NotInheritable Class TmsAnnouncementStore
         If UserID() = 0 OrElse ViewingAs() Then Throw New UnauthorizedAccessException()
         Using c As SqlConnection = Connection()
             c.Open()
-            Using tr As SqlTransaction = c.BeginTransaction(IsolationLevel.Serializable)
-                Using cmd As New SqlCommand("INSERT INTO dbo.MovementAnnouncementReads (AnnouncementID,UserID,UserName,AnnouncementDate,ReadDate) SELECT A.AnnouncementID,@u,@n,A.CreatedDate,GETDATE() FROM dbo.MovementAnnouncements A WITH (UPDLOCK,HOLDLOCK) WHERE A.AnnouncementID=@id AND A.IsActive=1 AND A.CreatedDate=@d AND NOT EXISTS (SELECT 1 FROM dbo.MovementAnnouncementReads R WITH (UPDLOCK,HOLDLOCK) WHERE R.AnnouncementID=A.AnnouncementID AND R.UserID=@u)", c, tr)
+            Try
+                Using cmd As New SqlCommand("INSERT INTO dbo.MovementAnnouncementReads (AnnouncementID,UserID,UserName,AnnouncementDate,ReadDate) SELECT A.AnnouncementID,@u,@n,A.CreatedDate,GETDATE() FROM dbo.MovementAnnouncements A WHERE A.AnnouncementID=@id AND A.IsActive=1 AND NOT EXISTS (SELECT 1 FROM dbo.MovementAnnouncementReads R WHERE R.AnnouncementID=A.AnnouncementID AND R.UserID=@u)", c)
                     cmd.Parameters.Add("@u", SqlDbType.NVarChar, 100).Value = UserID().ToString(CultureInfo.InvariantCulture)
                     cmd.Parameters.Add("@n", SqlDbType.NVarChar, 150).Value = UserName().Substring(0, Math.Min(150, UserName().Length))
                     cmd.Parameters.Add("@id", SqlDbType.Int).Value = id
-                    cmd.Parameters.Add("@d", SqlDbType.DateTime).Value = created
                     cmd.ExecuteNonQuery()
                 End Using
-                tr.Commit()
-            End Using
+            Catch ex As SqlException When ex.Number = 2601 OrElse ex.Number = 2627
+                ' Already marked as read by this user; treat as success.
+            End Try
         End Using
     End Sub
 End Class

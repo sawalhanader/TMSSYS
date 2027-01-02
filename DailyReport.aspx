@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="DailyReport.aspx.vb" Inherits="DailyReport" ResponseEncoding="utf-8" MaintainScrollPositionOnPostback="true" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="DailyReport.aspx.vb" Inherits="DailyReport" ResponseEncoding="utf-8" MaintainScrollPositionOnPostback="true" %>
 
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" dir="rtl" lang="ar">
@@ -273,6 +273,8 @@
         }
     </script>
 
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -280,7 +282,7 @@
     <div class="page">
         <div class="card">
             <div class="titleRow">
-                <div class="title">التقرير اليومي</div>
+                <div class="title tms-hide-tab-header">التقرير اليومي</div>
                 <div class="btns no-print">
                     <asp:Button ID="btnSearch" runat="server" Text="بحث" CssClass="btn btn-primary" />
                     <asp:Button ID="btnToday" runat="server" Text="اليوم" CssClass="btn btn-light" />

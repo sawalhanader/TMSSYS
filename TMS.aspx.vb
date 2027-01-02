@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.IO
@@ -200,56 +200,6 @@ Partial Public Class TMS
                         Return granted IsNot Nothing AndAlso
                                granted IsNot DBNull.Value AndAlso
                                Convert.ToBoolean(granted)
-                    End Using
-                End Using
-            Catch
-                Return False
-            End Try
-        End Get
-    End Property
-
-    ' Returns True when the current user may open the All Bus Locator page.
-    ' Administrators always have access. Any other user can be granted access
-    ' individually from User Management.
-    Protected ReadOnly Property CanViewAllBusLocator As Boolean
-        Get
-            If IsAdminUser() Then
-                Return True
-            End If
-
-            Dim userID As Integer = 0
-
-            If Session("UserID") Is Nothing OrElse
-               Not Integer.TryParse(Convert.ToString(Session("UserID")), userID) Then
-                Return False
-            End If
-
-            Try
-                Using con As New SqlConnection(ConnectionString)
-                    con.Open()
-
-                    Using columnCmd As New SqlCommand(
-                        "SELECT CASE WHEN COL_LENGTH('userr','BusLocatorAccess') IS NULL " &
-                        "THEN 0 ELSE 1 END", con)
-
-                        If Convert.ToInt32(columnCmd.ExecuteScalar()) <> 1 Then
-                            Return False
-                        End If
-                    End Using
-
-                    Using cmd As New SqlCommand(
-                        "SELECT TOP 1 ISNULL(BusLocatorAccess,0) " &
-                        "FROM [userr] WHERE ID=@ID", con)
-
-                        cmd.Parameters.Add("@ID", SqlDbType.Int).Value = userID
-
-                        Dim value As Object = cmd.ExecuteScalar()
-
-                        If value Is Nothing OrElse value Is DBNull.Value Then
-                            Return False
-                        End If
-
-                        Return Convert.ToBoolean(value)
                     End Using
                 End Using
             Catch
@@ -675,7 +625,15 @@ Partial Public Class TMS
 
         ScriptManager1.RegisterAsyncPostBackControl(btnContextCommand)
 
-        If Not IsPostBack Then
+        If IsPostBack Then
+            ' Clear server-side popup display flags so closed popups never reopen
+            ' from stale ViewState on auto-refresh or unrelated postbacks.
+            pnlInsertCrew.Style("display") = "none"
+            pnlAddFlightOverlay.Style("display") = "none"
+            pnlAddFlight.Style("display") = "none"
+            pnlEditFlightOverlay.Style("display") = "none"
+            pnlEditFlight.Style("display") = "none"
+        Else
             txtRosterDate.Text = Date.Today.ToString("dd/MM/yyyy")
             SecondRosterDateControl.Text = Date.Today.AddDays(1).ToString("dd/MM/yyyy")
             DualDateSplitControl.Value = "0"
@@ -2836,10 +2794,12 @@ Partial Public Class TMS
                     )
 
                     hfRosterEditing.Value = "0"
+                    LoadRoster()
+                    updRoster.Update()
 
                     ScriptManager.RegisterStartupScript(
-                        Me,
-                        Me.GetType(),
+                        btnContextCommand,
+                        btnContextCommand.GetType(),
                         "ConfirmPermanentRosterDelete_" &
                         DateTime.Now.Ticks.ToString(),
                         "confirmRosterRowPermanentlyDeleted(" &
@@ -5236,16 +5196,6 @@ Partial Public Class TMS
                             )
                         End If
 
-                        archivedRows =
-                            ArchiveExistingLiveRoster(
-                                con,
-                                transaction,
-                                rosterDate,
-                                batchID,
-                                sourceFileName,
-                                GetCurrentUserID()
-                            )
-
                         DeleteLiveRosterForDate(
                             con,
                             transaction,
@@ -5306,9 +5256,7 @@ Partial Public Class TMS
                 FormatRosterDisplayDate(rosterDate) &
                 ". " &
                 stagedRows.ToString() &
-                " row(s) are live. " &
-                archivedRows.ToString() &
-                " previous row(s) were archived."
+                " row(s) are live (previous rows for this date were replaced)."
             )
 
         Catch ex As Exception
@@ -5921,8 +5869,7 @@ Partial Public Class TMS
 
             Dim sql As String =
                 "SELECT " &
-                "CASE WHEN OBJECT_ID(N'dbo.RosterUpload_Staging',N'U') IS NULL THEN 0 ELSE 1 END AS HasStaging, " &
-                "CASE WHEN OBJECT_ID(N'dbo.FullRoster_Archive',N'U') IS NULL THEN 0 ELSE 1 END AS HasArchive"
+                "CASE WHEN OBJECT_ID(N'dbo.RosterUpload_Staging',N'U') IS NULL THEN 0 ELSE 1 END AS HasStaging"
 
             Using cmd As New SqlCommand(sql, con)
 
@@ -5937,11 +5884,10 @@ Partial Public Class TMS
                         )
                     End If
 
-                    If Convert.ToInt32(reader("HasStaging")) = 0 OrElse
-                       Convert.ToInt32(reader("HasArchive")) = 0 Then
+                    If Convert.ToInt32(reader("HasStaging")) = 0 Then
 
                         Throw New ApplicationException(
-                            "RosterUpload_Staging and FullRoster_Archive must be created before using safe roster upload."
+                            "RosterUpload_Staging must be created before using safe roster upload."
                         )
 
                     End If

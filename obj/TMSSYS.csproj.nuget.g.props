@@ -1,0 +1,2554 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <RestoreSuccess Condition=" '$(RestoreSuccess)' == '' ">True</RestoreSuccess>
+    <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
+    <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
+    <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">$(UserProfile)\.nuget\packages\</NuGetPackageRoot>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\karam\.nuget\packages\;C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages</NuGetPackageFolders>
+    <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
+    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">7.0.0</NuGetToolVersion>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <SourceRoot Include="C:\Users\karam\.nuget\packages\" />
+    <SourceRoot Include="C:\Program Files (x86)\Microsoft Visual Studio\Shared\NuGetPackages\" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Accordion.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Accordion.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Accordion.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Accordion.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Accordion.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Accordion.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AjaxFileUpload.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AjaxFileUpload.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AjaxFileUpload.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AjaxFileUpload.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AjaxFileUpload.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AjaxFileUpload.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AlwaysVisibleControl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AlwaysVisibleControl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AlwaysVisibleControl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AlwaysVisibleControl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AlwaysVisibleControl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AlwaysVisibleControl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Animation.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Animation.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Animation.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Animation.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Animation.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Animation.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AnimationScripts.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AnimationScripts.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AnimationScripts.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AnimationScripts.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AnimationScripts.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AnimationScripts.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AreaChart.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AreaChart.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AreaChart.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AreaChart.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AreaChart.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AreaChart.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AsyncFileUpload.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AsyncFileUpload.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AsyncFileUpload.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AsyncFileUpload.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AsyncFileUpload.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AsyncFileUpload.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AutoComplete.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AutoComplete.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AutoComplete.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AutoComplete.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\AutoComplete.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\AutoComplete.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BalloonPopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BalloonPopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BalloonPopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BalloonPopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BalloonPopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BalloonPopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BarChart.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BarChart.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BarChart.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BarChart.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BarChart.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BarChart.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BaseScripts.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BaseScripts.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BaseScripts.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BaseScripts.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BaseScripts.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BaseScripts.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BubbleChart.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BubbleChart.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BubbleChart.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BubbleChart.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\BubbleChart.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\BubbleChart.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Calendar.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Calendar.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Calendar.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Calendar.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Calendar.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Calendar.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CascadingDropDown.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CascadingDropDown.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\CascadingDropDown.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CascadingDropDown.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CascadingDropDown.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\CascadingDropDown.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CollapsiblePanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CollapsiblePanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\CollapsiblePanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CollapsiblePanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\CollapsiblePanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\CollapsiblePanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ColorPicker.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ColorPicker.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ColorPicker.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ColorPicker.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ColorPicker.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ColorPicker.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComboBox.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComboBox.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ComboBox.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComboBox.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComboBox.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ComboBox.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.DateTime.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.DateTime.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.DateTime.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.DateTime.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.DateTime.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.DateTime.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.Threading.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.Threading.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.Threading.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.Threading.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.Threading.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.Threading.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Common.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Common.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.DragDrop.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.DragDrop.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Compat.DragDrop.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.DragDrop.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.DragDrop.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Compat.DragDrop.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.Timer.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.Timer.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Compat.Timer.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.Timer.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Compat.Timer.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Compat.Timer.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComponentSet.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComponentSet.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ComponentSet.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComponentSet.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ComponentSet.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ComponentSet.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ConfirmButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ConfirmButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ConfirmButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ConfirmButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ConfirmButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ConfirmButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DraggableListItem.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DraggableListItem.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DraggableListItem.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DraggableListItem.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DraggableListItem.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DraggableListItem.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropDown.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropDown.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropDown.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropDown.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropDown.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropDown.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropShadow.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropShadow.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropShadow.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropShadow.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropShadow.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropShadow.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropWatcher.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropWatcher.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropWatcher.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropWatcher.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DropWatcher.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DropWatcher.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DynamicPopulate.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DynamicPopulate.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DynamicPopulate.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DynamicPopulate.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\DynamicPopulate.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\DynamicPopulate.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FilteredTextBox.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FilteredTextBox.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\FilteredTextBox.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FilteredTextBox.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FilteredTextBox.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\FilteredTextBox.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FloatingBehavior.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FloatingBehavior.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\FloatingBehavior.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FloatingBehavior.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\FloatingBehavior.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\FloatingBehavior.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Hover.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Hover.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Hover.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Hover.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Hover.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Hover.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HoverMenu.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HoverMenu.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HoverMenu.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HoverMenu.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HoverMenu.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HoverMenu.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.DesignPanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.DesignPanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanelEventHandler.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanelEventHandler.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.DesignPanelEventHandler.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanelEventHandler.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.DesignPanelEventHandler.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.DesignPanelEventHandler.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.EditPanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.EditPanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.EditPanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.EditPanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.EditPanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.EditPanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Editor.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Editor.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Editor.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Editor.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Editor.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Editor.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Enums.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Enums.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Enums.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Enums.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Enums.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Enums.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Events.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Events.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Events.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Events.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Events.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Events.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ExecCommandEmulation.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ExecCommandEmulation.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ExecCommandEmulation.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ExecCommandEmulation.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ExecCommandEmulation.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ExecCommandEmulation.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlEditor.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlEditor.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.HtmlEditor.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlEditor.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlEditor.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.HtmlEditor.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlPanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlPanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.HtmlPanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlPanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.HtmlPanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.HtmlPanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ModePanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ModePanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ModePanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ModePanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ModePanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ModePanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedPopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedPopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.AttachedPopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedPopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedPopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.AttachedPopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedTemplatePopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedTemplatePopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.AttachedTemplatePopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedTemplatePopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.AttachedTemplatePopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.AttachedTemplatePopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.BaseColorsPopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.BaseColorsPopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.BaseColorsPopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.BaseColorsPopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.BaseColorsPopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.BaseColorsPopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.LinkProperties.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.LinkProperties.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.LinkProperties.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.LinkProperties.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.LinkProperties.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.LinkProperties.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.OkCancelAttachedTemplatePopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.Popup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.Popup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.Popup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.Popup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.Popup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.Popup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBGIButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBGIButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupBGIButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBGIButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBGIButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupBGIButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBoxButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBoxButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupBoxButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBoxButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupBoxButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupBoxButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupCommonButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupCommonButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupCommonButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupCommonButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Popups.PopupCommonButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Popups.PopupCommonButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.PreviewPanel.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.PreviewPanel.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.PreviewPanel.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.PreviewPanel.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.PreviewPanel.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.PreviewPanel.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Toolbar.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Toolbar.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Toolbar.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Toolbar.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.Toolbar.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.Toolbar.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorClear.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorClear.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BackColorClear.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorClear.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorClear.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BackColorClear.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BackColorSelector.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Bold.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Bold.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Bold.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Bold.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Bold.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Bold.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BoxButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BoxButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BoxButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BoxButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BoxButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BoxButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BulletedList.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BulletedList.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BulletedList.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BulletedList.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.BulletedList.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.BulletedList.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ColorButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ColorButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorSelector.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorSelector.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ColorSelector.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorSelector.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ColorSelector.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ColorSelector.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.CommonButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.CommonButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.CommonButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.CommonButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.CommonButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.CommonButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Copy.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Copy.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Copy.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Copy.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Copy.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Copy.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Cut.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Cut.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Cut.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Cut.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Cut.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Cut.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DecreaseIndent.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignMode.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignMode.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignMode.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignMode.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignMode.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignMode.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeBoxButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeImageButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModePopupImageButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.DesignModeSelectButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.EditorToggleButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedBackColor.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedColorButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FixedForeColor.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontName.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontName.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FontName.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontName.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontName.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FontName.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontSize.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontSize.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FontSize.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontSize.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.FontSize.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.FontSize.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColor.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColor.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColor.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColor.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColor.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColor.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColorClear.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ForeColorSelector.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.HorizontalSeparator.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HtmlMode.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HtmlMode.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.HtmlMode.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HtmlMode.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.HtmlMode.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.HtmlMode.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ImageButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ImageButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ImageButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ImageButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ImageButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ImageButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.IncreaseIndent.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertHR.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertHR.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.InsertHR.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertHR.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertHR.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.InsertHR.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertLink.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertLink.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.InsertLink.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertLink.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.InsertLink.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.InsertLink.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Italic.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Italic.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Italic.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Italic.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Italic.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Italic.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyCenter.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyFull.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyFull.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyFull.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyFull.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyFull.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyFull.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyLeft.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyRight.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyRight.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyRight.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyRight.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.JustifyRight.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.JustifyRight.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Ltr.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Ltr.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Ltr.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Ltr.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Ltr.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Ltr.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.MethodButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.MethodButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.MethodButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.MethodButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.MethodButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.MethodButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ModeButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ModeButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ModeButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ModeButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.ModeButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.ModeButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.OkCancelPopupButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OrderedList.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OrderedList.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.OrderedList.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OrderedList.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.OrderedList.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.OrderedList.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paragraph.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paragraph.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Paragraph.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paragraph.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paragraph.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Paragraph.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paste.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paste.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Paste.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paste.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Paste.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Paste.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteText.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteText.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PasteText.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteText.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteText.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PasteText.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteWord.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteWord.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PasteWord.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteWord.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PasteWord.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PasteWord.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PreviewMode.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PreviewMode.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PreviewMode.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PreviewMode.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.PreviewMode.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.PreviewMode.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Redo.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Redo.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Redo.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Redo.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Redo.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Redo.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveAlignment.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveLink.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveLink.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveLink.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveLink.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveLink.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveLink.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.RemoveStyles.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Rtl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Rtl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Rtl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Rtl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Rtl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Rtl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SelectButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SelectButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SelectButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SelectButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SelectButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SelectButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Selector.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Selector.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Selector.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Selector.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Selector.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Selector.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.StrikeThrough.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SubScript.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SubScript.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SubScript.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SubScript.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SubScript.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SubScript.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SuperScript.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SuperScript.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SuperScript.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SuperScript.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.SuperScript.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.SuperScript.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Underline.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Underline.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Underline.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Underline.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Underline.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Underline.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Undo.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Undo.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Undo.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Undo.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditor.ToolbarButtons.Undo.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditor.ToolbarButtons.Undo.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditorExtender.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditorExtender.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditorExtender.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditorExtender.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\HtmlEditorExtender.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\HtmlEditorExtender.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\LineChart.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\LineChart.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\LineChart.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\LineChart.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\LineChart.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\LineChart.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ListSearch.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ListSearch.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ListSearch.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ListSearch.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ListSearch.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ListSearch.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ar.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ar.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ar.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ar.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ar.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ar.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_cs.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_cs.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_cs.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_cs.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_cs.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_cs.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_de.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_de.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_de.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_de.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_de.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_de.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_es.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_es.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_es.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_es.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_es.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_es.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_fr.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_fr.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_fr.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_fr.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_fr.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_fr.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_he.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_he.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_he.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_he.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_he.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_he.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_hi.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_hi.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_hi.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_hi.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_hi.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_hi.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_it.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_it.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_it.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_it.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_it.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_it.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ja.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ja.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ja.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ja.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ja.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ja.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ko.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ko.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ko.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ko.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ko.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ko.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_nl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_nl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_nl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_nl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_nl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_nl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_pl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_pl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pt.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pt.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_pt.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pt.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_pt.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_pt.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ru.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ru.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ru.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ru.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_ru.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_ru.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_tr.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_tr.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_tr.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_tr.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_tr.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_tr.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHS.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHS.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_zh-CHS.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHS.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHS.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_zh-CHS.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHT.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHT.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_zh-CHT.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHT.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Localization\Resources_zh-CHT.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Localization\Resources_zh-CHT.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEdit.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEdit.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MaskedEdit.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEdit.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEdit.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MaskedEdit.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEditValidator.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEditValidator.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MaskedEditValidator.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEditValidator.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MaskedEditValidator.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MaskedEditValidator.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ModalPopup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ModalPopup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ModalPopup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ModalPopup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ModalPopup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ModalPopup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MultiHandleSlider.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MultiHandleSlider.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MultiHandleSlider.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MultiHandleSlider.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MultiHandleSlider.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MultiHandleSlider.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MutuallyExclusiveCheckBox.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MutuallyExclusiveCheckBox.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MutuallyExclusiveCheckBox.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MutuallyExclusiveCheckBox.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\MutuallyExclusiveCheckBox.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\MutuallyExclusiveCheckBox.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NoBot.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NoBot.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\NoBot.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NoBot.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NoBot.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\NoBot.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NumericUpDown.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NumericUpDown.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\NumericUpDown.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NumericUpDown.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\NumericUpDown.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\NumericUpDown.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PagingBulletedList.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PagingBulletedList.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PagingBulletedList.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PagingBulletedList.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PagingBulletedList.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PagingBulletedList.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PasswordStrength.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PasswordStrength.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PasswordStrength.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PasswordStrength.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PasswordStrength.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PasswordStrength.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PieChart.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PieChart.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PieChart.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PieChart.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PieChart.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PieChart.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Popup.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Popup.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Popup.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Popup.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Popup.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Popup.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PopupControl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PopupControl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PopupControl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PopupControl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\PopupControl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\PopupControl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\README.txt" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\README.txt')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\README.txt</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Rating.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Rating.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Rating.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Rating.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Rating.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Rating.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ResizableControl.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ResizableControl.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ResizableControl.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ResizableControl.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ResizableControl.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ResizableControl.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\RoundedCorners.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\RoundedCorners.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\RoundedCorners.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\RoundedCorners.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\RoundedCorners.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\RoundedCorners.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Seadragon.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Seadragon.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Seadragon.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Seadragon.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Seadragon.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Seadragon.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\SlideShow.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\SlideShow.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\SlideShow.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\SlideShow.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\SlideShow.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\SlideShow.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Slider.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Slider.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Slider.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Slider.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Slider.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Slider.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Tabs.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Tabs.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Tabs.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Tabs.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\Tabs.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\Tabs.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\TextBoxWatermark.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\TextBoxWatermark.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\TextBoxWatermark.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\TextBoxWatermark.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\TextBoxWatermark.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\TextBoxWatermark.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ToggleButton.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ToggleButton.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ToggleButton.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ToggleButton.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ToggleButton.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ToggleButton.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\UpdatePanelAnimation.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\UpdatePanelAnimation.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\UpdatePanelAnimation.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\UpdatePanelAnimation.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\UpdatePanelAnimation.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\UpdatePanelAnimation.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ValidatorCallout.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ValidatorCallout.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ValidatorCallout.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ValidatorCallout.min.js" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Scripts\ValidatorCallout.min.js')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Scripts\ValidatorCallout.min.js</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\Backgrounds_static.css" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\Backgrounds_static.css')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Styles\Backgrounds_static.css</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\Backgrounds_static.min.css" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\Backgrounds_static.min.css')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Styles\Backgrounds_static.min.css</Link>
+    </Content>
+    <Content Include="$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\README.txt" Condition="Exists('$(NuGetPackageRoot)webformsforcore.ajaxcontroltoolkit\1.7.3\contentFiles\any\net10.0\Styles\README.txt')">
+      <NuGetPackageId>WebFormsForCore.AjaxControlToolkit</NuGetPackageId>
+      <NuGetPackageVersion>1.7.3</NuGetPackageVersion>
+      <NuGetItemType>Content</NuGetItemType>
+      <Pack>false</Pack>
+      <Private>False</Private>
+      <Link>Styles\README.txt</Link>
+    </Content>
+  </ItemGroup>
+  <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.props" Condition="Exists('$(NuGetPackageRoot)microsoft.codeanalysis.analyzers\5.9.0\buildTransitive\Microsoft.CodeAnalysis.Analyzers.props')" />
+    <Import Project="$(NuGetPackageRoot)corewcf.primitives\1.9.1\buildTransitive\CoreWCF.Primitives.props" Condition="Exists('$(NuGetPackageRoot)corewcf.primitives\1.9.1\buildTransitive\CoreWCF.Primitives.props')" />
+    <Import Project="$(NuGetPackageRoot)webformsforcore.build\1.7.3\build\net10.0\WebFormsForCore.Build.props" Condition="Exists('$(NuGetPackageRoot)webformsforcore.build\1.7.3\build\net10.0\WebFormsForCore.Build.props')" />
+  </ImportGroup>
+  <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <PkgMicrosoft_CodeAnalysis_Analyzers Condition=" '$(PkgMicrosoft_CodeAnalysis_Analyzers)' == '' ">C:\Users\karam\.nuget\packages\microsoft.codeanalysis.analyzers\5.9.0</PkgMicrosoft_CodeAnalysis_Analyzers>
+  </PropertyGroup>
+</Project>

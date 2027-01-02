@@ -1,9 +1,11 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="UserActivityLog.aspx.vb" Inherits="UserActivityLog" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="UserActivityLog.aspx.vb" Inherits="UserActivityLog" %>
 
 <!DOCTYPE html>
 <html dir="rtl">
 <head id="Head1" runat="server">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>سجل المستخدمين</title>
+    <link rel="stylesheet" href="css/tms-unified.css" />
 
     <style>
         body {
@@ -21,8 +23,7 @@
         }
 
         h2 {
-            color: #7f0000;
-            margin-top: 0;
+            display: none;
         }
 
         .filters {
@@ -86,6 +87,7 @@
             white-space: normal;
         }
     </style>
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -93,7 +95,7 @@
 
     <div class="card">
 
-        <h2>سجل المستخدمين</h2>
+        <h2 class="tms-hide-tab-header">سجل المستخدمين</h2>
 
         <asp:Label ID="lblMsg" runat="server" CssClass="msg"></asp:Label>
 

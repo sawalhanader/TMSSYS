@@ -1,4 +1,4 @@
-﻿<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="TMS.aspx.vb" Inherits="TMS" MaintainScrollPositionOnPostBack="false" ResponseEncoding="utf-8" %>
+<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="TMS.aspx.vb" Inherits="TMS" MaintainScrollPositionOnPostBack="false" ResponseEncoding="utf-8" %>
 <script runat="server">
 Private Function V30Grant(ByVal column As String) As Boolean
     Dim uid As Integer
@@ -33,6 +33,7 @@ End Function
 <head id="Head1" runat="server">
 <title>Transportation Roster</title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <script type="text/javascript">
     /* Apply saved DM Note width before the grid paints; no measuring/reflow on load. */
     (function () {
@@ -48,6 +49,7 @@ End Function
     })();
 </script>
 <!-- jQuery + jQuery UI + Timepicker: same setup used by order.aspx -->
+<link rel="stylesheet" href="css/tms-unified.css" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js" type="text/javascript"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript"></script>
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
@@ -4315,7 +4317,9 @@ display: none !important;
 .crew-hover-card {
     position: fixed;
     display: none;
-    width: 350px;
+    width: 390px;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
     z-index: 1000000;
     border: 1px solid #9fb2c1;
     border-radius: 7px;
@@ -4333,24 +4337,27 @@ display: none !important;
     border-radius: 6px 6px 0 0;
 }
 .crew-hover-card-body {
-    display: table;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
     width: 100%;
     padding: 12px;
+    box-sizing: border-box;
 }
 .crew-hover-card-details {
-    display: table-cell;
-    vertical-align: top;
-    padding-right: 12px;
+    flex: 1 1 auto;
+    min-width: 0;
 }
 .crew-hover-card-photo-cell {
-    display: table-cell;
+    flex: 0 0 92px;
     width: 92px;
-    vertical-align: top;
 }
 .crew-hover-card-photo {
     width: 82px;
     height: 100px;
+    max-width: 100%;
     display: block;
+    object-fit: cover;
     border: 1px solid #b9c7d1;
     border-radius: 5px;
     background: #f2f4f6;
@@ -4541,21 +4548,37 @@ display: none !important;
 #mainTabsBar.main-tabs-bar {
   height: 143px !important;
   padding: 99px 16px 0 !important;
-  background: linear-gradient(#123955,#143b5a) !important;
+  background: #143b5a !important;
   border-bottom: 1px solid #14344d !important;
   overflow: visible !important;
   box-shadow: 0 2px 9px rgba(14,45,70,.16) !important;
 }
+#mainTabsScroll {
+  position: absolute;
+  top: 99px;
+  right: 0;
+  left: 0;
+  height: 44px;
+  padding: 0 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+#mainTabsScroll > .main-tab-button,
+#mainTabsScroll > .tms-notification-tab {
+  vertical-align: top;
+}
 #tmsBrandBanner.tms-brand-banner {
   position: absolute; top: 0; left: 0; right: 0;
   height: 94px;
-  /* One continuous header image. Wider sizing places the original cloud
-     region behind the account area without a repeated-image seam. */
   background-color: #123b5b;
-  background-image: url('Images/tms_header_banner.jpg');
+  background-image: url('Images/rj_tms_header_v9.svg');
   background-repeat: no-repeat;
   background-position: left top;
-  background-size: 125% 100%;
+  background-size: cover;
   border-bottom: 1px solid rgba(255,255,255,.12);
   pointer-events:none;
 }
@@ -4580,20 +4603,23 @@ display: none !important;
   height:34px !important; line-height:20px !important; padding:7px 13px !important;
   border-radius:6px !important; background:linear-gradient(#c52a34,#a41823) !important;
 }
+.main-tab-page#tabRoster #rosterFixedHeader .tms-hide-tab-header {
+  display: none !important;
+}
 .main-tab-page { top: 143px !important; }
 .roster-fixed-header {top:143px !important;padding: 10px 15px 8px !important;background:#f2f6fa !important;}
 .roster-fixed-header .page-title {
   display:flex;align-items:center;gap:17px;
   min-height:69px;margin-bottom:8px;padding:10px 23px !important;
   border-radius:11px !important; border:1px solid #1e5a80;
-  background:linear-gradient(90deg,#113d62 0%,#1d5078 57%,rgba(25,76,111,.7) 100%),url('Images/tms_airport_banner.jpg') right center / auto 100% no-repeat !important;
+  background:#1d4e78 !important;
   box-shadow: 0 3px 10px rgba(17,49,79,.12);
   color:#fff !important;font-size:23px !important;font-weight:700 !important;
 }
 .tms-title-bus {display:inline-flex;align-items:center;justify-content:center; width:48px;height:47px; flex:none;border:1px solid rgba(255,255,255,.16);border-radius:9px;background:rgba(255,255,255,.06);}
 .tms-title-divider {width:2px;height:40px;background:rgba(255,255,255,.48);flex:none;}
 /* Older CSS has a fixed 50px page offset; preserve dynamic grid positioning using the new bar height. */
-@media(max-width:1100px){#mainTabsBar.main-tabs-bar{overflow:visible !important;white-space:nowrap !important;}#mainTabsBar .main-tab-button{padding:0 9px !important;}}
+@media(max-width:1100px){#mainTabsBar .main-tab-button{padding:0 9px !important;}}
 </style>
 
 <style type="text/css">
@@ -5026,6 +5052,20 @@ html.tms-events-minimized #rosterGridViewport.grid-container {bottom:8px !import
 }
 </style>
 <style type="text/css">
+@media (max-width: 760px) {
+    #mainTabsScroll {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    #mainTabsBar .main-tab-button {
+        padding-right: 9px !important;
+        padding-left: 9px !important;
+    }
+}
+</style>
+
+<style type="text/css">
 /* SMART OPERATIONAL ALERTS | 25/11/2026 | roster-only, no changes to row status colors */
 #tmsSmartAlertsOpen.tms-smart-open {
     height:31px;display:inline-flex;align-items:center;gap:7px;max-width:170px;
@@ -5309,6 +5349,15 @@ body.tms-ticker-active #tmsNoticeTicker {display:flex;}
 #tabCrewModification .v32-management-shell.menu-collapsed .v32-content-area{left:48px}
 #tabCrewModification .v32-management-shell.menu-collapsed .v32-menu-heading,#tabCrewModification .v32-management-shell.menu-collapsed .v32-tree-label,#tabCrewModification .v32-management-shell.menu-collapsed .v32-tree-children{display:none}
 #tabCrewModification .v32-management-shell.menu-collapsed .v32-tree-parent{width:34px;padding:0}
+@media(max-width:720px){
+  #tmsHeaderTools.tms-header-tools{right:8px;gap:3px;}
+  #tmsHeaderTools .tms-header-separator{display:none;}
+  #tmsHeaderTools .tms-header-account{min-width:0;max-width:44px;padding:5px;gap:0;justify-content:center;}
+  #tmsHeaderTools .tms-header-identity,#tmsHeaderTools .tms-header-account>span[aria-hidden="true"]{display:none;}
+}
+@media(min-width:768px){
+  body{zoom:.8;}
+}
 </style>
 </head>
 <body>
@@ -5366,7 +5415,7 @@ body.tms-ticker-active #tmsNoticeTicker {display:flex;}
       <% End If %>
       <% If Convert.ToString(Session("per")) = "3" OrElse Session("TmsOriginalAdminID") IsNot Nothing Then %>
       <div class="tms-switch-section" id="tmsSwitchSection">
-        <button type="button" class="tms-dropdown-action" id="tmsSwitchMenuButton" title="Hover or click to view users" onclick="return tmsToggleUserSwitchPanel();" aria-expanded="false">
+        <button type="button" class="tms-dropdown-action" id="tmsSwitchMenuButton" title="Click to view users" onclick="return tmsToggleUserSwitchPanel();" aria-expanded="false">
           <span aria-hidden="true">&#8644;</span><strong>Login as User</strong><span style="margin-left:auto">&#8250;</span>
         </button>
         <div id="tmsSwitchPanel" class="tms-switch-panel" style="display:none;">
@@ -5392,6 +5441,7 @@ Log Out
   </div>
 </div>
 
+<nav id="mainTabsScroll" aria-label="Application tabs">
 <input type="button"
 class="main-tab-button active"
 data-tab-id="tabRoster"
@@ -5403,13 +5453,6 @@ class="main-tab-button"
 data-tab-id="tabOrders"
 value="Orders"
 onclick="return showMainTab('tabOrders', this);" />
-<% If CanViewAllBusLocator Then %>
-<input type="button"
-class="main-tab-button"
-value="Bus Locator"
-title="Open the live locator containing all buses"
-onclick="window.open('BusLocator.aspx', 'TMSBusLocator'); return false;" />
-<% End If %>
 <input type="button"
 class="main-tab-button"
 data-tab-id="tabArrivals"
@@ -5437,13 +5480,6 @@ value="City Terminal Registration"
 onclick="return showMainTab('tabCityTerminalRegistration', this);" />
 <span id="tmsCityCount" class="tms-count-badge" style="display:none;" aria-live="polite"></span>
 </span>
-<% End If %>
-<% If TmsSmartCrewPlannerAccess.IsAllowed(System.Web.HttpContext.Current) Then %>
-<input type="button"
-class="main-tab-button"
-data-tab-id="tabSmartCrewPlanner"
-value="Smart Crew Planner"
-onclick="return showMainTab('tabSmartCrewPlanner', this);" />
 <% End If %>
 <% If Session("per") IsNot Nothing AndAlso
 (Convert.ToString(Session("per")) = "2" OrElse
@@ -5493,6 +5529,7 @@ data-tab-id="tabUserManagement"
 value="User Management"
 onclick="return showMainTab('tabUserManagement', this);" />
 <% End If %>
+</nav>
 
 <div id="tmsNoticeTicker" aria-label="Active announcements">
 <button type="button" id="tmsTickerLabel">&#9679; ANNOUNCEMENTS</button>
@@ -5505,7 +5542,7 @@ onclick="return showMainTab('tabUserManagement', this);" />
 <div id="tabRoster" class="main-tab-page active">
 <!-- Fixed toolbar. -->
 <div id="rosterFixedHeader" class="roster-fixed-header">
-<div class="page-title"><span class="tms-title-bus" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="22" rx="4"/><path d="M5 17h22M9 26v3M23 26v3M10 10h12"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="22" cy="21" r="1" fill="currentColor"/></svg></span><span class="tms-title-divider"></span><span>Transportation Roster</span></div>
+<div class="page-title tms-hide-tab-header"><span class="tms-title-bus" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="22" rx="4"/><path d="M5 17h22M9 26v3M23 26v3M10 10h12"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="22" cy="21" r="1" fill="currentColor"/></svg></span><span class="tms-title-divider"></span><span>Transportation Roster</span></div>
 <div class="toolbar tms-toolbar-refined">
   <span class="tms-toolbar-group tms-toolbar-upload">
 <!-- Modern roster upload is intentionally the first toolbar action. -->
@@ -6375,13 +6412,6 @@ CssClass="flight-popup-grid" EmptyDataText="No crew records were found.">
 class="main-tab-page"
 data-page-url="CityTerminalRegistration.aspx">
 <div class="tab-loading-message">Loading City Terminal registrations...</div>
-</div>
-<% End If %>
-<% If TmsSmartCrewPlannerAccess.IsAllowed(System.Web.HttpContext.Current) Then %>
-<div id="tabSmartCrewPlanner"
-class="main-tab-page"
-data-page-url="SmartCrewPlanner.aspx">
-<div class="tab-loading-message">Loading Smart Crew Planner...</div>
 </div>
 <% End If %>
 <!-- =====================================================
@@ -7536,6 +7566,8 @@ crewIDBox.focus();
 // Closes the insert-crew popup.
 function closeInsertCrewPopup() {
 rosterInsertPopupOpen = false;
+var editHf = document.getElementById("<%= hfRosterEditing.ClientID %>");
+if (editHf) editHf.value = "0";
 var overlay = document.getElementById("insertCrewOverlay");
 var popup = document.getElementById("<%= pnlInsertCrew.ClientID %>");
 if (overlay !== null) {
@@ -7679,6 +7711,8 @@ field.focus();
 // Closes the Add Flight popup and safely restarts refresh.
 function closeAddFlightPopup() {
 addFlightPopupOpen = false;
+var editHf = document.getElementById("<%= hfRosterEditing.ClientID %>");
+if (editHf) editHf.value = "0";
 var overlay = document.getElementById("<%= pnlAddFlightOverlay.ClientID %>");
 var popup = document.getElementById("<%= pnlAddFlight.ClientID %>");
 if (overlay !== null) {
@@ -7745,6 +7779,8 @@ field.select();
 // Closes the Edit Flight popup and safely restarts refresh.
 function closeEditFlightPopup() {
 editFlightPopupOpen = false;
+var editHf = document.getElementById("<%= hfRosterEditing.ClientID %>");
+if (editHf) editHf.value = "0";
 var overlay = document.getElementById("<%= pnlEditFlightOverlay.ClientID %>");
 var popup = document.getElementById("<%= pnlEditFlight.ClientID %>");
 if (overlay !== null) {
@@ -9141,6 +9177,7 @@ function showManagementSubTab(button) {
     var frame=page.querySelector('iframe');
     if(!frame){
         frame=document.createElement('iframe');frame.title=id==='managementCrew'?'Crew Modification':'Bus & Driver Management';
+        tmsMarkEmbeddedFrame(frame);
         if(id==='managementCrew'){
             frame.setAttribute('data-crew-view',view);
             frame.addEventListener('load',function(){v32ApplyCrewView(frame);});
@@ -9167,6 +9204,17 @@ function tmsRosterTabIsVisible() {
     var roster = document.getElementById('tabRoster');
     return !!(roster && roster.classList.contains('active'));
 }
+function tmsMarkEmbeddedFrame(frame) {
+    if (!frame) return;
+    frame.addEventListener('load', function () {
+        try {
+            var body = frame.contentDocument && frame.contentDocument.body;
+            if (body) body.classList.add('tms-embedded-tab');
+        } catch (error) {
+            if (window.console) console.warn('Unable to apply embedded tab styling:', error);
+        }
+    });
+}
 var tmsTabRosterPosition = null;
 function showMainTab(tabId, clickedButton) {
     var selectedPage = document.getElementById(tabId);
@@ -9187,6 +9235,7 @@ function showMainTab(tabId, clickedButton) {
         var frame = document.createElement('iframe');
         frame.className = 'main-tab-frame';
         frame.setAttribute('frameborder','0');
+        tmsMarkEmbeddedFrame(frame);
         frame.src = pageUrl;
         selectedPage.innerHTML = '';
         selectedPage.appendChild(frame);
@@ -9262,6 +9311,7 @@ selectedPage.innerHTML =
 '<iframe frameborder="0"></iframe>';
 var frame =
 selectedPage.getElementsByTagName("iframe")[0];
+ tmsMarkEmbeddedFrame(frame);
 frame.src =
 pageUrl;
 selectedPage.setAttribute(
@@ -13019,14 +13069,13 @@ function showCrewCardForControl(control) {
     }
 
     crewCardCurrentControl = control;
-    positionCrewCard(control);
-
     var content = document.getElementById("crewHoverCardContent");
     var card = document.getElementById("crewHoverCard");
 
     if (card) {
         card.style.display = "block";
     }
+    positionCrewCard(control);
 
     if (crewCardCache[crewID]) {
         renderCrewHoverCard(crewCardCache[crewID]);
@@ -13108,10 +13157,10 @@ function positionCrewCard(control) {
     var rect = control.getBoundingClientRect();
     var left = rect.left;
     var top = rect.bottom + 5;
-    var cardWidth = 350;
-    var estimatedHeight = 225;
     var viewportWidth = document.documentElement.clientWidth || document.body.clientWidth;
     var viewportHeight = document.documentElement.clientHeight || document.body.clientHeight;
+    var cardWidth = card.offsetWidth || Math.min(390, viewportWidth - 16);
+    var estimatedHeight = Math.max(card.offsetHeight || 225, 225);
 
     if (left + cardWidth + 8 > viewportWidth) {
         left = viewportWidth - cardWidth - 8;
@@ -13782,13 +13831,8 @@ if (typeof Sys !== "undefined" &&
    if(!count)host.textContent='No matching users.';
  }
  window.tmsFilterSwitchUsers=renderUsers;
- var switchHoverCloseTimer=null;
- function clearSwitchHoverClose(){
-   if(switchHoverCloseTimer!==null){window.clearTimeout(switchHoverCloseTimer);switchHoverCloseTimer=null;}
- }
  function setSwitchPanel(open){
    var p=el('tmsSwitchPanel');if(!p)return;
-   clearSwitchHoverClose();
    if((p.style.display!=='none')===open)return;
    p.style.display=open?'block':'none';
    var btn=el('tmsSwitchMenuButton');if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
@@ -13799,25 +13843,6 @@ if (typeof Sys !== "undefined" &&
    setSwitchPanel(p.style.display==='none');
    return false;
  };
- function initializeSwitchHover(){
-   var section=el('tmsSwitchSection');
-   if(!section)return;
-   section.addEventListener('mouseenter',function(){
-     clearSwitchHoverClose();
-     var btn=el('tmsSwitchMenuButton');
-     if(btn && btn.style.display!=='none')setSwitchPanel(true);
-   });
-   section.addEventListener('mouseleave',function(){
-     clearSwitchHoverClose();
-     switchHoverCloseTimer=window.setTimeout(function(){
-       switchHoverCloseTimer=null;
-       setSwitchPanel(false);
-     },200);
-   });
- }
- if(document.readyState==='loading'){
-   document.addEventListener('DOMContentLoaded',initializeSwitchHover);
- }else{initializeSwitchHover();}
  window.tmsSwitchAccount=function(target){
    if(currentlySwitching)return false;
    var restore=target==='restore', title=restore?'Return to your administrator account?':'Sign in as the selected user?';
@@ -14381,613 +14406,4 @@ if (typeof Sys !== "undefined" &&
             var stored = sessionStorage.getItem(navigationStorageKey);
             if (!stored) { return ''; }
             var entry = JSON.parse(stored);
-            if (entry && entry.id && ((new Date()).getTime() - Number(entry.at) < maxPendingAgeMs)) {
-                return crewKey(entry.id);
-            }
-        } catch (ignore) { }
-        clearPending();
-        return '';
-    }
-    function afterPostback(sender, args) {
-        if (args && args.get_error && args.get_error()) { clearPending(); return; }
-        var crewID = pendingCrewID || getPersistedPending();
-        if (!crewID) { return; }
-        /* The server still populates the selected crew's phone/name for existing actions. */
-        queueNavigation(crewID, false, true);
-    }
-    function init() {
-        if (typeof Sys !== 'undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager) {
-            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(afterPostback);
-        }
-        var persisted = getPersistedPending();
-        if (persisted) { queueNavigation(persisted, false, true); }
-    }
-    if (document.readyState === 'loading') {
-        if (document.addEventListener) { document.addEventListener('DOMContentLoaded', init); }
-        else if (window.attachEvent) { window.attachEvent('onload', init); }
-    } else { init(); }
-})();
-</script>
-<script type="text/javascript">
-/* TMS Smart Operational Alerts: client-side interpretation of the live roster only.
-   No changes to GPSNote values, row colors, existing call popup, backend or notifications.
-   Authoritative on rows from TMS.aspx.vb; no background network calls.
-*/
-(function(){
-  var smartItems=[];
-  var activeFilter='all';
-  var lastSignature='';
-  var timerId=null;
-  var refreshDelay=null;
-  var initialized=false;
-  var byId=function(id){return document.getElementById(id);};
-  var clean=function(v){return String(v==null?'':v).replace(/^\s+|\s+$/g,'');};
-  var text=function(el,v){if(!el)return;if(typeof el.textContent!=='undefined')el.textContent=String(v);else el.innerText=String(v);};
-  function rows(){
-    var grid=document.querySelector('#rosterGridViewport table.roster-grid');
-    return grid?grid.getElementsByTagName('tr'):[];
-  }
-  function fieldValue(row,suffix){
-    if(!row||!row.querySelector)return '';
-    var input=row.querySelector('input[id$="'+suffix+'"]');
-    return input?clean(input.value):null;
-  }
-  function attr(row,key){return clean(row.getAttribute(key));}
-  function isCurrentDate(dt,now){
-    return dt && dt.getFullYear()===now.getFullYear() &&
-      dt.getMonth()===now.getMonth() && dt.getDate()===now.getDate();
-  }
-  function pickupDate(row){
-    var date=attr(row,'data-flight-date'),time=attr(row,'data-pickup-time');
-    /* Reuse TMS's existing dd/MM/yyyy + HH:mm parser for consistency. */
-    if(typeof parseRosterPickupDateTime==='function')return parseRosterPickupDateTime(date,time);
-    var m=date.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    var t=time.match(/^(\d{1,2}):(\d{2})$/);
-    if(!m||!t)return null;
-    var dt=new Date(+m[3],+m[2]-1,+m[1],+t[1],+t[2],0,0);
-    return dt.getFullYear()===+m[3]&&dt.getMonth()===+m[2]-1&&dt.getDate()===+m[1]?dt:null;
-  }
-  function exempt(gpsNote){
-    if(typeof isUncalledExemption==='function')return isUncalledExemption(gpsNote);
-    var note=clean(gpsNote).toUpperCase();
-    return note.indexOf('ALONE')>=0||note==='SWITCHED'||note==='DELETED'||note==='NO SHOW'||note==='CANCEL ON CALL';
-  }
-  function called(v){
-    if(typeof hasCallValue==='function')return hasCallValue(v);
-    v=clean(v);return !!v&&v!=='00:00'&&v!=='00:00:00';
-  }
-  function noBus(v){
-    return /^(?:|0+|-|--|N\/A|NA|NONE|NOT ASSIGNED|PENDING)$/i.test(clean(v));
-  }
-  function followup(v){
-    /* An explicit DM Note marker, never an inference from arbitrary text. */
-    return /\[(?:FOLLOW[\s-]?UP|PENDING|ACTION REQUIRED|متابعة)\]/i.test(v)||
-           /^(?:FOLLOW[\s-]?UP|PENDING|ACTION REQUIRED)\s*:/i.test(clean(v));
-  }
-  function entry(type,severity,label,description,meta,row,minutes){
-    return {type:type,severity:severity,label:label,description:description,
-      meta:meta,rid:attr(row,'data-rid'),minutes:minutes};
-  }
-  function scanRoster(now){
-    now=now||new Date();var all=[];var rs=rows();
-    for(var i=0;i<rs.length;i++){
-      var row=rs[i],rid=attr(row,'data-rid');if(!rid)continue;
-      var pickup=pickupDate(row);if(!isCurrentDate(pickup,now))continue;
-      var mins=Math.round((pickup.getTime()-now.getTime())/60000);
-      var crew=fieldValue(row,'txtRosterCID')||attr(row,'data-crew-id');
-      var name=attr(row,'data-crew-name')||('Crew '+crew);
-      var flight=attr(row,'data-flight');
-      var clock=attr(row,'data-pickup-time');
-      var meta='ID '+crew+(flight?' · '+flight:'')+(clock?' · Pickup '+clock:'');
-      var gps=fieldValue(row,'txtRosterGPSNote');
-      if(gps===null)gps=attr(row,'data-gps-note');
-      var call=attr(row,'data-gps-call');
-      var callLabel=row.querySelector?row.querySelector('[id$="lblGPSCallTime"]'):null;
-      if(callLabel){var liveCall=clean(callLabel.textContent||callLabel.innerText);
-        if(called(liveCall))call=liveCall;}
-      var eligible=!exempt(gps);
-      if(eligible&&!called(call)){
-        if(mins<=-30){
-          all.push(entry('calls','critical','Crew not called',name+' · No GPS call 30+ minutes after pickup',meta,row,mins));
-        }else if(mins<=10){
-          var detail=mins>=0?'Pickup in '+mins+' min':'Pickup passed '+(-mins)+' min ago';
-          all.push(entry('calls',mins<0?'critical':'warning','Call required',name+' · '+detail+'; no GPS call recorded',meta,row,mins));
-        }
-      }
-      var bus=fieldValue(row,'txtRosterBus');
-      if(bus===null)bus=attr(row,'data-bus');
-      if(eligible&&noBus(bus)&&mins<=60){
-        all.push(entry('bus',mins<0?'critical':'warning','No bus assigned',name+' · Pickup '+(mins>=0?'in '+mins+' min':'passed '+(-mins)+' min ago'),meta,row,mins));
-      }
-      var dm=fieldValue(row,'txtRosterDMNote');
-      if(dm===null)dm=attr(row,'data-dm-note');
-      if(followup(dm)){
-        all.push(entry('followup','info','DM Note follow-up',name+' · '+dm,meta,row,mins));
-      }
-    }
-    var order={critical:0,warning:1,info:2};
-    all.sort(function(a,b){
-      var x=order[a.severity]-order[b.severity];
-      if(x!==0)return x;
-      var y=Math.abs(a.minutes)-Math.abs(b.minutes);
-      return y||a.rid.localeCompare(b.rid);
-    });
-    return all;
-  }
-  function summary(){
-    var calls=0,bus=0,followup=0,critical=0;
-    for(var i=0;i<smartItems.length;i++){
-      if(smartItems[i].type==='calls')calls++;
-      if(smartItems[i].type==='bus')bus++;
-      if(smartItems[i].type==='followup')followup++;
-      if(smartItems[i].severity==='critical')critical++;
-    }
-    text(byId('tmsSmartAlertsCount'),smartItems.length);
-    text(byId('tmsSmartCalls'),calls);
-    text(byId('tmsSmartNoBus'),bus);
-    text(byId('tmsSmartFollowups'),followup);
-    var button=byId('tmsSmartAlertsOpen');if(button){
-      button.className='tms-smart-open'+(smartItems.length?' has-alerts':'')+(critical?' has-critical':'');
-      button.setAttribute('title',smartItems.length+' live roster alerts');
-    }
-  }
-  function clearChildren(node){while(node&&node.firstChild)node.removeChild(node.firstChild);}
-  function element(tag,className,value){
-    var el=document.createElement(tag);if(className)el.className=className;
-    if(value!=null)text(el,value);return el;
-  }
-  function visible(){var panel=byId('tmsSmartAlertsPanel');return panel&&panel.className.indexOf('is-open')>=0;}
-  function render(){
-    if(!visible())return;
-    var root=byId('tmsSmartAlertsList');if(!root)return;
-    var top=root.scrollTop;clearChildren(root);
-    var count=0;
-    for(var i=0;i<smartItems.length;i++){
-      var item=smartItems[i];if(activeFilter!=='all'&&activeFilter!==item.type)continue;
-      count++;
-      (function(x){
-        var button=element('button','tms-smart-item '+x.severity);
-        button.type='button';button.title='Locate this crew in the roster';
-        var line=element('span','tms-smart-item-line');
-        line.appendChild(element('span','tms-smart-tag',x.severity==='critical'?'URGENT':x.severity==='warning'?'WARNING':'FOLLOW-UP'));
-        line.appendChild(element('strong','',x.label));button.appendChild(line);
-        button.appendChild(element('span','',x.description));
-        button.appendChild(element('span','tms-smart-item-meta',x.meta));
-        button.onclick=function(){return jump(x.rid);};
-        root.appendChild(button);
-      })(item);
-    }
-    if(!count){root.appendChild(element('div','tms-smart-empty',smartItems.length?'No alerts in this category.':'No live operational alerts on today\'s displayed roster.'));}
-    root.scrollTop=top;
-    var controls=byId('tmsSmartAlertsPanel').getElementsByTagName('button');
-    for(var k=0;k<controls.length;k++){
-      var f=controls[k].getAttribute('data-alert-filter');
-      if(f)controls[k].className='tms-smart-filter'+(f===activeFilter?' active':'');
-    }
-  }
-  function jump(rid){
-    if(!rid)return false;
-    if(typeof window.tmsRevealRosterRID==='function'&&window.tmsRevealRosterRID(rid)){
-      window.tmsSmartAlertsToggle(false);return false;
-    }
-    var status=byId('tmsSmartAlertsStatus');
-    if(status){text(status,'Roster record '+rid+' is no longer loaded. Refresh the roster and try again.');status.style.display='block';}
-    return false;
-  }
-  function evaluate(){
-    var next=scanRoster(new Date());
-    var signature=next.map(function(item){return item.type+'|'+item.severity+'|'+item.rid+'|'+item.description+'|'+item.meta;}).join('~');
-    smartItems=next;summary();
-    if(signature!==lastSignature){lastSignature=signature;render();}
-  }
-  function scheduleEvaluate(){
-    if(refreshDelay)window.clearTimeout(refreshDelay);
-    refreshDelay=window.setTimeout(function(){refreshDelay=null;evaluate();},320);
-  }
-  window.tmsSmartAlertsToggle=function(open){
-    var panel=byId('tmsSmartAlertsPanel'),button=byId('tmsSmartAlertsOpen');
-    if(!panel||!button)return false;
-    var show=(typeof open==='boolean')?open:!visible();
-    panel.className='tms-smart-panel'+(show?' is-open':'');
-    panel.setAttribute('aria-hidden',show?'false':'true');
-    button.setAttribute('aria-expanded',show?'true':'false');
-    if(show){evaluate();render();var status=byId('tmsSmartAlertsStatus');if(status)status.style.display='none';}
-    return false;
-  };
-  window.tmsSmartAlertsFilter=function(filter){activeFilter=filter;var list=byId('tmsSmartAlertsList');if(list)list.scrollTop=0;render();return false;};
-  window.tmsSmartAlertsRefresh=evaluate;
-  /* Expose the pure computed alerts for testability only; does not access additional data. */
-  window.tmsSmartAlertsInspect=scanRoster;
-  function init(){
-    if(initialized)return;initialized=true;
-    evaluate();
-    if(timerId)window.clearInterval(timerId);
-    timerId=window.setInterval(evaluate,30000);
-    if(document.addEventListener){
-      document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&visible())window.tmsSmartAlertsToggle(false);},false);
-      document.addEventListener('click',function(e){
-        if(!visible())return;
-        var panel=byId('tmsSmartAlertsPanel'),button=byId('tmsSmartAlertsOpen'),target=e.target;
-        if(panel&&panel.contains(target))return;
-        if(button&&button.contains(target))return;
-        window.tmsSmartAlertsToggle(false);
-      },false);
-      document.addEventListener('change',function(e){
-        var target=e.target||e.srcElement;
-        if(target&&target.id&&/^.*(?:txtRosterBus|txtRosterGPSNote|txtRosterDMNote|txtRosterCID)$/.test(target.id))scheduleEvaluate();
-      },false);
-      document.addEventListener('input',function(e){
-        var target=e.target||e.srcElement;
-        if(target&&target.id&&/^.*(?:txtRosterBus|txtRosterGPSNote|txtRosterDMNote)$/.test(target.id))scheduleEvaluate();
-      },false);
-    }
-    if(typeof Sys!=='undefined'&&Sys.WebForms&&Sys.WebForms.PageRequestManager){
-      Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function(){window.setTimeout(evaluate,150);});
-    }
-  }
-  if(document.readyState==='loading'){
-    if(document.addEventListener)document.addEventListener('DOMContentLoaded',init,false);
-    else if(window.attachEvent)window.attachEvent('onload',init);
-  }else init();
-})();
-</script>
-<script type="text/javascript">
-/* TMS Dual-Date roster, flight folding, and exact-coordinate satellite hover. */
-(function(){
-  var addressTimer=0, closeTimer=0, hoverSerial=0, target=null, locationCache={}, currentLocation=null;
-  var miniMap=null,miniMarker=null, miniLayer=null;
-  function elem(id){return document.getElementById(id);}
-  function isSplit(){return elem('<%= DualDateSplitControl.ClientID %>') && elem('<%= DualDateSplitControl.ClientID %>').value==='1';}
-  function setSplit(active){var h=elem('<%= DualDateSplitControl.ClientID %>');if(h)h.value=active?'1':'0';}
-  window.tmsDualToggle=function(){
-    var active=!isSplit();setSplit(active);
-    var right=elem('<%= SecondRosterDateControl.ClientID %>');
-    var left=elem('<%= txtRosterDate.ClientID %>');
-    if(active&&right&&!right.value.trim()&&left){
-      var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(left.value.trim());
-      if(m){var d=new Date(+m[3],+m[2]-1,+m[1]);d.setDate(d.getDate()+1);
-        right.value=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();}
-    }
-    drawSplit();
-    if (typeof resetRosterSearchReferences === 'function') resetRosterSearchReferences();
-    if (typeof updateRosterFindCount === 'function') updateRosterFindCount();
-    if(active){var b=elem('<%= SecondRosterLoadButton.ClientID %>');if(b)b.click();}
-    return false;
-  };
-  function drawSplit(){
-    var viewport=elem('rosterGridViewport'),button=elem('tmsDualSplitToggle');
-    if(viewport){if(isSplit())viewport.classList.add('tms-dual-on');else viewport.classList.remove('tms-dual-on');}
-    if(button){button.classList.toggle('is-active',isSplit());button.setAttribute('aria-pressed',isSplit()?'true':'false');button.title=isSplit()?'Close split roster':'Open split roster for another date';}
-    var left=elem('<%= txtRosterDate.ClientID %>'),label=elem('tmsDualLeftDateDisplay');
-    if(left&&label)label.textContent=left.value;
-  }
-  function removeLegacyFlightFolding(grid){
-    if(!grid)return;
-    var toggles=grid.querySelectorAll('.tms-flight-toggle,.tms-flight-count');
-    for(var i=0;i<toggles.length;i++){
-      if(toggles[i].parentNode)toggles[i].parentNode.removeChild(toggles[i]);
-    }
-    var hiddenRows=grid.querySelectorAll('tr.tms-flight-collapsed');
-    for(var j=0;j<hiddenRows.length;j++)hiddenRows[j].classList.remove('tms-flight-collapsed');
-  }
-  function init(){
-    drawSplit();
-    removeLegacyFlightFolding(elem('<%= gvRoster.ClientID %>'));
-    removeLegacyFlightFolding(elem('<%= SecondRosterGridControl.ClientID %>'));
-    var box=elem('<%= SecondRosterDateControl.ClientID %>');
-    if(box&&window.jQuery&&jQuery.fn.datepicker){
-      try{jQuery(box).datepicker('destroy');}catch(e){}
-      jQuery(box).datepicker({dateFormat:'dd/mm/yy',changeMonth:true,changeYear:true});
-    }
-  }
-  if(window.addEventListener)window.addEventListener('load',init,false);
-  if(typeof Sys!=='undefined'&&Sys.WebForms&&Sys.WebForms.PageRequestManager){
-    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(init);
-  }
-  function hoverBox(){return elem('tmsAddressHover');}
-  function closeMap(){clearTimeout(closeTimer);clearTimeout(addressTimer);hoverSerial++;target=null;
-    var box=hoverBox();if(box)box.style.display='none';}
-  function scheduleClose(){clearTimeout(closeTimer);closeTimer=setTimeout(closeMap,270);}
-  window.tmsAddressLeave=scheduleClose;
-  window.tmsAddressCardLeave=scheduleClose;
-  window.tmsAddressCardEnter=function(){clearTimeout(closeTimer);};
-  function locationFor(element){var r=element;while(r&&r.tagName!=='TR')r=r.parentNode;
-    var id=r?r.getAttribute('data-crew-id'):'';
-    return String(id||'').trim();}
-  function positionCard(anchor){var box=hoverBox();if(!box||!anchor)return;
-    var rect=anchor.getBoundingClientRect(), w=355,h=315;
-    var x=Math.min(window.innerWidth-w-8,Math.max(8,rect.right+12));
-    if(x<rect.right&&rect.left>w+12)x=Math.max(8,rect.left-w-12);
-    var y=Math.min(window.innerHeight-h-8,Math.max(8,rect.top-35));
-    box.style.left=x+'px';box.style.top=y+'px';}
-  window.tmsAddressEnter=function(anchor){
-    clearTimeout(closeTimer);clearTimeout(addressTimer);hoverSerial++;target=anchor;
-    var id=locationFor(anchor),serial=hoverSerial;
-    if(!id)return;
-    addressTimer=setTimeout(function(){
-      if(serial!==hoverSerial)return;
-      var box=hoverBox();if(!box)return;
-      box.style.display='block';positionCard(anchor);
-      var status=elem('tmsAddressHoverStatus'),name=elem('tmsAddressHoverName'),label=elem('tmsAddressHoverAddress');
-      if(status)status.textContent='Loading saved crew location...';
-      if(name)name.textContent='Crew '+id;
-      if(label)label.textContent=String(anchor.textContent||'').trim();
-      var cached=locationCache[id];
-      if(cached){updateLocation(cached,serial);return;}
-      if(typeof PageMethods==='undefined'||typeof PageMethods.GetCrewLocation!=='function'){
-        if(status)status.textContent='Crew location service is unavailable.';return;
-      }
-      PageMethods.GetCrewLocation(id,function(data){
-        if(serial!==hoverSerial)return;
-        if(data)locationCache[id]=data;
-        updateLocation(data,serial);
-      },function(){if(serial===hoverSerial&&status)status.textContent='Unable to load crew coordinates.';});
-    },350);
-  };
-  function updateLocation(data,serial){
-    if(serial!==hoverSerial)return;
-    var status=elem('tmsAddressHoverStatus');
-    if(!data){if(status)status.textContent='No saved GPS coordinates for this crew.';return;}
-    var lat=Number(data.Latitude),lng=Number(data.Longitude);
-    if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180||(lat===0&&lng===0)){
-      if(status)status.textContent='Saved crew coordinates are invalid.';return;
-    }
-    currentLocation=data;
-    var n=elem('tmsAddressHoverName'),a=elem('tmsAddressHoverAddress');
-    if(n)n.textContent=String(data.CrewName||'Crew '+locationFor(target));
-    if(a)a.textContent=String(data.Address||target&&target.textContent||'');
-    if(typeof L==='undefined'){if(status)status.textContent='Map tiles not loaded. Double-click address for full map.';return;}
-    if(!miniMap){
-      miniMap=L.map('tmsAddressMiniMap',{zoomControl:false,attributionControl:true,scrollWheelZoom:false,dragging:false});
-      miniLayer=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        {maxZoom:19,attribution:'Esri World Imagery'}).addTo(miniMap);
-    }
-    if(miniMarker){miniMap.removeLayer(miniMarker);miniMarker=null;}
-    miniMarker=L.marker([lat,lng]).addTo(miniMap);
-    miniMap.setView([lat,lng],17);
-    if(status)status.textContent='Saved crew location · satellite view';
-    setTimeout(function(){if(serial===hoverSerial&&miniMap)miniMap.invalidateSize();},80);
-  }
-  window.tmsAddressOpenFull=function(){if(target&&typeof openCrewLocationFromRosterAddress==='function'){
-    openCrewLocationFromRosterAddress(target);closeMap();}return false;};
-})();
-</script>
-<script type="text/javascript">
-/* Roster Columns v3. Applies visibility to ACTUAL rendered GridView table cells. */
-(function () {
-  'use strict';
-  var names = ["Flight Date", "Pickup Time", "Flight", "Crew ID", "English Name", "Mobile", "Arabic Name", "Address", "GPS Call Time", "Bus", "Driver", "GPS Note", "Area", "Briefing Time", "Arrival Time", "DM Note", "Late", "CF", "RNum", "Is Insert", "RID", "GPS Officer", "DM", "Transport Officer", "Database Date"];
-  var currentSide = 'left';
-  var keyPrefix = 'TMS_RosterVisibleColumns_v2_' + '<%= System.Web.HttpUtility.JavaScriptStringEncode(Convert.ToString(Session("UserID"))) %>';
-  var hidden = {left: read('left'), right: read('right')};
-  /* Match the existing server-side ApplyUserPermissions() rules.
-     This gate controls the chooser UI only; the VB.NET GridView remains
-     the authority for which columns are rendered to each user. */
-  var permission = parseInt('<%= System.Web.HttpUtility.JavaScriptStringEncode(Convert.ToString(Session("per"))) %>', 10);
-  function permitted(index) {
-    if(permission === 3) return true;
-    if(permission === 2 || permission === 5) return index >= 0 && index <= 16;
-    if(permission === 4) return index >= 0 && index <= 16 && index !== 5;
-    return false;
-  }
-  var observer = null, queued = false;
-  function byId(id) {return document.getElementById(id);}
-  function grid(side) {
-    var direct = side === 'right' ? '<%= SecondRosterGridControl.ClientID %>' : '<%= gvRoster.ClientID %>';
-    var found = byId(direct);
-    if (found) return found;
-    /* WebForms may prefix IDs when a control is inside an UpdatePanel or naming container. */
-    return document.querySelector('table.roster-grid[id$="' + (side==='right'?'gvRosterSecond':'gvRoster') + '"]');
-  }
-  function isSplit() {
-    var f = byId('<%= DualDateSplitControl.ClientID %>');
-    return !!f && f.value === '1';
-  }
-  function read(side) {
-    try {
-      var raw = localStorage.getItem(keyPrefix+'_'+side);
-      var value = raw ? JSON.parse(raw) : [];
-      return Array.isArray(value) ? value.filter(function(v){return typeof v==='number' && v>0 && v<names.length && Math.floor(v)===v;}) : [];
-    } catch (ex) {return [];}
-  }
-  function save(side) {try {localStorage.setItem(keyPrefix+'_'+side,JSON.stringify(hidden[side]));}catch(ex){}}
-  function visible(side, column) {return permitted(column) && hidden[side].indexOf(column) < 0;}
-  /* Columns that Web Forms marks Visible=False are not emitted as <th>/<td>.
-     Resolve physical cell positions from the actual header on each GridView.
-     This works for admins, Control Room and Transportation Officers alike. */
-  function renderedColumns(side) {
-    var g = grid(side);
-    if (!g) return null;
-    var rows = g.getElementsByTagName('tr');
-    for (var i=0;i<rows.length;i++) {
-      var cells=rows[i].cells;
-      if (!cells || !cells.length || cells[0].tagName.toUpperCase() !== 'TH') continue;
-      var result=[],known=0;
-      for(var j=0;j<cells.length;j++) {
-        var label=(cells[j].textContent||cells[j].innerText||'').replace(/\s+/g,' ').trim();
-        var canonical=names.indexOf(label);
-        if(canonical>=0)known++;
-        result.push({position:j, index:canonical});
-      }
-      if(known) return result;
-    }
-    return null;
-  }
-  function allowedColumns(side) {
-    var map=renderedColumns(side) || renderedColumns('left') || renderedColumns('right');
-    if(map) return map.filter(function(v){return v.index>=0 && permitted(v.index);}).map(function(v){return v.index;});
-    /* An empty GridView might have no header. Still show only role-authorized choices. */
-    return names.map(function(n,i){return i;}).filter(permitted);
-  }
-  function cellWidth(cell, fallback) {
-    if (!cell) return fallback;
-    var w=cell.getBoundingClientRect().width;
-    return w > 0 ? w : fallback;
-  }
-  function apply(side) {
-    var g=grid(side),map=renderedColumns(side);
-    if(!g || !map || !map.length) return;
-    var rows=g.rows;
-    var w0=cellWidth(rows[0] && rows[0].cells[0],94);
-    var w1=cellWidth(rows[0] && rows[0].cells[1],84);
-    for(var r=0;r<rows.length;r++) {
-      var cells=rows[r].cells;
-      /* Ignore empty-message rows (colspan) and nonstandard group headers. */
-      if(!cells || cells.length!==map.length) continue;
-      for(var i=0;i<map.length;i++) {
-        var field=map[i].index,cell=cells[map[i].position];
-        if(!cell || field<0)continue;
-        var show=visible(side,field);
-        cell.classList.toggle('tms-column-hidden',!show);
-        if(!show)cell.style.setProperty('display','none','important');
-        else cell.style.removeProperty('display');
-        if(field<3 && show) {
-          var x=field===0?0:(field===1?w0:(w0+(visible(side,1)?w1:0)));
-          cell.style.setProperty('left',Math.round(x)+'px','important');
-        } else if(field<3) cell.style.removeProperty('left');
-      }
-    }
-    if(hidden[side].some(function(i){return permitted(i);})) g.style.setProperty('min-width','0px','important');
-    else g.style.removeProperty('min-width');
-  }
-  function applyAll(){apply('left');apply('right');}
-  function queueApply(){if(queued)return;queued=true;window.setTimeout(function(){queued=false;applyAll();},20);}
-  function position(){
-    var panel=byId('tmsColumnChooser'),button=byId('tmsColumnButton');
-    if(!panel||!button||!panel.classList.contains('tms-column-open'))return;
-    var b=button.getBoundingClientRect(),pw=panel.offsetWidth||330;
-    var x=Math.max(8,Math.min(b.right-pw,Math.max(8,window.innerWidth-pw-8)));
-    panel.style.left=x+'px';
-    var y=b.bottom+7;
-    if(y+panel.offsetHeight>window.innerHeight-8)y=Math.max(8,b.top-panel.offsetHeight-6);
-    panel.style.top=y+'px';
-  }
-  function sideButtons(){
-    if(currentSide==='right'&&!isSplit())currentSide='left';
-    var l=byId('tmsColumnsLeft'),r=byId('tmsColumnsRight'),cp=byId('tmsColumnsCopy');
-    if(l)l.setAttribute('aria-pressed',currentSide==='left'?'true':'false');
-    if(r){r.setAttribute('aria-pressed',currentSide==='right'?'true':'false');r.disabled=!isSplit();}
-    if(cp)cp.disabled=!isSplit();
-  }
-  function render(){
-    var list=byId('tmsColumnList'),search=byId('tmsColumnSearch'),info=byId('tmsColumnsInfo');
-    if(!list)return false;
-    sideButtons();
-    list.textContent='';
-    var term=search?search.value.trim().toLowerCase():'';
-    var authorized=allowedColumns(currentSide);
-    var count=authorized.filter(function(index){return visible(currentSide,index);}).length;
-    if(info) info.textContent=(currentSide==='left'?'Left':'Right')+' roster: '+count+' of '+authorized.length+' authorized columns visible';
-    authorized.forEach(function(index){
-      var name=names[index];
-      if(term && name.toLowerCase().indexOf(term)<0)return;
-      var label=document.createElement('label');label.className='tms-column-option'+(index===0?' tms-fixed':'');
-      var cb=document.createElement('input');cb.type='checkbox';cb.checked=visible(currentSide,index);cb.disabled=index===0;
-      cb.setAttribute('aria-label','Show '+name);
-      cb.addEventListener('change',function(){
-        var side=currentSide,at=hidden[side].indexOf(index);
-        if(this.checked && at>=0) hidden[side].splice(at,1);
-        else if(!this.checked && at<0)hidden[side].push(index);
-        save(side);apply(side);render();
-      });
-      var t=document.createElement('span');t.textContent=name+(index===0?' (fixed)':'');
-      label.appendChild(cb);label.appendChild(t);list.appendChild(label);
-    });
-    position();return false;
-  }
-  function relocatePanel(){
-    var panel=byId('tmsColumnChooser');
-    if(panel && panel.parentNode!==document.body)document.body.appendChild(panel);
-  }
-  window.tmsColumnChooserRender=render;
-  window.tmsOpenColumnChooser=function(){
-    relocatePanel();
-    var panel=byId('tmsColumnChooser'),button=byId('tmsColumnButton');
-    if(!panel)return false;
-    var show=!panel.classList.contains('tms-column-open');
-    panel.classList.toggle('tms-column-open',show);
-    panel.style.display=show?'block':'none';
-    if(button){button.classList.toggle('is-active',show);button.setAttribute('aria-expanded',show?'true':'false');}
-    if(show){var search=byId('tmsColumnSearch');if(search)search.value='';render();position();}
-    return false;
-  };
-  window.tmsColumnChooserClose=function(){
-    var panel=byId('tmsColumnChooser'),button=byId('tmsColumnButton');
-    if(panel){panel.classList.remove('tms-column-open');panel.style.display='none';}
-    if(button){button.classList.remove('is-active');button.setAttribute('aria-expanded','false');}
-    return false;
-  };
-  window.tmsColumnChooserSide=function(side){
-    if(side!=='left' && side!=='right')return false;
-    if(side==='right'&&!isSplit())return false;
-    currentSide=side;
-    var search=byId('tmsColumnSearch');if(search)search.value='';
-    render();return false;
-  };
-  window.tmsColumnChooserAll=function(){hidden[currentSide]=[];save(currentSide);apply(currentSide);render();return false;};
-  window.tmsColumnChooserCopy=function(){
-    if(!isSplit())return false;
-    var other=currentSide==='left'?'right':'left';
-    hidden[other]=hidden[currentSide].slice();save(other);apply(other);render();return false;
-  };
-  function init(){
-    relocatePanel();
-    applyAll();
-    var viewport=byId('rosterGridViewport');
-    if(viewport && !observer && window.MutationObserver){
-      observer=new MutationObserver(queueApply);
-      observer.observe(viewport,{childList:true,subtree:true});
-    }
-    if(byId('tmsColumnChooser') && byId('tmsColumnChooser').classList.contains('tms-column-open'))render();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,false);else init();
-  if(typeof Sys!=='undefined' && Sys.WebForms && Sys.WebForms.PageRequestManager){
-    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function(){window.setTimeout(init,0);});
-  }
-  document.addEventListener('click',function(e){
-    var panel=byId('tmsColumnChooser'),button=byId('tmsColumnButton');
-    if(panel&&panel.classList.contains('tms-column-open')&&!panel.contains(e.target)&&(!button||!button.contains(e.target)))window.tmsColumnChooserClose();
-  },false);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')window.tmsColumnChooserClose();},false);
-  window.addEventListener('resize',position,false);
-  window.addEventListener('scroll',position,true);
-})();
-</script>
-<script type="text/javascript">
-(function(){
- var pending=0, approval=0, busy=false, acting=<%= If(Session("TmsOriginalAdminID") IsNot Nothing,"true","false") %>;
- function el(id){return document.getElementById(id);}
- function paint(){var b=el('tmsHeaderBellCount'), n=pending+approval;if(b){b.style.display=n?'inline-block':'none';b.textContent=n>99?'99+':String(n);}var bell=el('tmsHeaderBell');if(bell)bell.title=n+' pending notification(s)';}
- var oldApproval=window.tmsUpdateHeaderApprovalCount;
- window.tmsUpdateHeaderApprovalCount=function(count){if(oldApproval)oldApproval(count);approval=Math.max(0,parseInt(count,10)||0);paint();};
- window.tmsOpenAnnouncements=function(){var menu=el('tmsHeaderNotifications');if(menu)menu.style.display='none';var bell=el('tmsHeaderBell');if(bell)bell.setAttribute('aria-expanded','false');if(pending&&!acting){window.location.href='TmsAnnouncementRequired.aspx';return false;}return showMainTab('tabAnnouncements',document.querySelector('[data-tab-id="tabAnnouncements"]'));};
- function check(){if(busy||typeof PageMethods==='undefined'||!PageMethods.GetPendingAnnouncementCount)return;busy=true;PageMethods.GetPendingAnnouncementCount(function(n){busy=false;pending=Math.max(0,parseInt(n,10)||0);var b=el('tmsAnnouncementBadge'),t=el('tmsAnnouncementNoticeText');if(b){b.style.display=pending?'inline-block':'none';b.textContent=pending>99?'99+':String(pending);}if(t)t.textContent=pending?pending+' unread announcement(s)'+(acting?' (view only)':''):'No unread announcements';paint();if(pending&&!acting){var rosterActive=typeof v33RosterVisible==='function'&&v33RosterVisible();var editing=typeof rosterInteractionIsActive==='function'&&rosterInteractionIsActive();var saving=typeof rosterAsyncSaveCount!=='undefined'&&rosterAsyncSaveCount>0;if(rosterActive&&!editing&&!saving&&!rosterRefreshInProgress)window.location.replace('TmsAnnouncementRequired.aspx');}},function(){busy=false;var t=el('tmsAnnouncementNoticeText');if(t)t.textContent='Unable to check announcements';});}
- var oldRefresh=window.tmsRefreshNotifications;window.tmsRefreshNotifications=function(){if(oldRefresh)oldRefresh();check();};
- window.addEventListener('load',function(){check();window.setInterval(check,30000);});window.addEventListener('focus',check);
-})();
-</script>
-<div id="tmsTickerDialog" role="dialog" aria-modal="true" aria-labelledby="tmsTickerTitle">
-<div id="tmsTickerDialogCard"><h2>التعاميم</h2><section><div id="tmsTickerMeta"></div><h3 id="tmsTickerTitle"></h3><div id="tmsTickerBody"></div><button type="button" id="tmsTickerAcknowledge">الانتقال إلى تأكيد الاطلاع</button><button type="button" id="tmsTickerClose">إغلاق</button></section></div>
-</div>
-<script type="text/javascript">
-(function(){
-'use strict';
-var items=[], fingerprint='', loading=false, paused=false, hovering=false, focused=false, x=0, previous=0, animation=0, lastFocus=null;
-function el(id){return document.getElementById(id);}
-function openCenter(){return window.tmsOpenAnnouncements ? window.tmsOpenAnnouncements() : showMainTab('tabAnnouncements',document.querySelector('[data-tab-id="tabAnnouncements"]'));}
-function setVisible(show){var old=document.body.classList.contains('tms-ticker-active');document.body.classList.toggle('tms-ticker-active',show);if(old!==show&&typeof resizeRosterGridViewport==='function')resizeRosterGridViewport();}
-function closeDialog(){el('tmsTickerDialog').style.display='none';if(lastFocus&&document.contains(lastFocus))lastFocus.focus();lastFocus=null;}
-function openNotice(n){lastFocus=document.activeElement;el('tmsTickerTitle').textContent=n.Title;el('tmsTickerMeta').textContent='تعميم رقم '+n.ID+' | '+n.Date;el('tmsTickerBody').textContent=n.Message;el('tmsTickerAcknowledge').style.display=n.Unread&&!n.ViewOnly?'inline-block':'none';el('tmsTickerDialog').style.display='flex';el('tmsTickerClose').focus();}
-function draw(data){var track=el('tmsTickerTrack'),count=0;items=data;for(var i=0;i<data.length;i++)if(data[i].Unread)count++;el('tmsTickerCount').textContent=count+' Unread';var key=JSON.stringify(data);if(key!==fingerprint){fingerprint=key;track.textContent='';data.forEach(function(n,index){if(index){var sep=document.createElement('span');sep.textContent='◆';sep.style.color='#a48e70';track.appendChild(sep);}var b=document.createElement('button');b.type='button';b.dir='auto';b.textContent=(n.Unread?'جديد: ':'')+(n.Title||('تعميم رقم '+n.ID));if(n.Unread)b.className='tms-ticker-unread';b.onclick=function(){openNotice(n);};track.appendChild(b);});x=0;track.style.transform='translateX(0px)';}setVisible(data.length>0);}
-function refresh(){if(loading)return;loading=true;var r=new XMLHttpRequest();r.open('GET','TmsAnnouncementTicker.ashx',true);r.timeout=15000;r.onreadystatechange=function(){if(r.readyState!==4)return;loading=false;if(r.status===200){try{var d=JSON.parse(r.responseText);if(Array.isArray(d))draw(d);}catch(e){}}else if(r.status===401){draw([]);}};r.onerror=r.ontimeout=function(){loading=false;};r.send();}
-function frame(t){var dt=previous?Math.min(50,t-previous):0;previous=t;var track=el('tmsTickerTrack'),vp=el('tmsTickerViewport');if(items.length&&!paused&&!hovering&&!focused&&el('tmsTickerDialog').style.display!=='flex'&&vp.clientWidth){x+=dt*0.045;if(x>vp.clientWidth)x=-track.scrollWidth;track.style.transform='translateX('+x+'px)';}animation=requestAnimationFrame(frame);}
-function init(){el('tmsTickerLabel').onclick=openCenter;el('tmsTickerCount').onclick=openCenter;el('tmsTickerViewport').onmouseenter=function(){hovering=true;};el('tmsTickerViewport').onmouseleave=function(){hovering=false;};el('tmsTickerViewport').onfocusin=function(){focused=true;};el('tmsTickerViewport').onfocusout=function(){focused=false;};el('tmsTickerPause').onclick=function(){paused=!paused;this.textContent=paused?'▶':'Ⅱ';this.setAttribute('aria-label',paused?'Resume announcement movement':'Pause announcement movement');};el('tmsTickerClose').onclick=closeDialog;el('tmsTickerAcknowledge').onclick=function(){window.location.href='TmsAnnouncementRequired.aspx';};document.addEventListener('keydown',function(e){if(el('tmsTickerDialog').style.display!=='flex')return;if(e.key==='Escape')closeDialog();if(e.key==='Tab'){var a=el('tmsTickerAcknowledge'),c=el('tmsTickerClose');if(a.style.display==='none'){e.preventDefault();c.focus();}else if((e.shiftKey&&document.activeElement===a)||(!e.shiftKey&&document.activeElement===c)){e.preventDefault();(e.shiftKey?c:a).focus();}}});if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)el('tmsTickerPause').click();refresh();setInterval(refresh,30000);window.addEventListener('focus',refresh);animation=requestAnimationFrame(frame);}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-</body>
-</html>
-
-
-
-
+... [truncated for diff preview]

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="DriverBusManagement.aspx.vb" Inherits="DriverBusManagement" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="DriverBusManagement.aspx.vb" Inherits="DriverBusManagement" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
@@ -18,9 +18,11 @@
 function confirmRecordDelete(){return confirm('Delete this selected record? This action cannot be undone.');}
 function searchEnter(e){e=e||window.event;if((e.which||e.keyCode)===13){if(e.preventDefault)e.preventDefault();__doPostBack('<%= btnSearch.UniqueID %>','');return false;}return true;}
 </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body><form id="form1" runat="server"><div class="shell">
-<header class="header"><h1>Bus &amp; Driver Management</h1><p>Manage buses and GPS locators in one tab, and driver records in a separate tab.</p></header>
+<header class="header tms-hide-tab-header"><h1>Bus &amp; Driver Management</h1><p>Manage buses and GPS locators in one tab, and driver records in a separate tab.</p></header>
 <asp:Label ID="lblMsg" runat="server" Visible="false" />
 <div class="tabs">
 <asp:LinkButton ID="lnkBuses" runat="server" Text="Bus Management" CssClass="tab" OnClick="lnkBuses_Click" CausesValidation="false" />
@@ -39,8 +41,9 @@ function searchEnter(e){e=e||window.event;if((e.which||e.keyCode)===13){if(e.pre
 <asp:Panel ID="pnlBusAdd" runat="server">
 <div class="field"><label>Bus Plate</label><asp:TextBox ID="txtBus" runat="server" CssClass="input" MaxLength="20" placeholder="56-30088" /></div>
 <div class="field"><label>Bus Number (last 3 digits)</label><asp:TextBox ID="txtBuss" runat="server" CssClass="input" MaxLength="3" placeholder="088" /><div class="help">Stored as an integer in dbo.Bus.Buss. Leading zero is displayed in the form.</div></div>
+<asp:Panel ID="pnlMobileAccountAdd" runat="server" Visible="false"><div class="field"><label>Mobile Account (separate from assigned driver)</label><asp:DropDownList ID="ddlMobileAccountAdd" runat="server" CssClass="select" /><div class="help">This account is linked independently of the bus's normal Driver assignment. Only administrators can change this link.</div></div></asp:Panel>
 
-<div class="field"><label>Bus Mobile Number</label><asp:TextBox ID="txtBusMobile" runat="server" CssClass="input" MaxLength="9" placeholder="771070768" /><div class="help">Optional. Enter 9 digits beginning with 7, without the leading 0.</div></div>
+<div class="field"><label>Bus Mobile Number</label><asp:TextBox ID="txtBusMobile" runat="server" CssClass="input" MaxLength="10" placeholder="0771070768" /><div class="help">Optional. Enter 10 digits beginning with 07, or 9 digits beginning with 7; the 9-digit format is stored with the leading 0.</div></div>
 <asp:Panel ID="pnlBusLocatorAdd" runat="server" Visible="false"><div class="field"><label>Bus GPS Locator URL (Admin)</label><asp:TextBox ID="txtBusLocator" runat="server" CssClass="input" placeholder="https://..." /></div></asp:Panel>
 </asp:Panel>
 <asp:Panel ID="pnlDriverAdd" runat="server" Visible="false">
@@ -56,6 +59,7 @@ function searchEnter(e){e=e||window.event;if((e.which||e.keyCode)===13){if(e.pre
 <asp:BoundField DataField="Bus" HeaderText="Bus Plate" />
 <asp:BoundField DataField="BusNoDisplay" HeaderText="Bus No." />
 <asp:BoundField DataField="Driver" HeaderText="Driver Name" />
+<asp:BoundField DataField="MobileDriverAccount" HeaderText="Mobile Account" />
 <asp:TemplateField HeaderText="Assigned Office"><ItemTemplate><asp:Label ID="lblAssignedOffice" runat="server" Text='<%# Eval("AreaDisplay") %>' ToolTip='<%# Eval("OfficeDetails") %>' /></ItemTemplate></asp:TemplateField>
 <asp:BoundField DataField="MobileNumber" HeaderText="Bus Mobile" />
 <asp:TemplateField HeaderText="Actions"><ItemTemplate>
@@ -69,7 +73,7 @@ function searchEnter(e){e=e||window.event;if((e.which||e.keyCode)===13){if(e.pre
 <div class="modal-description">Update this record without changing information belonging to the other management tab.</div>
 <asp:Label ID="lblEditError" runat="server" CssClass="modal-alert" Visible="false" />
 <asp:HiddenField ID="hfEditID" runat="server" />
-<asp:Panel ID="pnlEditBus" runat="server"><div class="cols"><div class="field"><label>Bus Plate</label><asp:TextBox ID="txtEditBus" runat="server" CssClass="input" MaxLength="20" /></div><div class="field"><label>Bus Number</label><asp:TextBox ID="txtEditBuss" runat="server" CssClass="input" MaxLength="3" /></div></div><div class="field"><label>Bus Mobile Number</label><asp:TextBox ID="txtEditBusMobile" runat="server" CssClass="input" MaxLength="9" placeholder="771070768" /><div class="help">Leave blank to remove the registered phone number.</div></div><asp:Panel ID="pnlEditLocator" runat="server" Visible="false"><div class="field"><label>Bus GPS Locator URL (Admin)</label><asp:TextBox ID="txtEditLocator" runat="server" CssClass="input" /></div></asp:Panel></asp:Panel>
+<asp:Panel ID="pnlEditBus" runat="server"><div class="cols"><div class="field"><label>Bus Plate</label><asp:TextBox ID="txtEditBus" runat="server" CssClass="input" MaxLength="20" /></div><div class="field"><label>Bus Number</label><asp:TextBox ID="txtEditBuss" runat="server" CssClass="input" MaxLength="3" /></div></div><asp:Panel ID="pnlMobileAccountEdit" runat="server" Visible="false"><div class="field"><label>Mobile Account (separate from assigned driver)</label><asp:DropDownList ID="ddlMobileAccountEdit" runat="server" CssClass="select" /><div class="help">Changing this link does not change the bus's normal Driver assignment. Each mobile driver account can be linked to one bus.</div></div></asp:Panel><div class="field"><label>Bus Mobile Number</label><asp:TextBox ID="txtEditBusMobile" runat="server" CssClass="input" MaxLength="10" placeholder="0771070768" /><div class="help">Optional. Enter 10 digits beginning with 07, or 9 digits beginning with 7; the 9-digit format is stored with the leading 0.</div></div><asp:Panel ID="pnlEditLocator" runat="server" Visible="false"><div class="field"><label>Bus GPS Locator URL (Admin)</label><asp:TextBox ID="txtEditLocator" runat="server" CssClass="input" /></div></asp:Panel></asp:Panel>
 <asp:Panel ID="pnlEditDriver" runat="server" Visible="false"><div class="field"><label>Driver Name</label><asp:TextBox ID="txtEditDriver" runat="server" CssClass="input" MaxLength="100" /></div><div class="field"><label>Area (optional)</label><asp:DropDownList ID="ddlEditArea" runat="server" CssClass="select"><asp:ListItem Text="Not assigned" Value="" /><asp:ListItem Text="City Terminal Office" Value="1" /><asp:ListItem Text="Airport Office" Value="2" /><asp:ListItem Text="Other / legacy area (3)" Value="3" /></asp:DropDownList></div><div class="help">For legacy bus-and-driver rows, editing a driver does not change bus information.</div></asp:Panel>
 <div class="modal-actions"><asp:Button ID="btnCancelEdit" runat="server" Text="Cancel" CssClass="btn secondary" CausesValidation="false" OnClick="btnCancelEdit_Click" /><asp:Button ID="btnSaveEdit" runat="server" Text="Save Changes" CssClass="btn primary" OnClick="btnSaveEdit_Click" /></div>
 </div></asp:Panel>

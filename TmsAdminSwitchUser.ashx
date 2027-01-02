@@ -96,9 +96,11 @@ Public Class TmsAdminSwitchUser
             End If
             adminID = actualID
         End If
+        Dim failureStage As String = "database connection"
         Try
             Using con As New SqlConnection(Conn())
                 con.Open()
+                failureStage = "administrator authorization"
                 If Not ValidAdmin(con, adminID) Then
                     Respond(ctx, 403, New With {.ok=False, .error="Original administrator is no longer authorized."}) : Return
                 End If
@@ -135,13 +137,17 @@ Public Class TmsAdminSwitchUser
                 If Not restoring AndAlso (Not Integer.TryParse(target, targetID) OrElse targetID <= 0) Then
                     Respond(ctx, 400, New With {.ok=False,.error="Select a valid user."}) : Return
                 End If
+                failureStage = "target user lookup"
                 Dim r As DataRow = GetUser(con, targetID)
                 If r Is Nothing Then
                     Respond(ctx, 404, New With {.ok=False,.error="User record not found."}) : Return
                 End If
                 ' Persist an audit event BEFORE altering session or authentication.
+                failureStage = "audit-table initialization"
                 EnsureAuditTable(con)
+                failureStage = "audit insert"
                 Audit(con, adminID, targetID, If(restoring,"RESTORE","SWITCH"), ctx.Request.UserHostAddress)
+                failureStage = "session update"
                 If Not impersonating AndAlso Not restoring Then
                     ctx.Session("TmsOriginalAdminID") = adminID
                 End If
@@ -150,18 +156,29 @@ Public Class TmsAdminSwitchUser
                 ctx.Session("DisplayName") = Convert.ToString(r("Name")).Trim()
                 ctx.Session("per") = Convert.ToInt32(r("per"))
                 ctx.Session("Office") = If(r("Office") Is DBNull.Value, 0, Convert.ToInt32(r("Office")))
-                ctx.Session("ttime") = If(r("ttime") Is DBNull.Value, "", Convert.ToString(r("ttime")))
+                ctx.Session("ttime") = If(r("ttime") Is DBNull.Value, "", Convert.ToString(r("ttime")).Trim())
+                ctx.Session("ID") = targetID.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                ctx.Session("Permission") = Convert.ToString(r("per"))
                 ctx.Session("LoginTime") = DateTime.Now
+                ctx.Session.Timeout = 525600
                 If restoring Then ctx.Session.Remove("TmsOriginalAdminID")
                 ctx.Session.Remove("TmsSwitchToken")
-                FormsAuthentication.SetAuthCookie(Convert.ToString(r("Name")).Trim(), False)
                 Respond(ctx, 200, New With {.ok=True,.impersonating=Not restoring,.user=Convert.ToString(r("Name")).Trim()})
             End Using
         Catch ex As Exception
-            System.Diagnostics.Trace.TraceError("TMS user switch: " & ex.ToString())
+            Console.Error.WriteLine("TMS user switch failed during " & failureStage & ": " & ex.ToString())
             Dim safeMessage As String = "Unable to switch account. Check server logs and the GPS database."
             If TypeOf ex Is ApplicationException AndAlso ex.Message.StartsWith("Audit table dbo.TmsUserSwitchAudit", StringComparison.Ordinal) Then
                 safeMessage = ex.Message
+            ElseIf TypeOf ex Is SqlException Then
+                Dim sqlError As SqlException = DirectCast(ex, SqlException)
+                If failureStage = "audit insert" Then
+                    safeMessage = "The account-switch audit record could not be written (SQL error " & sqlError.Number.ToString(System.Globalization.CultureInfo.InvariantCulture) & "). Verify that the app's GPS database user can INSERT into dbo.TmsUserSwitchAudit."
+                Else
+                    safeMessage = "A GPS database error occurred during " & failureStage & " (SQL error " & sqlError.Number.ToString(System.Globalization.CultureInfo.InvariantCulture) & "). Check the app's database connection and permissions."
+                End If
+            Else
+                safeMessage = "Unable to switch account during " & failureStage & ". Check the server logs."
             End If
             Respond(ctx, 500, New With {.ok=False,.error=safeMessage})
         End Try

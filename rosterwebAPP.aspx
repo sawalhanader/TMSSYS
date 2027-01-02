@@ -1,4 +1,4 @@
-﻿<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="rosterwebAPP.aspx.vb" Inherits="rosterwebAPP" %>
+<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="rosterwebAPP.aspx.vb" Inherits="rosterwebAPP" %>
 <!DOCTYPE html>
 <html dir="ltr">
 <head id="Head1" runat="server">
@@ -28,11 +28,13 @@
         if (preview) { preview.style.display = 'none'; }
     }
     </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
 <form id="form1" runat="server">
 <div class="wrap">
-    <div class="topbar"><div class="title"><h1>Create Roster</h1><div class="sub">Choose one of the two roster methods below. Each RUN button works independently.</div></div></div>
+    <div class="topbar tms-hide-tab-header"><div class="title"><h1>Create Roster</h1><div class="sub">Choose one of the two roster methods below. Each RUN button works independently.</div></div></div>
     <div class="card" style="border-left:5px solid #0b3a3f;">
         <h2 style="margin:0 0 5px;color:#0b3a3f;font-size:19px;">Option 1: Original Transportation Roster</h2>
         <div class="foot" style="margin:0 0 14px;">Uses the existing Roster Excel and daily Fleet / Aircraft text files. Original processing remains unchanged.</div>

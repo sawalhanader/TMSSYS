@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="TransportationSchedule.aspx.vb" Inherits="TransportationSchedule" ResponseEncoding="utf-8" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="TransportationSchedule.aspx.vb" Inherits="TransportationSchedule" ResponseEncoding="utf-8" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
@@ -6,6 +6,7 @@
 <head id="Head1" runat="server">
     <title>Transportation Staff Schedule</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style type="text/css">
         body {
@@ -781,6 +782,8 @@
     }
     if(window.addEventListener)window.addEventListener('load',updateAmendFields,false);
     </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -788,7 +791,7 @@
 
         <div class="page">
 
-            <div class="topBar">
+            <div class="topBar tms-hide-tab-header">
                 <div class="title">Transportation Staff Schedule</div>
                 <div class="subTitle">TMS integrated published monthly duty roster</div>
             </div>

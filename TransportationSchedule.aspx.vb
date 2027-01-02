@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -1086,7 +1086,7 @@ Public Class TransportationSchedule
                                     newShift = ExistingShift(con,tran,other,firstDay)
                                     If newShift Is DBNull.Value Then Throw New ApplicationException("Both employees must have assigned shifts for a swap.")
                                 End If
-                                Using cmd As New SqlCommand("INSERT INTO dbo.TransportationRosterAmendment (RequestGroup,StaffID,WorkDate,AmendmentType,OldShiftTypeID,NewShiftTypeID,CoveringStaffID,CoverageStart,CoverageEnd,Reason,AttachmentOriginalName,AttachmentStoredName,AttachmentContentType,AttachmentSizeBytes,RequestedByUserID) VALUES (@Group,@Staff,@Day,@Type,@Old,@New,@Other,@Start,@End,@Reason,@Original,@Stored,@Mime,@Size,@User)",con,tran)
+                                Using cmd As New SqlCommand("INSERT INTO dbo.TransportationRosterAmendment (RequestGroup,StaffID,WorkDate,AmendmentType,Status,OldShiftTypeID,NewShiftTypeID,CoveringStaffID,CoverageStart,CoverageEnd,Reason,AttachmentOriginalName,AttachmentStoredName,AttachmentContentType,AttachmentSizeBytes,RequestedByUserID) VALUES (@Group,@Staff,@Day,@Type,'Pending',@Old,@New,@Other,@Start,@End,@Reason,@Original,@Stored,@Mime,@Size,@User)",con,tran)
                                     cmd.Parameters.Add("@Group",SqlDbType.UniqueIdentifier).Value=groupId
                                     cmd.Parameters.Add("@Staff",SqlDbType.Int).Value=staffId
                                     cmd.Parameters.Add("@Day",SqlDbType.Date).Value=firstDay
@@ -1595,7 +1595,7 @@ Public Class TransportationSchedule
         If staffId <= 0 Then Throw New UnauthorizedAccessException("Invalid employee reference.")
         Dim dt As New DataTable()
         Using con As New SqlConnection(conStr)
-            Using cmd As New SqlCommand("SELECT StaffID,EmployeeID,EmployeeName,SectionID FROM dbo.TransportationStaff WHERE StaffID=@StaffID AND IsActive=1", con)
+            Using cmd As New SqlCommand("SELECT s.StaffID,s.EmployeeID,s.EmployeeName,s.SectionID,p.PatternName,p.HoursPerDay FROM dbo.TransportationStaff s LEFT JOIN dbo.TransportationWorkPatterns p ON p.PatternID=s.PatternID WHERE s.StaffID=@StaffID AND s.IsActive=1", con)
                 cmd.Parameters.Add("@StaffID", SqlDbType.Int).Value = staffId
                 Using da As New SqlDataAdapter(cmd)
                     da.Fill(dt)
@@ -1664,6 +1664,18 @@ Public Class TransportationSchedule
         Dim isConfigured As Boolean = False
         Dim annualLeaveDayFactor As Decimal = 1.00D
         Dim startingDays As Decimal = OpeningLeaveBalance(staffId, leaveYear, balanceAsOf, isConfigured, annualLeaveDayFactor)
+        ' Always derive the annual leave deduction factor from the employee's actual shift pattern:
+        ' 12-hour shift pattern -> 1.33 days deducted per annual leave day; 9-hour/standard -> 1.00 day.
+        Dim patternHours As Decimal = 0D
+        If employee.Table.Columns.Contains("HoursPerDay") AndAlso Not Convert.IsDBNull(employee("HoursPerDay")) Then
+            Decimal.TryParse(Convert.ToString(employee("HoursPerDay"), CultureInfo.InvariantCulture), NumberStyles.Number, CultureInfo.InvariantCulture, patternHours)
+        End If
+        Dim patternNameNorm As String = If(employee.Table.Columns.Contains("PatternName") AndAlso Not Convert.IsDBNull(employee("PatternName")), Convert.ToString(employee("PatternName")).ToLowerInvariant().Replace("-", "").Replace(" ", ""), "")
+        If patternHours >= 12D OrElse (patternHours <= 0D AndAlso patternNameNorm.Contains("12")) Then
+            annualLeaveDayFactor = 1.33D
+        ElseIf patternHours > 0D AndAlso patternHours <= 9D OrElse patternNameNorm.Contains("9") Then
+            annualLeaveDayFactor = 1.00D
+        End If
         Dim leaveDays As New List(Of LeaveDayEntry)()
         Dim officialAnnualDays As New HashSet(Of DateTime)()
         Dim officialAbsenceDays As New Dictionary(Of DateTime, String)()

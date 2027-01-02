@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="Order_dashboard.aspx.vb" Inherits="Order_dashboard" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="Order_dashboard.aspx.vb" Inherits="Order_dashboard" %>
 
 <!DOCTYPE html>
 <html dir="rtl">
@@ -254,10 +254,12 @@
             .dashboard { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
     <form id="form1" runat="server">
-        <div class="topbar">
+        <div class="topbar tms-hide-tab-header">
             <h1>Operations Dashboard Pro</h1>
             <div class="sub">
                 Real-Time Transportation Monitoring | Royal Jordanian Transportation

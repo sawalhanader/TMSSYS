@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -89,6 +89,13 @@ Partial Class _Default
 
                 Return
 
+            End If
+
+            If userData("per") IsNot DBNull.Value AndAlso Convert.ToInt32(userData("per")) = 6 Then
+                Label1.Text = "This account is for the mobile app only."
+                TextBox2.Text = String.Empty
+                TextBox2.Focus()
+                Return
             End If
 
             CreateUserSession(userData)
@@ -242,7 +249,7 @@ Partial Class _Default
         Session("LoginTime") =
             DateTime.Now
 
-        Session.Timeout = 480
+        Session.Timeout = 525600
 
     End Sub
 

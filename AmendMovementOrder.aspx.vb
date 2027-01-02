@@ -1,4 +1,4 @@
-﻿
+
 Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
@@ -2250,7 +2250,10 @@ Partial Class AmendMovementOrder
                     ' After the choice, only direct-link amendments try to close the window.
                     SetEditVisible(True)
                     footerBar.Visible = True
-                    Panel1.Visible = True
+                    Dim isOrderClosed As Boolean =
+                        (Not String.IsNullOrWhiteSpace(txtEndMileage.Text)) AndAlso
+                        (Not String.IsNullOrWhiteSpace(txtEnd.Text))
+                    Panel1.Visible = Not isOrderClosed
                     pnlEdit.Visible = True
                     hfEditVisible.Value = "1"
                     hfRouteRequest.Value = String.Empty
@@ -2324,6 +2327,8 @@ Partial Class AmendMovementOrder
             "(orderID,[ID],[Name],[ADD],[TIME],[SortOrder]) " &
             "VALUES (@orderID,@ID,@Name,@ADD,@TIME,@SortOrder);"
 
+        Dim insertedIds As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+
         For i As Integer = 1 To 10
 
             Dim employeeID As String =
@@ -2350,10 +2355,7 @@ Partial Class AmendMovementOrder
                     i.ToString()
                 ).Trim()
 
-            If employeeID <> String.Empty OrElse
-               employeeName <> String.Empty OrElse
-               employeeAddress <> String.Empty OrElse
-               employeeTime <> String.Empty Then
+            If employeeID <> String.Empty AndAlso insertedIds.Add(employeeID) Then
 
                 Using cmd As New SqlCommand(
                     sql,
@@ -2412,6 +2414,8 @@ Partial Class AmendMovementOrder
             "(orderID,[ID],[Name],[ADD],[PICKUPTIME],[SortOrder]) " &
             "VALUES (@orderID,@ID,@Name,@ADD,@PICKUPTIME,@SortOrder);"
 
+        Dim insertedIds As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+
         For i As Integer = 1 To 10
 
             Dim employeeID As String =
@@ -2438,10 +2442,7 @@ Partial Class AmendMovementOrder
                     i.ToString()
                 ).Trim()
 
-            If employeeID <> String.Empty OrElse
-               employeeName <> String.Empty OrElse
-               employeeAddress <> String.Empty OrElse
-               pickupTime <> String.Empty Then
+            If employeeID <> String.Empty AndAlso insertedIds.Add(employeeID) Then
 
                 Using cmd As New SqlCommand(
                     sql,

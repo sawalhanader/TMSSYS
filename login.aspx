@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB"
+<%@ Page Language="VB"
     AutoEventWireup="false"
     CodeFile="login.aspx.vb"
     Inherits="_Default"
@@ -192,7 +192,7 @@
             display: flex;
             align-items: center;
             gap: 17px;
-            margin-bottom: 50px;
+            margin-bottom: 18px;
         }
 
         .official-logo-box {
@@ -613,6 +613,8 @@
             }
         }
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -631,24 +633,10 @@
                 <div class="brand-content">
 
                     <div class="official-brand">
-
-                        <div class="official-logo-box">
-                            <img
-                                src="https://www.rj.com/Images/RJ-logo.png"
-                                alt="Royal Jordanian"
-                                class="official-logo" />
-                        </div>
-
-                        <div class="official-wordmark">
-                            <span class="official-wordmark-en">
-                                ROYAL JORDANIAN
-                            </span>
-
-                            <span class="official-wordmark-en">
-                              الملكية الأردنية
-                            </span>
-                        </div>
-
+                        <img
+                            src="Images/Royal_Jordanian_logo_white_crown_left.svg?v=2"
+                            alt="Royal Jordanian"
+                            style="max-width: 250px; width: 100%; height: auto; display: block;" />
                     </div>
 
                     <h1 class="brand-heading">

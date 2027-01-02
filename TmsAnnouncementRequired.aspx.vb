@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports System.Web
 Imports System.Globalization
@@ -46,15 +46,28 @@ Partial Class TmsAnnouncementRequired
             Return
         End If
         Try
-            TmsAnnouncementStore.Confirm(Convert.ToInt32(ViewState("AnnouncementID")), Convert.ToDateTime(ViewState("CreatedDate")))
-            Response.Redirect("TmsAnnouncementRequired.aspx", True)
+            Dim id As Integer = 0
+            Integer.TryParse(Convert.ToString(ViewState("AnnouncementID")), id)
+            If id <= 0 Then
+                Response.Redirect("TmsAnnouncementRequired.aspx", False)
+                Context.ApplicationInstance.CompleteRequest()
+                Return
+            End If
+            Dim created As DateTime = DateTime.MinValue
+            DateTime.TryParse(Convert.ToString(ViewState("CreatedDate")), created)
+            TmsAnnouncementStore.Confirm(id, created)
+            Response.Redirect("TmsAnnouncementRequired.aspx", False)
+            Context.ApplicationInstance.CompleteRequest()
         Catch ex As System.Threading.ThreadAbortException
             Throw
         Catch ex As Exception
-            ShowFailure()
+            pnlNotice.Visible = False
+            btnRetry.Visible = True
+            lblError.Text = "تعذر تسجيل قراءة التعميم: " & Server.HtmlEncode(ex.Message)
         End Try
     End Sub
     Protected Sub Retry(ByVal sender As Object, ByVal e As EventArgs) Handles btnRetry.Click
-        Response.Redirect("TmsAnnouncementRequired.aspx", True)
+        Response.Redirect("TmsAnnouncementRequired.aspx", False)
+        Context.ApplicationInstance.CompleteRequest()
     End Sub
 End Class

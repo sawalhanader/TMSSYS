@@ -1,4 +1,4 @@
-﻿<%@ Page Language="VB"
+<%@ Page Language="VB"
 AutoEventWireup="false"
 CodeFile="CrewPOI.aspx.vb"
 Inherits="CrewPOI"
@@ -8,6 +8,7 @@ Inherits="CrewPOI"
 <html dir="rtl" lang="ar">
 <head id="Head1" runat="server" AutoEventWireup="false">
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>إدارة نقاط المواقع</title>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -141,6 +142,8 @@ Inherits="CrewPOI"
         .closeMap{position:absolute;right:15px;top:10px;z-index:999999;color:red;font-weight:bold;text-decoration:none;background:white;padding:6px 10px;border-radius:6px;}
         .mapTitle{position:absolute;top:10px;right:110px;z-index:999999;background:white;padding:6px 12px;border-radius:6px;font-weight:bold;color:#7f0000;}
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -156,7 +159,7 @@ Inherits="CrewPOI"
 
 <div class="wrap">
 
-    <div class="title">إدارة نقاط المواقع الجغرافية</div>
+    <div class="title tms-hide-tab-header">إدارة نقاط المواقع الجغرافية</div>
 
     <div class="searchBox">
         <asp:TextBox ID="txtSearch" runat="server" CssClass="inp" placeholder="بحث بالرقم أو اسم الموقع"></asp:TextBox>

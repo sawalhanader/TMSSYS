@@ -1,4 +1,4 @@
-﻿<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false"
+<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false"
     CodeFile="SQLDataTool.aspx.vb"
     Inherits="SQLDataTool" %>
 
@@ -10,6 +10,7 @@
     <title>Database Query Builder</title>
 
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style type="text/css">
 
@@ -925,6 +926,8 @@
 
     </script>
 
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -943,7 +946,7 @@
 
     <div class="page">
 
-        <div class="header">
+        <div class="header tms-hide-tab-header">
 
             <div class="header-title">
                 Database Query Builder

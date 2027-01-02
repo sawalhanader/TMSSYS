@@ -1,9 +1,10 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="CrewModification.aspx.vb" Inherits="CrewModification" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="CrewModification.aspx.vb" Inherits="CrewModification" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
 <title>Crew &amp; Bus &amp; Driver Management</title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" type="text/javascript"></script>
 <style type="text/css">
@@ -12,6 +13,51 @@
 .access-denied-host{width:100%;height:100%;overflow:auto;padding:45px 20px;background:#f3f6f8}.access-denied-card{max-width:540px;margin:32px auto;padding:32px 28px;border:1px solid #dce4eb;border-radius:13px;background:white;text-align:center;box-shadow:0 7px 25px rgba(28,56,82,.08)}.access-denied-icon{display:inline-flex;width:66px;height:66px;justify-content:center;align-items:center;border-radius:50%;background:#fbeaea;font-size:30px}.access-denied-card h2{margin:16px 0 4px;color:#9c2d2d;font-size:22px}.access-denied-subtitle{color:#697e8e;font-size:12px;font-weight:bold}.access-denied-card p{margin:16px 0;color:#405468;font-size:14px;line-height:1.7}.access-denied-footer{display:inline-block;margin-top:6px;padding:7px 13px;border:1px solid #d9e1e7;border-radius:15px;background:#f7f9fb;color:#596e80;font-size:11px;font-weight:bold}
 .crew-confirm-overlay{display:none;position:fixed;inset:0;z-index:1100000;background:rgba(17,35,51,.55);align-items:center;justify-content:center;padding:20px}.crew-confirm-overlay.is-open{display:flex}.crew-confirm-card{width:100%;max-width:465px;background:white;border:1px solid #d9e3eb;border-radius:13px;box-shadow:0 24px 65px rgba(0,0,0,.24);overflow:hidden}.crew-confirm-head{display:flex;gap:12px;align-items:center;padding:22px 24px 8px}.crew-confirm-icon{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff0ec;color:#b7352b;font-size:24px;font-weight:bold}.crew-confirm-heading{font-size:17px;font-weight:bold;color:#1f4667;margin:0}.crew-confirm-body{font-size:13px;line-height:1.65;color:#41576b;padding:6px 24px 22px 78px}.crew-confirm-actions{padding:14px 22px;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid #e3eaf0;background:#f9fbfc}.crew-confirm-btn{min-width:108px;padding:10px 17px;border-radius:7px;border:1px solid #b9c9d5;background:white;color:#26465f;cursor:pointer;font:bold 12px Tahoma,Arial,sans-serif}.crew-confirm-btn.danger{background:#bd3b31;border-color:#bd3b31;color:white}
 </style>
+<style type="text/css">
+@media (max-width: 700px) {
+    .app-shell .side-menu {
+        width: 48px;
+        box-shadow: none;
+    }
+
+    .app-shell .content-area {
+        left: 48px;
+    }
+
+    .app-shell .side-menu:not(:focus-within) .menu-heading,
+    .app-shell .side-menu:not(:focus-within) .tree-label,
+    .app-shell .side-menu:not(:focus-within) .tree-children {
+        display: none;
+    }
+
+    .app-shell .side-menu:not(:focus-within) .tree-parent {
+        width: 34px;
+        padding: 0;
+    }
+
+    .app-shell .side-menu:focus-within {
+        width: 205px;
+        max-width: 85vw;
+        box-shadow: 6px 0 18px rgba(0, 0, 0, .18);
+    }
+
+    .app-shell .side-menu:focus-within .menu-heading,
+    .app-shell .side-menu:focus-within .tree-label {
+        display: inline;
+    }
+
+    .app-shell .side-menu:focus-within .tree-parent {
+        width: 100%;
+        padding: 0 8px 0 34px;
+    }
+
+    .app-shell .side-menu:focus-within .tree-group.open .tree-children {
+        display: block;
+    }
+}
+</style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body><form id="form1" runat="server" enctype="multipart/form-data">
 <asp:ScriptManager ID="ScriptManager1" runat="server" /><asp:HiddenField ID="hfActiveView" runat="server" Value="crewSearchView" /><asp:HiddenField ID="hfMenuCollapsed" runat="server" Value="0" />
@@ -19,7 +65,7 @@
 <aside class="side-menu"><div class="side-menu-header"><button type="button" class="menu-toggle" onclick="return toggleSideMenu();">&#9776;</button><span class="menu-heading">Crew, Bus &amp; Driver</span></div><div class="menu-body">
 <div id="crewMenuGroup" runat="server" ClientIDMode="Static" class="tree-group open"><button type="button" id="crewParentButton" class="tree-parent active" onclick="return toggleTreeGroup('crewMenuGroup');"><span class="tree-icon">&#9776;</span><span class="tree-label">Crew</span></button><div class="tree-children"><button type="button" id="menuCrewSearch" class="tree-child active" onclick="return showModificationView('crewSearchView',this);">Search &amp; Change</button><button type="button" id="menuCrewAdd" class="tree-child" onclick="return showModificationView('crewAddView',this);">Add New</button></div></div>
 <div id="driverMenuGroup" runat="server" ClientIDMode="Static" class="tree-group"><button type="button" id="menuDriver" class="tree-parent" onclick="return showDriverModification(this);"><span class="tree-icon">&#9635;</span><span class="tree-label">Bus &amp; Driver</span></button></div></div></aside>
-<section class="content-area"><div class="content-header"><div><div id="viewTitle" class="content-title">Crew, Bus &amp; Driver Management</div><div class="content-subtitle">Crew, bus and driver records administration</div></div></div><div class="view-host">
+<section class="content-area"><div class="content-header tms-hide-tab-header"><div><div id="viewTitle" class="content-title">Crew, Bus &amp; Driver Management</div><div class="content-subtitle">Crew, bus and driver records administration</div></div></div><div class="view-host">
 <asp:Panel ID="pnlAccessDenied" runat="server" Visible="false" CssClass="access-denied-host"><div class="access-denied-card" role="alert"><div class="access-denied-icon">&#128274;</div><h2>Access Denied</h2><div class="access-denied-subtitle">Crew, Bus &amp; Driver Management</div><p>You do not have permission to access Crew or Bus &amp; Driver Management.</p><p>Please contact your TMS administrator to request access.</p><div class="access-denied-footer">Restricted Access</div></div></asp:Panel>
 <asp:UpdatePanel ID="updCrew" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="true"><ContentTemplate>
 <div id="crewSearchView" class="content-view active"><div class="card"><div class="card-title">Search &amp; Change Crew</div>

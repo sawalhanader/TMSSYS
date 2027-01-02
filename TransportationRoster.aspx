@@ -1,4 +1,4 @@
-﻿<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="TransportationRoster.aspx.vb" Inherits="TransportationRoster" ResponseEncoding="utf-8" %>
+<%@ Page CompilerOptions="/r:/site/bin_dotnet/mscorlib.dll /r:/site/bin_dotnet/netstandard.dll" Language="VB" AutoEventWireup="false" CodeFile="TransportationRoster.aspx.vb" Inherits="TransportationRoster" ResponseEncoding="utf-8" %>
 
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
@@ -6,6 +6,7 @@
 <head id="Head1" runat="server">
     <title>Transportation Staff Schedule</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <style type="text/css">
         body {
@@ -680,6 +681,8 @@
             wireRosterMouseUp();
         });
     </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -689,7 +692,7 @@
 
         <div class="page">
 
-            <div class="header">
+            <div class="header tms-hide-tab-header">
                 <h1>Transportation Staff Schedule</h1>
                 <div class="sub">Monthly roster management - standalone version</div>
             </div>

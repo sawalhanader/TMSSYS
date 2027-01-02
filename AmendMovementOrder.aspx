@@ -1,9 +1,10 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="AmendMovementOrder.aspx.vb" Inherits="AmendMovementOrder" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="AmendMovementOrder.aspx.vb" Inherits="AmendMovementOrder" %>
 
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head id="Head1" runat="server">
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>تعديل بيانات أمر حركة</title>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
@@ -2280,6 +2281,8 @@ if (!window.tmsCrewRowClearListenerInstalled) {
 @media print { .crew-row-delete {display:none!important;} }
 @media print { #tmsSavedAmendNotice { display:none!important; } }
 </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 
 <body>
@@ -2457,7 +2460,7 @@ OnClientClick="return confirm('هل أنت متأكد من الحذف؟');"  />
         
         <div class="page-header-row">
  <!-- العنوان -->
-            <div class="page-title">
+            <div class="page-title tms-hide-tab-header">
                 أمر حركة مركبة
             </div>
             <!-- رقم أمر الحركة -->

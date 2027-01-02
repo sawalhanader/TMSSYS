@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TMSSYS</name>
+    </assembly>
+    <members>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileLoginRequest">
+            <summary>Credentials or a one-time code used to authenticate a mobile user.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.MobileLoginRequest.Username">
+            <summary>The TMS account name or numeric user ID.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.MobileLoginRequest.Password">
+            <summary>The password for the TMS account.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.MobileLoginRequest.Code">
+            <summary>An optional one-time mobile login code.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileLoginResponse">
+            <summary>Authentication result formatted for the Routico mobile client.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileLoginResponse.#ctor(System.String,System.String,System.Int32,System.Boolean)">
+            <summary>Authentication result formatted for the Routico mobile client.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.RegisterMobileDeviceRequest">
+            <summary>OneSignal device information to associate with the authenticated user.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.RegisterMobileDeviceRequest.OneSignalId">
+            <summary>The OneSignal subscription identifier.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.RegisterMobileDeviceRequest.DeviceOs">
+            <summary>The mobile operating system name.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.RegisterMobileDeviceResponse">
+            <summary>Result of registering a mobile push-notification device.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.RegisterMobileDeviceResponse.#ctor(System.Boolean,System.String)">
+            <summary>Result of registering a mobile push-notification device.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileEmployeeResponse">
+            <summary>One employee returned by a mobile search, including both English and Arabic names.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileEmployeeResponse.#ctor(System.Int32,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.Double},System.Nullable{System.Double})">
+            <summary>One employee returned by a mobile search, including both English and Arabic names.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobilePaginationResponse">
+            <summary>Pagination metadata for an employee search response.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobilePaginationResponse.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>Pagination metadata for an employee search response.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileEmployeePageResponse">
+            <summary>A page of employee search results.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileEmployeePageResponse.#ctor(System.Collections.Generic.IReadOnlyList{TMSSYS.MobileApi.Contracts.MobileEmployeeResponse},TMSSYS.MobileApi.Contracts.MobilePaginationResponse)">
+            <summary>A page of employee search results.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileDispatchOrderResponse">
+            <summary>A driver's assigned order in the mobile daily orders list.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileDispatchOrderResponse.#ctor(System.Int64,System.String,System.Int32,System.Boolean,System.String,System.Nullable{System.Int64},System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.String,System.String,System.String)">
+            <summary>A driver's assigned order in the mobile daily orders list.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileOrderDriverResponse">
+            <summary>A driver associated with a dispatch order.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileOrderDriverResponse.#ctor(System.Nullable{System.Int32},System.String)">
+            <summary>A driver associated with a dispatch order.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileOrderVehicleResponse">
+            <summary>A vehicle associated with a dispatch order.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileOrderVehicleResponse.#ctor(System.String,System.String)">
+            <summary>A vehicle associated with a dispatch order.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileOrderEmployeeResponse">
+            <summary>An employee waypoint assigned to a dispatch order.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileOrderEmployeeResponse.#ctor(System.Int64,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean,System.String,System.String,System.String,System.String,System.String,System.Nullable{System.Double},System.Nullable{System.Double})">
+            <summary>An employee waypoint assigned to a dispatch order.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileOrderResponse">
+            <summary>Order details and assigned waypoints for mobile navigation.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileOrderResponse.#ctor(System.Int64,System.String,System.Nullable{System.Int32},System.Boolean,System.String,System.Nullable{System.Int64},System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,TMSSYS.MobileApi.Contracts.MobileOrderDriverResponse,TMSSYS.MobileApi.Contracts.MobileOrderVehicleResponse,System.Collections.Generic.IReadOnlyList{TMSSYS.MobileApi.Contracts.MobileOrderEmployeeResponse})">
+            <summary>Order details and assigned waypoints for mobile navigation.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.UpdateOrderKilometersRequest">
+            <summary>Odometer values to update for an assigned order.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.UpdateOrderKilometersRequest.StartKm">
+            <summary>The order's starting odometer reading.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.UpdateOrderKilometersRequest.EndKm">
+            <summary>The order's ending odometer reading.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.MobileNotificationResponse">
+            <summary>A notification belonging to a TMS user.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.MobileNotificationResponse.#ctor(System.Int32,System.Int32,System.String,System.Int32,System.String)">
+            <summary>A notification belonging to a TMS user.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeRequest">
+            <summary>Request to generate a one-time login code for a TMS user.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeRequest.AdminUsername">
+            <summary>The TMS administrator's account name or numeric user ID.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeRequest.AdminPassword">
+            <summary>The TMS administrator's password.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeRequest.UserId">
+            <summary>The ID of the TMS account receiving the code.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeResponse">
+            <summary>Newly generated one-time login code and its database identifier.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.GenerateMobileLoginCodeResponse.#ctor(System.Boolean,System.Int32,System.Int32)">
+            <summary>Newly generated one-time login code and its database identifier.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeRequest">
+            <summary>Request to check whether a one-time login code was consumed.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeRequest.AdminUsername">
+            <summary>The TMS administrator's account name or numeric user ID.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeRequest.AdminPassword">
+            <summary>The TMS administrator's password.</summary>
+        </member>
+        <member name="P:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeRequest.LoginCodeId">
+            <summary>The database ID of the login code to inspect.</summary>
+        </member>
+        <member name="T:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeResponse">
+            <summary>Whether a one-time login code has already been used.</summary>
+        </member>
+        <member name="M:TMSSYS.MobileApi.Contracts.CheckMobileLoginCodeResponse.#ctor(System.Boolean)">
+            <summary>Whether a one-time login code has already been used.</summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

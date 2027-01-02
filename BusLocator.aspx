@@ -1,9 +1,10 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="BusLocator.aspx.vb" Inherits="BusLocator" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="BusLocator.aspx.vb" Inherits="BusLocator" %>
 <!DOCTYPE html>
 <html>
 <head id="Head1" runat="server">
     <title>TMS - Bus Locator</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type="text/css">
         body {
             margin: 0;
@@ -29,11 +30,13 @@
             color: #7f0000;
         }
     </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
 <form id="form1" runat="server">
     <div class="panel">
-        <div class="title">Bus Locator</div>
+        <div class="title tms-hide-tab-header">Bus Locator</div>
         <asp:Label ID="lblMessage"
             runat="server"
             CssClass="message"

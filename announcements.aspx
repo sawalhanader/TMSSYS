@@ -1,19 +1,22 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="announcements.aspx.vb" Inherits="announcements" ResponseEncoding="utf-8" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="announcements.aspx.vb" Inherits="announcements" ResponseEncoding="utf-8" %>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head runat="server">
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>التعاميم</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#243044;font:14px Tahoma,Arial}main{max-width:1160px;margin:0 auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.top h1{margin:0;color:#7f0000}.card{background:white;border:1px solid #dce3ea;border-radius:10px;margin:14px 0;padding:20px}.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.meta{font-size:12px;color:#657487}.btn,a.btn{display:inline-block;background:#7f0000;color:white;border:0;border-radius:6px;padding:9px 16px;font: bold 13px Tahoma;cursor:pointer;text-decoration:none;margin:3px}.secondary{background:#e8edf3!important;color:#203d5e!important}.field{display:block;width:100%;padding:10px;margin:8px 0 14px;border:1px solid #c3ccd6;border-radius:6px;font:inherit}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.error{color:#a40000}.grid{width:100%;border-collapse:collapse}.grid th{background:#203d5e;color:white}.grid td,.grid th{padding:9px;border:1px solid #dce3ea;text-align:right}.status{font-weight:bold;color:#3b586b}.archived{opacity:.8}.scroll{overflow:auto}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar select,.toolbar input[type=text]{padding:8px;border:1px solid #c3ccd6;border-radius:5px}.read{color:#176b35}.pending{color:#a40000}
  .ticker-scroll{max-height:420px;overflow:auto;margin:12px 0;border:1px solid #dce3ea;border-radius:8px}.ticker-list{width:100%;border-collapse:collapse}.ticker-list td{padding:12px;border-bottom:1px solid #e5ebf0}.ticker-list label{cursor:pointer;line-height:1.7;margin-right:8px}.ticker-list input{width:17px;height:17px;vertical-align:middle;accent-color:#203d5e}.ticker-list tr:hover{background:#f3f7fa}
 </style>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head>
 <body>
 <form id="form1" runat="server">
 <main>
 <div class="top">
-<div>
+<div class="tms-hide-tab-header">
 <h1>الإعلانات والتعاميم</h1>
 <p class="meta">Transportation Management System</p>
 </div>

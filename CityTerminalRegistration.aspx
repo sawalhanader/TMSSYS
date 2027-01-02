@@ -1,6 +1,6 @@
-﻿<%@ Page Language="VB" AutoEventWireup="false" CodeFile="CityTerminalRegistration.aspx.vb" Inherits="CityTerminalRegistration" %>
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="CityTerminalRegistration.aspx.vb" Inherits="CityTerminalRegistration" %>
 <!DOCTYPE html>
-<html><head id="Head1" runat="server"><meta charset="utf-8" /><title>City Terminal Crew Registration</title>
+<html><head id="Head1" runat="server"><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>City Terminal Crew Registration</title>
 <style>body{font-family:Segoe UI,Tahoma,Arial;background:#f4f6f9;margin:0;color:#243041}.wrap{max-width:1250px;margin:24px auto;padding:16px}.panel{background:white;border:1px solid #e0e5ee;border-radius:12px;padding:22px}h2{color:#7e1020;margin-top:0}.tools{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px}.tools label{display:block;font-size:12px;margin-bottom:6px}.input{padding:9px;border:1px solid #ccd4e0;border-radius:6px}.btn{border:0;padding:10px 18px;border-radius:6px;background:#861326;color:white;cursor:pointer}.btn.alt{background:#334b66}.tbl{border-collapse:collapse;width:100%}.tbl th{background:#f1f3f7;text-align:left;padding:10px}.tbl td{padding:9px;border-bottom:1px solid #e3e6ec}.msg{display:block;padding:8px;margin:8px 0;color:#7e1020}.meta{color:#5c6d7c;font-size:13px;margin-bottom:15px}.scroll{overflow:auto}.manual-entry{border:1px solid #cfdae4;background:#f7fafc;border-radius:8px;padding:12px 14px;margin-bottom:16px}.manual-hint{font-size:12px;color:#5c6d7c;margin-left:14px}
 
 .pending-heading{margin:13px 0 8px;font-size:16px;color:#7e1020;font-weight:700}
@@ -114,8 +114,10 @@
         return true;
     }
 </script>
+<link rel="stylesheet" href="css/tms-unified.css" />
+<script src="js/tms-i18n.js"></script>
 </head><body><form id="form1" runat="server"><div class="wrap"><div class="panel">
-<h2>City Terminal | Crew Drop-Off Registration</h2><div class="meta">Microsoft Forms registrations. Local Excel sync may lag up to 5 minutes.</div>
+<div class="tms-hide-tab-header"><h2>City Terminal | Crew Drop-Off Registration</h2><div class="meta">Microsoft Forms registrations. Local Excel sync may lag up to 5 minutes.</div></div>
 <div class="tools"><div><label>Date (dd/MM/yyyy)</label><asp:TextBox ID="txtDate" runat="server" CssClass="input" Width="130" /></div><div><label>Employee ID / name</label><asp:TextBox ID="txtSearch" runat="server" CssClass="input" /></div><asp:Button ID="btnRefresh" runat="server" Text="Refresh" CssClass="btn alt" OnClick="btnRefresh_Click" /><asp:Button ID="btnTransfer" runat="server" Text="Prepare Movement Order (max 10)" CssClass="btn" OnClientClick="return openCityTerminalOrderPopup(this);" OnClick="btnTransfer_Click" /></div>
 <div class="manual-entry">
 <strong>Add crew manually</strong><span class="manual-hint">Enter the employee ID. The name and home address are retrieved from the TMS crew database.</span>

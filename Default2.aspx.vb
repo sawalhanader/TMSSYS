@@ -28,12 +28,13 @@ Partial Class _Default2
             ViewState("_MyDates") = value
         End Set
     End Property
+    Private _calendarEventsByDate As Dictionary(Of DateTime, List(Of DataRow))
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
         If Not Page.IsPostBack Then
             LoadMonths()
             LoadYears()
-            LoadMyImportantDates()
+            LoadMyImportantDates(Convert.ToInt32(ddl_year.SelectedValue), Convert.ToInt32(ddl_month.SelectedValue))
             LoadCalendar()
         End If
     End Sub
@@ -71,7 +72,7 @@ Partial Class _Default2
         Next
     End Sub
 
-    Protected Sub LoadMyImportantDates()
+    Protected Sub LoadMyImportantDates(ByVal yearValue As Integer, ByVal monthValue As Integer)
         Dim datesTable As New DataTable()
         datesTable.Columns.Add(New DataColumn("EventID", GetType(Integer)))
         datesTable.Columns.Add(New DataColumn("MyDate", GetType(DateTime)))
@@ -79,7 +80,12 @@ Partial Class _Default2
         datesTable.Columns.Add(New DataColumn("Important", GetType(Boolean)))
 
         Using connection As New SqlConnection(ConnectionString)
-            Using command As New SqlCommand("SELECT * FROM [event]", connection)
+            Using command As New SqlCommand(
+                "SELECT [id], [y], [m], [d], [MyEvent], [Important] " &
+                "FROM [event] WHERE [y] = @Year AND [m] = @Month ORDER BY [id]",
+                connection)
+                command.Parameters.Add("@Year", SqlDbType.Int).Value = yearValue
+                command.Parameters.Add("@Month", SqlDbType.Int).Value = monthValue
                 connection.Open()
 
                 Using reader As SqlDataReader = command.ExecuteReader()
@@ -103,6 +109,7 @@ Partial Class _Default2
 
     Protected Sub lnk_loadCalendar_Click(ByVal sender As Object,
                                          ByVal e As EventArgs) Handles lnk_loadCalendar.Click
+        LoadMyImportantDates(Convert.ToInt32(ddl_year.SelectedValue), Convert.ToInt32(ddl_month.SelectedValue))
         LoadCalendar()
     End Sub
 
@@ -110,6 +117,19 @@ Partial Class _Default2
         Dim monthValue As Integer = Convert.ToInt32(ddl_month.SelectedValue)
         Dim yearValue As Integer = Convert.ToInt32(ddl_year.SelectedValue)
         Dim dates As New List(Of DateTime)()
+        _calendarEventsByDate = New Dictionary(Of DateTime, List(Of DataRow))()
+
+        If MyDates IsNot Nothing Then
+            For Each row As DataRow In MyDates.Rows
+                Dim eventDate As DateTime = DirectCast(row("MyDate"), DateTime).Date
+                Dim rowsForDate As List(Of DataRow) = Nothing
+                If Not _calendarEventsByDate.TryGetValue(eventDate, rowsForDate) Then
+                    rowsForDate = New List(Of DataRow)()
+                    _calendarEventsByDate.Add(eventDate, rowsForDate)
+                End If
+                rowsForDate.Add(row)
+            Next
+        End If
 
         For i As Integer = 1 To DateTime.DaysInMonth(yearValue, monthValue)
             dates.Add(New DateTime(yearValue, monthValue, i))
@@ -144,8 +164,10 @@ Partial Class _Default2
             TryCast(e.Item.FindControl("lnk_dayLink"), LinkButton)
         Dim dayEvents As Literal =
             TryCast(e.Item.FindControl("ltl_dayEvents"), Literal)
+        Dim dayPanel As Panel =
+            TryCast(e.Item.FindControl("pnl_calendarDay"), Panel)
 
-        If dayLink Is Nothing OrElse dayEvents Is Nothing Then
+        If dayLink Is Nothing OrElse dayEvents Is Nothing OrElse dayPanel Is Nothing Then
             Return
         End If
 
@@ -156,16 +178,21 @@ Partial Class _Default2
         dayTitle.Append(currentDate.ToString("dddd"))
 
         dayLink.Text = dayTitle.ToString()
+        dayLink.CssClass = "dayLink"
+        dayLink.Attributes("aria-label") = currentDate.ToString("dddd, MMMM d, yyyy", CultureInfo.CurrentCulture)
         dayLink.CommandArgument = currentDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+        dayPanel.Style("grid-column-start") =
+            (CInt(currentDate.DayOfWeek) + 1).ToString(CultureInfo.InvariantCulture)
+        If currentDate.Date = DateTime.Today Then
+            dayPanel.CssClass &= " today"
+        End If
 
-        If MyDates Is Nothing OrElse MyDates.Rows.Count = 0 Then
+        If _calendarEventsByDate Is Nothing Then
             Return
         End If
 
-        Dim filterDate As String = currentDate.ToString("MM/dd/yyyy", CultureInfo.InvariantCulture)
-        Dim matchingRows() As DataRow = MyDates.Select("MyDate = #" & filterDate & "#")
-
-        If matchingRows.Length = 0 Then
+        Dim matchingRows As List(Of DataRow) = Nothing
+        If Not _calendarEventsByDate.TryGetValue(currentDate.Date, matchingRows) Then
             Return
         End If
 
@@ -219,7 +246,13 @@ Partial Class _Default2
             DateTimeStyles.None,
             eventDate) Then
 
-            ltl_output.Text = "Invalid date. Please use DD/MM/YYYY."
+            ltl_output.Text = "<span class=""error-message"">Invalid date. Please use DD/MM/YYYY.</span>"
+            ScriptManager.RegisterStartupScript(
+                Me,
+                Me.GetType(),
+                "ReopenNoteModal",
+                "myFunction();",
+                True)
             Return
         End If
 
@@ -307,7 +340,7 @@ Partial Class _Default2
             End Using
         End Using
 
-        LoadMyImportantDates()
+        LoadMyImportantDates(Convert.ToInt32(ddl_year.SelectedValue), Convert.ToInt32(ddl_month.SelectedValue))
         LoadCalendar()
 
         ltl_output.Text =

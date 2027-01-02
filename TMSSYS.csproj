@@ -6,14 +6,20 @@
     <OutputPath>bin_dotnet</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <!-- Pages and App_Code are VB, compiled by the site at run time -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="MobileApi\**\*.cs" />
     <PackageReference Include="WebFormsForCore.Web.Extensions" Version="1.7.3" />
     <PackageReference Include="WebFormsForCore.Build" Version="1.7.3" ExcludeAssets="runtime" />
     <PackageReference Include="WebFormsForCore.AjaxControlToolkit" Version="1.7.3" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
     <PackageReference Include="DocumentFormat.OpenXml" Version="2.20.0" />
     <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />

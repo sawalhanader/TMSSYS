@@ -60,6 +60,7 @@ Partial Public Class DriverBusManagement
             CurrentSection = "BUS"
             txtAssignmentDate.Text = DateTime.Today.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)
             DisplaySection()
+            If IsAdmin Then BindMobileAccountOptions(ddlMobileAccountAdd, 0, Nothing)
             If IsAdmin Then LoadGlobalLocator()
             BindRecords()
         Else
@@ -98,9 +99,11 @@ Partial Public Class DriverBusManagement
         pnlBusAdd.Visible = (mode = "BUS")
         pnlDriverAdd.Visible = (mode = "DRIVER")
         pnlBusLocatorAdd.Visible = IsAdmin AndAlso mode = "BUS"
+        pnlMobileAccountAdd.Visible = IsAdmin AndAlso mode = "BUS"
         pnlEditBus.Visible = (mode = "BUS")
         pnlEditDriver.Visible = (mode = "DRIVER")
         pnlEditLocator.Visible = IsAdmin AndAlso mode = "BUS"
+        pnlMobileAccountEdit.Visible = IsAdmin AndAlso mode = "BUS"
         lblAddTitle.Text = If(mode = "DRIVER", "Add New Driver", "Add New Bus")
         lblListTitle.Text = If(mode = "DRIVER", "Driver Records", "Bus Records")
         btnAdd.Text = If(mode = "DRIVER", "Add Driver", "Add Bus")
@@ -108,11 +111,98 @@ Partial Public Class DriverBusManagement
         gvRecords.Columns(0).Visible = (mode = "BUS")
         gvRecords.Columns(1).Visible = (mode = "BUS")
         gvRecords.Columns(2).Visible = (mode = "DRIVER")
-        gvRecords.Columns(3).Visible = (mode = "DRIVER")
-        gvRecords.Columns(4).Visible = (mode = "BUS")
+        gvRecords.Columns(3).Visible = IsAdmin AndAlso mode = "BUS"
+        gvRecords.Columns(4).Visible = (mode = "DRIVER")
+        gvRecords.Columns(5).Visible = (mode = "BUS")
         lblEditEntity.Text = If(mode = "DRIVER", "Driver", "Bus")
         lnkBuses.CssClass = "tab" & If(mode = "BUS", " active", "")
         lnkDrivers.CssClass = "tab" & If(mode = "DRIVER", " active", "")
+    End Sub
+
+    Private Sub BindMobileAccountOptions(ByVal list As DropDownList,
+                                         ByVal busId As Integer,
+                                         ByVal selectedUserId As Integer?)
+        list.Items.Clear()
+        list.Items.Add(New ListItem("No mobile account linked", ""))
+
+        Using con As New SqlConnection(ConnectionString)
+            Using cmd As New SqlCommand(
+                "SELECT u.ID,LTRIM(RTRIM(u.[Name])) AS [Name] " &
+                "FROM dbo.userr AS u " &
+                "WHERE u.per=6 AND NULLIF(LTRIM(RTRIM(ISNULL(u.[Name],N''))),N'') IS NOT NULL " &
+                "AND NOT EXISTS (SELECT 1 FROM dbo.MobileBusDriverAccounts AS assigned " &
+                "WHERE assigned.UserID=u.ID AND assigned.BusID<>@BusID) " &
+                "ORDER BY u.[Name],u.ID", con)
+                cmd.Parameters.Add("@BusID", SqlDbType.Int).Value = busId
+                con.Open()
+                Using reader As SqlDataReader = cmd.ExecuteReader()
+                    While reader.Read()
+                        Dim name As String = Convert.ToString(reader("Name")).Trim()
+                        Dim id As String = Convert.ToString(reader("ID"), CultureInfo.InvariantCulture)
+                        list.Items.Add(New ListItem(name, id))
+                    End While
+                End Using
+            End Using
+        End Using
+
+        If selectedUserId.HasValue AndAlso list.Items.FindByValue(
+            selectedUserId.Value.ToString(CultureInfo.InvariantCulture)) IsNot Nothing Then
+            list.SelectedValue = selectedUserId.Value.ToString(CultureInfo.InvariantCulture)
+        End If
+    End Sub
+
+    Private Function ReadMobileAccountId(ByVal busId As Integer) As Integer?
+        Using con As New SqlConnection(ConnectionString)
+            Using cmd As New SqlCommand(
+                "SELECT TOP 1 UserID FROM dbo.MobileBusDriverAccounts WHERE BusID=@BusID", con)
+                cmd.Parameters.Add("@BusID", SqlDbType.Int).Value = busId
+                con.Open()
+                Dim value As Object = cmd.ExecuteScalar()
+                If value Is Nothing OrElse value Is DBNull.Value Then Return Nothing
+                Return Convert.ToInt32(value, CultureInfo.InvariantCulture)
+            End Using
+        End Using
+    End Function
+
+    Private Sub SaveMobileAccount(ByVal con As SqlConnection,
+                                  ByVal tran As SqlTransaction,
+                                  ByVal busId As Integer,
+                                  ByVal selectedValue As String,
+                                  ByVal actorId As Integer)
+        If String.IsNullOrWhiteSpace(selectedValue) Then
+            Using delete As New SqlCommand(
+                "DELETE FROM dbo.MobileBusDriverAccounts WHERE BusID=@BusID", con, tran)
+                delete.Parameters.Add("@BusID", SqlDbType.Int).Value = busId
+                delete.ExecuteNonQuery()
+            End Using
+            Return
+        End If
+        Dim userId As Integer
+        If Not Integer.TryParse(selectedValue, userId) OrElse userId <= 0 Then
+            Throw New ApplicationException("Select a valid mobile account.")
+        End If
+        Using cmd As New SqlCommand(
+            "SELECT COUNT(*) FROM dbo.userr AS u " &
+            "WHERE u.ID=@UserID AND u.per=6 " &
+            "AND NULLIF(LTRIM(RTRIM(ISNULL(u.[Name],N''))),N'') IS NOT NULL " &
+            "AND NOT EXISTS (SELECT 1 FROM dbo.MobileBusDriverAccounts AS assigned " &
+            "WHERE assigned.UserID=u.ID AND assigned.BusID<>@BusID)", con, tran)
+            cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+            cmd.Parameters.Add("@BusID", SqlDbType.Int).Value = busId
+            If Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture) <> 1 Then
+                Throw New ApplicationException("That account is not an available Mobile Driver account.")
+            End If
+        End Using
+        Using cmd As New SqlCommand(
+            "UPDATE dbo.MobileBusDriverAccounts " &
+            "SET UserID=@UserID,LinkedAt=SYSDATETIME(),LinkedBy=@ActorID WHERE BusID=@BusID; " &
+            "IF @@ROWCOUNT=0 INSERT INTO dbo.MobileBusDriverAccounts(BusID,UserID,LinkedBy) " &
+            "VALUES(@BusID,@UserID,@ActorID);", con, tran)
+            cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+            cmd.Parameters.Add("@BusID", SqlDbType.Int).Value = busId
+            cmd.Parameters.Add("@ActorID", SqlDbType.Int).Value = actorId
+            cmd.ExecuteNonQuery()
+        End Using
     End Sub
 
     Private Sub ChangeSection(ByVal value As String)
@@ -295,12 +385,21 @@ Partial Public Class DriverBusManagement
     Private Sub BindRecords()
         RequireSignedIn()
         Dim rosterDate As DateTime = SelectedRosterDate()
+        Dim mobileAccountField As String = "CAST(N'' AS NVARCHAR(100)) AS MobileDriverAccount, "
+        Dim mobileAccountJoin As String = ""
+        If IsAdmin Then
+            mobileAccountField = "LTRIM(RTRIM(ISNULL(mobileUser.[Name],N''))) AS MobileDriverAccount, "
+            mobileAccountJoin = "LEFT JOIN dbo.MobileBusDriverAccounts AS mobileAssignment ON mobileAssignment.BusID=b.tdid " &
+                "LEFT JOIN dbo.userr AS mobileUser ON mobileUser.ID=mobileAssignment.UserID "
+        End If
         Dim sql As String = "SELECT b.tdid,b.Bus,b.Buss,b.drname,b.Driver,b.areaa, " &
+            mobileAccountField &
             "CASE WHEN b.Buss IS NULL THEN '' ELSE RIGHT('000'+CONVERT(VARCHAR(20),b.Buss),3) END AS BusNoDisplay, " &
             "CAST(N'' AS NVARCHAR(80)) AS AreaDisplay, " &
             "CAST(N'' AS NVARCHAR(180)) AS OfficeDetails, " & _
              "ISNULL((SELECT TOP 1 bm.MobileNumber FROM dbo.BusMobileNumbers AS bm WHERE bm.BusNumber = LTRIM(RTRIM(b.Bus))), '') AS MobileNumber " &
-            "FROM dbo.Bus AS b WHERE " & If(CurrentSection = "DRIVER", "NULLIF(LTRIM(RTRIM(ISNULL(b.Driver,N''))),N'') IS NOT NULL", "NULLIF(LTRIM(RTRIM(ISNULL(b.Bus,N''))),N'') IS NOT NULL")
+            "FROM dbo.Bus AS b " & mobileAccountJoin & "WHERE " &
+            If(CurrentSection = "DRIVER", "NULLIF(LTRIM(RTRIM(ISNULL(b.Driver,N''))),N'') IS NOT NULL", "NULLIF(LTRIM(RTRIM(ISNULL(b.Bus,N''))),N'') IS NOT NULL")
         Dim searchText As String = txtSearch.Text.Trim()
         If searchText <> "" Then
             sql &= If(CurrentSection = "DRIVER", " AND ISNULL(b.Driver,N'') LIKE @Search", " AND (ISNULL(b.Bus,N'') LIKE @Search OR CONVERT(NVARCHAR(30),b.Buss) LIKE @Search)")
@@ -339,6 +438,7 @@ Partial Public Class DriverBusManagement
         pnlAdd.Visible = True
         lblAddError.Visible = False
         txtBus.Text = "" : txtBuss.Text = "" : txtDriver.Text = "" : ddlArea.SelectedValue = "" : txtBusLocator.Text = "" : txtBusMobile.Text = ""
+        If IsAdmin Then BindMobileAccountOptions(ddlMobileAccountAdd, 0, Nothing)
         HideMessage()
     End Sub
 
@@ -365,8 +465,12 @@ Partial Public Class DriverBusManagement
 
     Private Function ValidateMobile(ByVal value As String) As String
         Dim mobile As String = If(value, "").Trim()
-        If mobile <> "" AndAlso Not System.Text.RegularExpressions.Regex.IsMatch(mobile, "^07[0-9]{8}$") Then
-            Throw New ApplicationException("Bus mobile must be 10 digits beginning with 07, or left blank.")
+        If mobile = "" Then Return ""
+        If System.Text.RegularExpressions.Regex.IsMatch(mobile, "^7[0-9]{8}$") Then
+            Return "0" & mobile
+        End If
+        If Not System.Text.RegularExpressions.Regex.IsMatch(mobile, "^07[0-9]{8}$") Then
+            Throw New ApplicationException("Enter 9 digits beginning with 7 or 10 digits beginning with 07, or leave blank.")
         End If
         Return mobile
     End Function
@@ -533,11 +637,21 @@ Partial Public Class DriverBusManagement
                             End Using
                         Else
                             If BusExists(con, tran, plate, busNo, 0) Then Throw New ApplicationException("Bus plate or bus number already exists. Search for the existing record.")
-                            Using cmd As New SqlCommand("INSERT INTO dbo.Bus (Bus,Buss) VALUES (@Plate,@No)", con, tran)
+                            Dim newBusID As Integer
+                            Using cmd As New SqlCommand(
+                                "INSERT INTO dbo.Bus (Bus,Buss) OUTPUT INSERTED.tdid VALUES (@Plate,@No)", con, tran)
                                 cmd.Parameters.Add("@Plate", SqlDbType.NVarChar, 20).Value = plate
                                 cmd.Parameters.Add("@No", SqlDbType.Int).Value = busNo
-                                cmd.ExecuteNonQuery()
+                                newBusID = Convert.ToInt32(cmd.ExecuteScalar(), CultureInfo.InvariantCulture)
                             End Using
+                            If IsAdmin Then
+                                SaveMobileAccount(
+                                    con,
+                                    tran,
+                                    newBusID,
+                                    ddlMobileAccountAdd.SelectedValue,
+                                    Convert.ToInt32(Session("UserID"), CultureInfo.InvariantCulture))
+                            End If
                             SaveBusMobile(con, tran, "", plate, busMobile)
                             If IsAdmin AndAlso locatorUrl <> "" Then SaveLocator(con, tran, plate, locatorUrl)
                         End If
@@ -549,6 +663,7 @@ Partial Public Class DriverBusManagement
                 End Using
             End Using
             txtBus.Text = "" : txtBuss.Text = "" : txtDriver.Text = "" : ddlArea.SelectedValue = "" : txtBusLocator.Text = "" : txtBusMobile.Text = ""
+            If IsAdmin Then BindMobileAccountOptions(ddlMobileAccountAdd, 0, Nothing)
             pnlAdd.Visible = False
             lblAddError.Visible = False
             ShowSuccess("Record added successfully.")
@@ -605,6 +720,9 @@ Partial Public Class DriverBusManagement
         txtEditBus.Text = SafeValue(row("Bus"))
         txtEditBuss.Text = If(row("Buss") Is DBNull.Value, "", Convert.ToInt32(row("Buss")).ToString("000", CultureInfo.InvariantCulture))
         txtEditDriver.Text = SafeValue(row("Driver"))
+        If IsAdmin AndAlso CurrentSection = "BUS" Then
+            BindMobileAccountOptions(ddlMobileAccountEdit, rowID, ReadMobileAccountId(rowID))
+        End If
         Dim existingArea As String = SafeValue(row("areaa"))
         ddlEditArea.SelectedValue = If(ddlEditArea.Items.FindByValue(existingArea) IsNot Nothing, existingArea, "")
         txtEditBusMobile.Text = If(CurrentSection = "BUS", ReadBusMobile(SafeValue(row("Bus"))), "")
@@ -676,6 +794,14 @@ Partial Public Class DriverBusManagement
                                 cmd.Parameters.Add("@ID", SqlDbType.Int).Value = rowID
                                 If cmd.ExecuteNonQuery() <> 1 Then Throw New ApplicationException("Bus update failed.")
                             End Using
+                            If IsAdmin Then
+                                SaveMobileAccount(
+                                    con,
+                                    tran,
+                                    rowID,
+                                    ddlMobileAccountEdit.SelectedValue,
+                                    Convert.ToInt32(Session("UserID"), CultureInfo.InvariantCulture))
+                            End If
                             SaveBusMobile(con, tran, oldPlate, plate, busMobile)
                             If IsAdmin Then
                                 If Not String.Equals(oldPlate, plate, StringComparison.OrdinalIgnoreCase) AndAlso Not IsPlateUsed(con, tran, oldPlate) Then DeleteLocator(con, tran, oldPlate)
@@ -748,6 +874,13 @@ Partial Public Class DriverBusManagement
                         cmd.Parameters.Add("@ID", SqlDbType.Int).Value = rowID
                         If cmd.ExecuteNonQuery() <> 1 Then Throw New ApplicationException("Could not delete the selected record.")
                     End Using
+                    If mode <> "DRIVER" Then
+                        Using cmd As New SqlCommand(
+                            "DELETE FROM dbo.MobileBusDriverAccounts WHERE BusID=@ID", con, tran)
+                            cmd.Parameters.Add("@ID", SqlDbType.Int).Value = rowID
+                            cmd.ExecuteNonQuery()
+                        End Using
+                    End If
                     If mode <> "DRIVER" AndAlso oldPlate <> "" AndAlso Not IsPlateUsed(con, tran, oldPlate) Then
                         DeleteLocator(con, tran, oldPlate)
                         DeleteBusMobile(con, tran, oldPlate)

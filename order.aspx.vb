@@ -1,4 +1,4 @@
-﻿Imports System.Data
+Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
 Imports System.Web.Security
@@ -6,6 +6,7 @@ Imports System.Globalization
 Imports System.Diagnostics
 Imports System.Security.Principal
 Imports System.Threading
+Imports System.Net
 Imports System.Drawing
 Imports System.IO
 Imports WebTextBox = System.Web.UI.WebControls.TextBox
@@ -18,6 +19,7 @@ Imports System.Web.Script.Serialization
 
 Partial Class order
     Inherits System.Web.UI.Page
+
     Private Class BusOfficeItem
 
         Public Property BusNumber As String
@@ -637,15 +639,40 @@ Partial Class order
     End Sub
 
     ' Normal browser navigation guard; not a substitute for authenticated authorization.
-    ' Referrer is used because the current internal HTTP site may omit Fetch Metadata.
+    ' Allow the normal TMS workflow, same-origin iframe loads, and same-origin postbacks/AJAX requests.
+    Private Function IsSameOriginHost(ByVal candidate As Uri) As Boolean
+        If candidate Is Nothing OrElse Request.Url Is Nothing Then Return False
+        Return String.Equals(candidate.Host, Request.Url.Host, StringComparison.OrdinalIgnoreCase)
+    End Function
+
     Private Function IsOrderWorkflowEntry() As Boolean
+        Dim secFetchSite As String = Convert.ToString(Request.Headers("Sec-Fetch-Site"))
+        Dim secFetchDest As String = Convert.ToString(Request.Headers("Sec-Fetch-Dest"))
+        Dim isSameOriginFetch As Boolean = String.Equals(secFetchSite, "same-origin", StringComparison.OrdinalIgnoreCase)
+        Dim isPost As Boolean = String.Equals(Request.HttpMethod, "POST", StringComparison.OrdinalIgnoreCase)
+
+        If isPost AndAlso Not String.Equals(secFetchSite, "cross-site", StringComparison.OrdinalIgnoreCase) Then
+            Return True
+        End If
+
+        If isSameOriginFetch Then
+            If String.Equals(secFetchDest, "iframe", StringComparison.OrdinalIgnoreCase) Then Return True
+        End If
+
         Dim source As Uri = Nothing
-        If Not Uri.TryCreate(Request.Headers("Referer"), UriKind.Absolute, source) Then Return False
-        If Not String.Equals(source.Scheme, Request.Url.Scheme, StringComparison.OrdinalIgnoreCase) OrElse
-           Not String.Equals(source.Host, Request.Url.Host, StringComparison.OrdinalIgnoreCase) OrElse source.Port <> Request.Url.Port Then Return False
-        For Each allowedPage As String In New String() {"~/TMS.aspx", "~/MovementOrder.aspx", "~/order.aspx", "~/SmartCrewPlanner.aspx", "~/CityTerminalRegistration.aspx"}
-            If String.Equals(source.AbsolutePath, ResolveUrl(allowedPage), StringComparison.OrdinalIgnoreCase) Then Return True
-        Next
+        If Uri.TryCreate(Request.Headers("Referer"), UriKind.Absolute, source) AndAlso IsSameOriginHost(source) Then
+            For Each allowedPage As String In New String() {"~/TMS.aspx", "~/MovementOrder.aspx", "~/order.aspx", "~/SmartCrewPlanner.aspx", "~/CityTerminalRegistration.aspx"}
+                If String.Equals(source.AbsolutePath, ResolveUrl(allowedPage), StringComparison.OrdinalIgnoreCase) Then Return True
+            Next
+        End If
+
+        If isPost Then
+            Dim origin As Uri = Nothing
+            If Uri.TryCreate(Request.Headers("Origin"), UriKind.Absolute, origin) AndAlso IsSameOriginHost(origin) Then
+                Return True
+            End If
+        End If
+
         Return False
     End Function
 
@@ -695,36 +722,90 @@ Partial Class order
 
     End Sub
 
+    Private _busLookupDone As Boolean = False
+
+    Private Function NormalizeDigits(ByVal value As String) As String
+        If String.IsNullOrEmpty(value) Then Return ""
+        Dim sb As New StringBuilder(value.Length)
+        For Each ch As Char In value
+            If Char.IsDigit(ch) Then
+                sb.Append(CInt(Char.GetNumericValue(ch)).ToString(CultureInfo.InvariantCulture))
+            End If
+        Next
+        Return sb.ToString()
+    End Function
+
+    Private Function CurrentPickupLookupDate(ByRef moveD As Date) As Boolean
+        If Date.TryParse(PICKDATE.Text.Trim(), moveD) Then Return True
+        If Date.TryParse(TextBox10.Text.Trim(), moveD) Then
+            PICKDATE.Text = moveD.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            Return True
+        End If
+        Return False
+    End Function
+
     Protected Sub TextBox21_TextChanged(ByVal sender As Object, ByVal e As EventArgs) Handles TextBox21.TextChanged
+        If _busLookupDone Then Return
+        _busLookupDone = True
 
-        If TextBox21.Text.Trim() = "" Then Exit Sub
-        If TextBox21.Text.Contains("-") Then Exit Sub
+        Dim enteredBusNumber As String = TextBox21.Text.Trim()
+        If enteredBusNumber = "" Then
+            txtDriverName.Text = ""
+            upMain.Update()
+            Return
+        End If
+        If enteredBusNumber.Contains("-") Then Return
 
+        Dim digits As String = NormalizeDigits(enteredBusNumber)
+        If digits = "" Then
+            txtDriverName.Text = ""
+            upMain.Update()
+            Return
+        End If
+        If digits.Length > 3 Then digits = digits.Substring(digits.Length - 3)
 
-        Dim sql As String = "                SELECT TOP 1 Bus, drname  FROM bus                WHERE Buss = @Buss"
+        Dim sql As String =
+            "SELECT TOP 1 Bus, " &
+            "COALESCE(NULLIF(LTRIM(RTRIM(Driver)), N''), NULLIF(LTRIM(RTRIM(drname)), N'')) AS drname " &
+            "FROM dbo.Bus " &
+            "WHERE RIGHT(N'000' + LTRIM(RTRIM(CONVERT(NVARCHAR(50), Buss))), 3) = @PaddedBusDigits " &
+            "ORDER BY CASE WHEN LTRIM(RTRIM(CONVERT(NVARCHAR(50), Buss))) = @BusDigits THEN 0 ELSE 1 END, tdid"
 
-        Using con As New SqlConnection(conStr)
-            Using cmd As New SqlCommand(sql, con)
+        Try
+            Using con As New SqlConnection(conStr)
+                Using cmd As New SqlCommand(sql, con)
 
-                cmd.Parameters.Add("@Buss", SqlDbType.NVarChar, 50).Value = TextBox21.Text.Trim()
+                    cmd.Parameters.Add("@BusDigits", SqlDbType.NVarChar, 20).Value = digits
+                    cmd.Parameters.Add("@PaddedBusDigits", SqlDbType.NVarChar, 3).Value = digits.PadLeft(3, "0"c)
 
-                con.Open()
+                    con.Open()
 
-                Using rdr As SqlDataReader = cmd.ExecuteReader()
-                    If rdr.Read() Then
-                        TextBox21.Text = rdr("Bus").ToString()
-                        txtDriverName.Text = rdr("drname").ToString()
-                    Else
-                        txtDriverName.Text = ""
-                    End If
+                    Using rdr As SqlDataReader = cmd.ExecuteReader()
+                        If rdr.Read() Then
+                            TextBox21.Text = Convert.ToString(rdr("Bus")).Trim()
+                            txtDriverName.Text = Convert.ToString(rdr("drname")).Trim()
+                            lblSaveMsg.Text = ""
+                        Else
+                            txtDriverName.Text = ""
+                            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                            lblSaveMsg.Text = "لم يتم العثور على مركبة بالرقم " & Server.HtmlEncode(digits.PadLeft(3, "0"c)) & "."
+                        End If
+                    End Using
                 End Using
             End Using
-        End Using
-
-
+        Catch ex As Exception
+            txtDriverName.Text = ""
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "تعذر البحث عن بيانات المركبة: " & Server.HtmlEncode(ex.Message)
+        End Try
 
         upMain.Update()
+        upSave.Update()
 
+    End Sub
+
+    Protected Sub btnLookupBus_Click(ByVal sender As Object, ByVal e As EventArgs)
+        TextBox21_TextChanged(TextBox21, EventArgs.Empty)
     End Sub
 
     Private Sub pickup(ByVal textbox As String, ByVal textid As Integer)
@@ -734,88 +815,117 @@ Partial Class order
         Dim txtAddress As WebTextBox = CType(FindControl("txtUpAddress_" & textid), WebTextBox)
         Dim txtTime As WebTextBox = CType(FindControl("txtUpTime_" & textid), WebTextBox)
 
-        If txtID.Text.Trim() = "" Then
+        Dim rawID As String = txtID.Text.Trim()
+        If rawID = "" Then
             ClearPickupRow(textid)
-            Exit Sub
-        End If
-
-        If PICKDATE.Text.Trim() = "" Then
-            txtID.Text = ""
-            PICKDATE.Focus()
+            upMain.Update()
             Exit Sub
         End If
 
         Dim moveD As Date
-        If Not Date.TryParse(PICKDATE.Text.Trim(), moveD) Then
-            lblSaveMsg.Text = "Please enter a valid date."
+        If Not CurrentPickupLookupDate(moveD) Then
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "يرجى إدخال تاريخ صعود صحيح أولاً."
+            PICKDATE.Focus()
+            upMain.Update()
+            upSave.Update()
             Exit Sub
         End If
 
+        Dim lookupID As String = NormalizeDigits(rawID)
+        If lookupID = "" Then lookupID = rawID
 
-        Dim sql As String = "                SELECT TOP 1 CArName, CAdd, PickupTime            FROM FullRoster                WHERE CID = @CID                AND DAtee = @D "
+        Dim sql As String =
+            "SELECT TOP 1 CID, CArName, CAdd, PickupTime " &
+            "FROM FullRoster " &
+            "WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), CID))) = @CID " &
+            "  AND CONVERT(date, DAtee) = @D"
 
-        Using con As New SqlConnection(conStr)
-            Using cmd As New SqlCommand(sql, con)
+        Try
+            Using con As New SqlConnection(conStr)
+                Using cmd As New SqlCommand(sql, con)
 
-                cmd.Parameters.Add("@CID", SqlDbType.NVarChar, 50).Value = textbox.Trim()
-                cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
+                    cmd.Parameters.Add("@CID", SqlDbType.NVarChar, 50).Value = lookupID
+                    cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
 
-                Dim dt As New System.Data.DataTable()
+                    Dim dt As New System.Data.DataTable()
 
-                Using da As New SqlDataAdapter(cmd)
-                    da.Fill(dt)
+                    Using da As New SqlDataAdapter(cmd)
+                        da.Fill(dt)
+                    End Using
+
+                    If dt.Rows.Count = 0 Then
+                        ClearPickupRow(textid)
+                        lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                        lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم في هذا التاريخ."
+                    Else
+                        txtID.Text = Convert.ToString(dt.Rows(0)("CID")).Trim()
+                        txtName.Text = Convert.ToString(dt.Rows(0)("CArName")).Trim()
+                        txtAddress.Text = Convert.ToString(dt.Rows(0)("CAdd")).Trim()
+                        txtTime.Text = Convert.ToString(dt.Rows(0)("PickupTime")).Trim()
+                        lblSaveMsg.Text = ""
+                    End If
                 End Using
-
-                If dt.Rows.Count = 0 Then
-                    ClearPickupRow(textid)
-                    lblSaveMsg.Text = "No pickup record found for this ID and date."
-                    Exit Sub
-                End If
-
-                txtName.Text = dt.Rows(0)("CArName").ToString()
-                txtAddress.Text = dt.Rows(0)("CAdd").ToString()
-                txtTime.Text = dt.Rows(0)("PickupTime").ToString()
             End Using
-        End Using
+        Catch ex As Exception
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "فشل البحث عن الموظف: " & Server.HtmlEncode(ex.Message)
+        End Try
 
         upMain.Update()
+        upSave.Update()
     End Sub
 
     Private Sub arrival(ByVal textboxar As String, ByVal textid As Integer)
 
         Dim txtID As WebTextBox = CType(FindControl("arrid" & textid), WebTextBox)
+        Dim rawID As String = txtID.Text.Trim()
 
-        If txtID.Text.Trim() = "" Then
+        If rawID = "" Then
             ClearArrivalRow(textid)
+            upMain.Update()
             Exit Sub
         End If
 
+        Dim lookupID As String = NormalizeDigits(rawID)
+        If lookupID = "" Then lookupID = rawID
 
-        Dim sql As String = "                SELECT TOP 1 Name, HomeAddress            FROM mobile               WHERE ID = @ID            "
+        Dim sql As String =
+            "SELECT TOP 1 ID, Name, HomeAddress " &
+            "FROM mobile " &
+            "WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), ID))) = @ID"
 
-        Using con As New SqlConnection(conStr)
-            Using cmd As New SqlCommand(sql, con)
+        Try
+            Using con As New SqlConnection(conStr)
+                Using cmd As New SqlCommand(sql, con)
 
-                cmd.Parameters.Add("@ID", SqlDbType.Int).Value = Convert.ToInt32(textboxar.Trim())
+                    cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = lookupID
 
-                Dim dt As New System.Data.DataTable()
+                    Dim dt As New System.Data.DataTable()
 
-                Using da As New SqlDataAdapter(cmd)
-                    da.Fill(dt)
+                    Using da As New SqlDataAdapter(cmd)
+                        da.Fill(dt)
+                    End Using
+
+                    If dt.Rows.Count = 0 Then
+                        ClearArrivalRow(textid)
+                        lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                        lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم."
+                    Else
+                        txtID.Text = Convert.ToString(dt.Rows(0)("ID")).Trim()
+                        CType(FindControl("arrname" & textid), WebTextBox).Text = Convert.ToString(dt.Rows(0)("Name")).Trim()
+                        CType(FindControl("arrAddress_" & textid), WebTextBox).Text = Convert.ToString(dt.Rows(0)("HomeAddress")).Trim()
+                        lblSaveMsg.Text = ""
+                    End If
                 End Using
-
-                If dt.Rows.Count = 0 Then
-                    ClearArrivalRow(textid)
-                    Exit Sub
-                End If
-
-                CType(FindControl("arrname" & textid), WebTextBox).Text = dt.Rows(0)("Name").ToString()
-                CType(FindControl("arrAddress_" & textid), WebTextBox).Text = dt.Rows(0)("HomeAddress").ToString()
             End Using
-        End Using
-
+        Catch ex As Exception
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "فشل البحث عن الموظف: " & Server.HtmlEncode(ex.Message)
+        End Try
 
         upMain.Update()
+        upSave.Update()
     End Sub
 
     Private Sub pickuppicker(ByVal keyText As String, ByVal textid As Integer)
@@ -824,151 +934,194 @@ Partial Class order
 
         If txtName.Text.Trim() = "" Then
             SetPickupRow(textid, "", "", "", "")
-            Exit Sub
-        End If
-
-        If PICKDATE.Text.Trim() = "" Then
-            txtName.Text = ""
-            PICKDATE.Focus()
+            upMain.Update()
             Exit Sub
         End If
 
         Dim moveD As Date
-        If Not Date.TryParse(PICKDATE.Text.Trim(), moveD) Then Exit Sub
+        If Not CurrentPickupLookupDate(moveD) Then
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "يرجى إدخال تاريخ صعود صحيح أولاً."
+            PICKDATE.Focus()
+            upMain.Update()
+            upSave.Update()
+            Exit Sub
+        End If
 
         keyText = keyText.Trim()
         If keyText = "" Then Exit Sub
 
-        If Not IsNumeric(keyText) AndAlso keyText.Length < 2 Then Exit Sub
+        Dim normalizedKey As String = NormalizeDigits(keyText)
+        Dim isDigitsOnly As Boolean = (normalizedKey <> "" AndAlso normalizedKey.Length = keyText.Length)
+        If Not isDigitsOnly AndAlso keyText.Length < 2 Then Exit Sub
 
-        Using con As New SqlConnection(conStr)
-            con.Open()
+        Try
+            Using con As New SqlConnection(conStr)
+                con.Open()
 
-            If IsNumeric(keyText) Then
+                If isDigitsOnly Then
 
-                Dim sql As String = "                        SELECT TOP 1 CID, CArName, CAdd, PickupTime                    FROM FullRoster                       WHERE CID = @CID                        AND DAtee = @D                        ORDER BY CID                    "
+                    Dim sql As String =
+                        "SELECT TOP 1 CID, CArName, CAdd, PickupTime " &
+                        "FROM FullRoster " &
+                        "WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), CID))) = @CID " &
+                        "  AND CONVERT(date, DAtee) = @D " &
+                        "ORDER BY CID"
 
-                Using cmd As New SqlCommand(sql, con)
+                    Using cmd As New SqlCommand(sql, con)
 
-                    cmd.Parameters.Add("@CID", SqlDbType.NVarChar, 50).Value = keyText
-                    cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
+                        cmd.Parameters.Add("@CID", SqlDbType.NVarChar, 50).Value = normalizedKey
+                        cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
 
-                    Using rdr As SqlDataReader = cmd.ExecuteReader()
-                        If rdr.Read() Then
-                            SetPickupRow(textid,
-                                         rdr("CID").ToString(),
-                                         rdr("CArName").ToString(),
-                                         rdr("CAdd").ToString(),
-                                         rdr("PickupTime").ToString())
-                        Else
-                            ClearPickupRow(textid)
-                            lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم في هذا التاريخ."
-                        End If
+                        Using rdr As SqlDataReader = cmd.ExecuteReader()
+                            If rdr.Read() Then
+                                SetPickupRow(textid,
+                                             Convert.ToString(rdr("CID")).Trim(),
+                                             Convert.ToString(rdr("CArName")).Trim(),
+                                             Convert.ToString(rdr("CAdd")).Trim(),
+                                             Convert.ToString(rdr("PickupTime")).Trim())
+                                lblSaveMsg.Text = ""
+                            Else
+                                ClearPickupRow(textid)
+                                lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                                lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم في هذا التاريخ."
+                            End If
+                        End Using
                     End Using
-                End Using
 
-            Else
-
-                Dim dt As New System.Data.DataTable()
-
-                Dim sql As String = "SELECT TOP 30 CID, CArName, CAdd, PickupTime FROM FullRoster WHERE DAtee=@D AND ISNULL(GPSNote,'')<>N'Alone' AND CArName LIKE @Name ORDER BY CArName"
-                Using cmd As New SqlCommand(sql, con)
-
-
-                    cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
-                    cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = keyText & "%"
-                    cmd.Parameters.Add("@NameEnd", SqlDbType.NVarChar, 200).Value = keyText & ChrW(&HFFFF)
-                    Using da As New SqlDataAdapter(cmd)
-                        da.Fill(dt)
-                    End Using
-                End Using
-
-                If dt.Rows.Count = 0 Then
-                    ClearPickupRow(textid)
-                    lblSaveMsg.Text = "لا توجد نتائج لهذا الاسم في هذا التاريخ."
-                ElseIf dt.Rows.Count = 1 Then
-                    SetPickupRow(textid,
-                                 dt.Rows(0)("CID").ToString(),
-                                 dt.Rows(0)("CArName").ToString(),
-                                 dt.Rows(0)("CAdd").ToString(),
-                                 dt.Rows(0)("PickupTime").ToString())
                 Else
-                    ShowPickupPopup(dt, textid)
+
+                    Dim dt As New System.Data.DataTable()
+
+                    Dim sql As String =
+                        "SELECT TOP 50 CID, CArName, CAdd, PickupTime " &
+                        "FROM FullRoster " &
+                        "WHERE CONVERT(date, DAtee) = @D " &
+                        "  AND ISNULL(GPSNote, N'') <> N'Alone' " &
+                        "  AND CArName LIKE N'%' + @Name + N'%' " &
+                        "ORDER BY CArName"
+                    Using cmd As New SqlCommand(sql, con)
+                        cmd.Parameters.Add("@D", SqlDbType.Date).Value = moveD.Date
+                        cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = keyText
+                        Using da As New SqlDataAdapter(cmd)
+                            da.Fill(dt)
+                        End Using
+                    End Using
+
+                    If dt.Rows.Count = 0 Then
+                        ClearPickupRow(textid)
+                        lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                        lblSaveMsg.Text = "لا توجد نتائج لهذا الاسم في هذا التاريخ."
+                    ElseIf dt.Rows.Count = 1 Then
+                        SetPickupRow(textid,
+                                     Convert.ToString(dt.Rows(0)("CID")).Trim(),
+                                     Convert.ToString(dt.Rows(0)("CArName")).Trim(),
+                                     Convert.ToString(dt.Rows(0)("CAdd")).Trim(),
+                                     Convert.ToString(dt.Rows(0)("PickupTime")).Trim())
+                        lblSaveMsg.Text = ""
+                    Else
+                        lblSaveMsg.Text = ""
+                        ShowPickupPopup(dt, textid)
+                    End If
+
                 End If
-
-            End If
-        End Using
-
+            End Using
+        Catch ex As Exception
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "فشل البحث عن الموظف: " & Server.HtmlEncode(ex.Message)
+        End Try
 
         upMain.Update()
+        upSave.Update()
     End Sub
 
     Private Sub arrivalpicker(ByVal keyText As String, ByVal textid As Integer)
 
         If CType(FindControl("arrname" & textid), WebTextBox).Text.Trim() = "" Then
             SetArrivalRow(textid, "", "", "")
+            upMain.Update()
             Exit Sub
         End If
 
         keyText = keyText.Trim()
         If keyText = "" Then Exit Sub
-        If Not IsNumeric(keyText) AndAlso keyText.Length < 2 Then Exit Sub
 
+        Dim normalizedKey As String = NormalizeDigits(keyText)
+        Dim isDigitsOnly As Boolean = (normalizedKey <> "" AndAlso normalizedKey.Length = keyText.Length)
+        If Not isDigitsOnly AndAlso keyText.Length < 2 Then Exit Sub
 
-        Using con As New SqlConnection(conStr)
-            con.Open()
+        Try
+            Using con As New SqlConnection(conStr)
+                con.Open()
 
-            If IsNumeric(keyText) Then
+                If isDigitsOnly Then
 
-                Dim sql As String = "                        SELECT TOP 1 ID, Name, HomeAddress                    FROM mobile                        WHERE ID = @ID                    "
-                Using cmd As New SqlCommand(sql, con)
+                    Dim sql As String =
+                        "SELECT TOP 1 ID, Name, HomeAddress " &
+                        "FROM mobile " &
+                        "WHERE LTRIM(RTRIM(CONVERT(NVARCHAR(50), ID))) = @ID"
+                    Using cmd As New SqlCommand(sql, con)
 
-                    cmd.Parameters.Add("@ID", SqlDbType.Int).Value = Convert.ToInt32(keyText)
+                        cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = normalizedKey
 
-                    Using rdr As SqlDataReader = cmd.ExecuteReader()
-                        If rdr.Read() Then
-                            SetArrivalRow(textid,
-                                          rdr("ID").ToString(),
-                                          rdr("Name").ToString(),
-                                          rdr("HomeAddress").ToString())
-                        Else
-                            ClearArrivalRow(textid)
-                            lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم."
-                        End If
+                        Using rdr As SqlDataReader = cmd.ExecuteReader()
+                            If rdr.Read() Then
+                                SetArrivalRow(textid,
+                                              Convert.ToString(rdr("ID")).Trim(),
+                                              Convert.ToString(rdr("Name")).Trim(),
+                                              Convert.ToString(rdr("HomeAddress")).Trim())
+                                lblSaveMsg.Text = ""
+                            Else
+                                ClearArrivalRow(textid)
+                                lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                                lblSaveMsg.Text = "لا توجد نتيجة لهذا الرقم."
+                            End If
+                        End Using
                     End Using
-                End Using
 
-            Else
-
-                Dim dt As New System.Data.DataTable()
-
-                Dim sql As String = "                        SELECT TOP 25 ID, Name, HomeAddress                    FROM mobile                        WHERE Name LIKE @Name                        ORDER BY Name"
-
-                Using cmd As New SqlCommand(sql, con)
-
-                    cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = keyText & "%"
-
-                    Using da As New SqlDataAdapter(cmd)
-                        da.Fill(dt)
-                    End Using
-                End Using
-
-                If dt.Rows.Count = 0 Then
-                    ClearArrivalRow(textid)
-                    lblSaveMsg.Text = "لا توجد نتائج لهذا الاسم."
-                ElseIf dt.Rows.Count = 1 Then
-                    SetArrivalRow(textid,
-                                  dt.Rows(0)("ID").ToString(),
-                                  dt.Rows(0)("Name").ToString(),
-                                  dt.Rows(0)("HomeAddress").ToString())
                 Else
-                    ShowArrivalPopup(dt, textid)
-                End If
 
-            End If
-        End Using
+                    Dim dt As New System.Data.DataTable()
+
+                    Dim sql As String =
+                        "SELECT TOP 100 ID, Name, HomeAddress " &
+                        "FROM mobile " &
+                        "WHERE Name LIKE N'%' + @Name + N'%' " &
+                        "ORDER BY Name"
+
+                    Using cmd As New SqlCommand(sql, con)
+
+                        cmd.Parameters.Add("@Name", SqlDbType.NVarChar, 200).Value = keyText
+
+                        Using da As New SqlDataAdapter(cmd)
+                            da.Fill(dt)
+                        End Using
+                    End Using
+
+                    If dt.Rows.Count = 0 Then
+                        ClearArrivalRow(textid)
+                        lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+                        lblSaveMsg.Text = "لا توجد نتائج لهذا الاسم."
+                    ElseIf dt.Rows.Count = 1 Then
+                        SetArrivalRow(textid,
+                                      Convert.ToString(dt.Rows(0)("ID")).Trim(),
+                                      Convert.ToString(dt.Rows(0)("Name")).Trim(),
+                                      Convert.ToString(dt.Rows(0)("HomeAddress")).Trim())
+                        lblSaveMsg.Text = ""
+                    Else
+                        lblSaveMsg.Text = ""
+                        ShowArrivalPopup(dt, textid)
+                    End If
+
+                End If
+            End Using
+        Catch ex As Exception
+            lblSaveMsg.ForeColor = System.Drawing.Color.DarkRed
+            lblSaveMsg.Text = "فشل البحث عن الموظف: " & Server.HtmlEncode(ex.Message)
+        End Try
 
         upMain.Update()
+        upSave.Update()
     End Sub
 
     ' Same-day, same-direction duplicate check. Always performed inside the
@@ -1078,8 +1231,9 @@ Partial Class order
             Return
         End If
         If TextBox21.Text.Trim() = "" OrElse TextBox10.Text.Trim() = "" OrElse txtStartTime.Text.Trim() = "" Then
-            'lblSaveMsg.ForeColor = System.Drawing.Color.Red
+            lblSaveMsg.ForeColor = System.Drawing.Color.Red
             lblSaveMsg.Text = "يرجى تعبئت الحقول الاجباريه ❌"
+            upSave.Update()
             Exit Sub
         End If
 
@@ -1130,149 +1284,326 @@ Partial Class order
         ' NO or route-analysis failure = keep current officer-entered order.
         ' All paths continue to the original database save code.
 
-        Using con As New SqlConnection(conStr)
-            con.Open()
+        Dim savedOrderID As Integer = 0
+        Dim savedBusPlate As String = TextBox21.Text.Trim()
 
-            Dim tr As SqlTransaction = con.BeginTransaction()
+        Try
+            Using con As New SqlConnection(conStr)
+                con.Open()
 
-            Try
-                Using lockCmd As New SqlCommand("DECLARE @r INT; EXEC @r=sys.sp_getapplock @Resource='TMS.CrewMovementOrderSave',@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=15000; SELECT @r;", con, tr)
-                    If Convert.ToInt32(lockCmd.ExecuteScalar()) < 0 Then Throw New ApplicationException("تعذر التحقق من تكرار الطاقم. حاول مجدداً.")
-                End Using
-                Dim checkDate As Date
-                If Not Date.TryParse(TextBox10.Text.Trim(), checkDate) Then Throw New ApplicationException("تاريخ أمر الحركة غير صحيح.")
-                Dim conflictHtml As String = FindCreateRepeatCrew(con, tr, checkDate)
-                If conflictHtml <> "" Then
-                    Dim signature As String = CreateRepeatSignature()
-                    Dim accepted As Boolean = Object.Equals(ViewState("CreateRepeatAccepted"), True) AndAlso
-                        String.Equals(Convert.ToString(ViewState("CreateRepeatSignature")), signature, StringComparison.Ordinal)
-                    Dim ticks As Long
-                    If accepted Then
-                        accepted = Long.TryParse(Convert.ToString(ViewState("CreateRepeatTicks")), ticks)
-                        If accepted Then accepted = DateTime.UtcNow.Subtract(New DateTime(ticks, DateTimeKind.Utc)).TotalMinutes <= 10
+                Dim tr As SqlTransaction = con.BeginTransaction()
+
+                Try
+                    Using lockCmd As New SqlCommand("DECLARE @r INT; EXEC @r=sys.sp_getapplock @Resource='TMS.CrewMovementOrderSave',@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=15000; SELECT @r;", con, tr)
+                        If Convert.ToInt32(lockCmd.ExecuteScalar()) < 0 Then Throw New ApplicationException("تعذر التحقق من تكرار الطاقم. حاول مجدداً.")
+                    End Using
+                    Dim checkDate As Date
+                    If Not Date.TryParse(TextBox10.Text.Trim(), checkDate) Then Throw New ApplicationException("تاريخ أمر الحركة غير صحيح.")
+                    Dim conflictHtml As String = FindCreateRepeatCrew(con, tr, checkDate)
+                    If conflictHtml <> "" Then
+                        Dim signature As String = CreateRepeatSignature()
+                        Dim accepted As Boolean = Object.Equals(ViewState("CreateRepeatAccepted"), True) AndAlso
+                            String.Equals(Convert.ToString(ViewState("CreateRepeatSignature")), signature, StringComparison.Ordinal)
+                        Dim ticks As Long
+                        If accepted Then
+                            accepted = Long.TryParse(Convert.ToString(ViewState("CreateRepeatTicks")), ticks)
+                            If accepted Then accepted = DateTime.UtcNow.Subtract(New DateTime(ticks, DateTimeKind.Utc)).TotalMinutes <= 10
+                        End If
+                        If Not accepted Then
+                            tr.Rollback()
+                            ViewState("CreateRepeatAccepted") = Nothing
+                            ViewState("CreateRepeatSignature") = signature
+                            ViewState("CreateRepeatTicks") = DateTime.UtcNow.Ticks
+                            litCreateRepeatConflicts.Text = conflictHtml
+                            pnlCreateRepeatConfirm.Visible = True
+                            upSave.Update()
+                            Return
+                        End If
                     End If
-                    If Not accepted Then
-                        tr.Rollback()
-                        ViewState("CreateRepeatAccepted") = Nothing
-                        ViewState("CreateRepeatSignature") = signature
-                        ViewState("CreateRepeatTicks") = DateTime.UtcNow.Ticks
-                        litCreateRepeatConflicts.Text = conflictHtml
-                        pnlCreateRepeatConfirm.Visible = True
-                        upSave.Update()
-                        Return
-                    End If
+                    ViewState("CreateRepeatAccepted") = Nothing
+                    ViewState("CreateRepeatSignature") = Nothing
+                    ViewState("CreateRepeatTicks") = Nothing
+                    pnlCreateRepeatConfirm.Visible = False
+
+                    Dim nextOrderID As Integer
+
+                    Using cmd As New SqlCommand("SELECT ISNULL(MAX(orderID), 0) + 1 FROM dbo.ORDERinfo", con, tr)
+
+                        nextOrderID = Convert.ToInt32(cmd.ExecuteScalar())
+                    End Using
+
+                    Dim sqlInfo As String = "INSERT INTO dbo.ORDERinfo (orderID, CreatorID, [DATE], DriverName, Bus, StartTime, EndTime, startkm, endkm,Notes)  VALUES(@orderID, @CreatorID, @DATE, @DriverName, @Bus, @StartTime, @EndTime, @StartMileage, @EndMileage,@Notes) "
+
+                    Using cmd As New SqlCommand(sqlInfo, con, tr)
+
+
+
+                        Dim d As Date
+                        Dim sm As Integer
+                        Dim em As Integer
+
+                        cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
+                        cmd.Parameters.Add("@CreatorID", SqlDbType.Int).Value = creator
+
+                        If Date.TryParse(TextBox10.Text.Trim(), d) Then
+                            cmd.Parameters.Add("@DATE", SqlDbType.Date).Value = d.Date
+                        Else
+                            cmd.Parameters.Add("@DATE", SqlDbType.Date).Value = DBNull.Value
+                        End If
+
+                        cmd.Parameters.Add("@DriverName", SqlDbType.NVarChar, 200).Value = txtDriverName.Text.Trim()
+                        cmd.Parameters.Add("@Bus", SqlDbType.NVarChar, 50).Value = savedBusPlate
+                        cmd.Parameters.Add("@StartTime", SqlDbType.NVarChar, 10).Value = txtStartTime.Text.Trim()
+                        cmd.Parameters.Add("@EndTime", SqlDbType.NVarChar, 10).Value = txtEndTime.Text.Trim()
+                        cmd.Parameters.AddWithValue("@Notes", txtNotes.Text.Trim())
+                        If Integer.TryParse(txtStartMileage.Text.Trim(), sm) Then
+                            cmd.Parameters.Add("@StartMileage", SqlDbType.Int).Value = sm
+                        Else
+                            cmd.Parameters.Add("@StartMileage", SqlDbType.Int).Value = DBNull.Value
+                        End If
+
+                        If Integer.TryParse(txtEndMileage.Text.Trim(), em) Then
+                            cmd.Parameters.Add("@EndMileage", SqlDbType.Int).Value = em
+                        Else
+                            cmd.Parameters.Add("@EndMileage", SqlDbType.Int).Value = DBNull.Value
+                        End If
+
+                        cmd.ExecuteNonQuery()
+                    End Using
+
+                    Dim insertedPickups As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+                    Dim insertedArrivals As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+
+                    For ii As Integer = 1 To 10
+
+                        Dim upID As String = CType(FindControl("txtUpID_" & ii), WebTextBox).Text.Trim()
+
+                        If upID <> "" AndAlso insertedPickups.Add(upID) Then
+                            Dim sqlPickup As String = "                                INSERT INTO dbo.ORDERPICKUP(orderID, ID, NAME, [ADD], PICKUPTIME, SortOrder) VALUES(@orderID, @ID, @NAME, @ADD, @PICKUPTIME, @SortOrder)"
+
+
+                            Using cmd As New SqlCommand(sqlPickup, con, tr)
+
+                                cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
+                                cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = upID
+                                cmd.Parameters.Add("@NAME", SqlDbType.NVarChar, 100).Value = CType(FindControl("txtUpName_" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@ADD", SqlDbType.NVarChar, 200).Value = CType(FindControl("txtUpAddress_" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@PICKUPTIME", SqlDbType.NVarChar, 20).Value = CType(FindControl("txtUpTime_" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@SortOrder", SqlDbType.Int).Value = ii
+                                cmd.ExecuteNonQuery()
+                            End Using
+                        End If
+
+                        Dim arrID As String = CType(FindControl("arrid" & ii), WebTextBox).Text.Trim()
+
+                        If arrID <> "" AndAlso insertedArrivals.Add(arrID) Then
+                            Dim sqlArrival As String = " INSERT INTO dbo.ORDERARRIVAL (orderID, ID, NAME, [ADD], [TIME], SortOrder)   VALUES  (@orderID, @ID, @NAME, @ADD, @TIME, @SortOrder) "
+
+                            Using cmd As New SqlCommand(sqlArrival, con, tr)
+
+                                cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
+                                cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = arrID
+                                cmd.Parameters.Add("@NAME", SqlDbType.NVarChar, 100).Value = CType(FindControl("arrname" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@ADD", SqlDbType.NVarChar, 200).Value = CType(FindControl("arrAddress_" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@TIME", SqlDbType.NVarChar, 20).Value = CType(FindControl("ArrTime_" & ii), WebTextBox).Text.Trim()
+                                cmd.Parameters.Add("@SortOrder", SqlDbType.Int).Value = ii
+                                cmd.ExecuteNonQuery()
+                            End Using
+                        End If
+
+                    Next
+
+                    tr.Commit()
+                    savedOrderID = nextOrderID
+
+                Catch
+                    If tr.Connection IsNot Nothing Then tr.Rollback()
+                    Throw
+                End Try
+            End Using
+        Catch ex As Exception
+            lblSaveMsg.ForeColor = System.Drawing.Color.Red
+            lblSaveMsg.Text = "تعذر حفظ أمر الحركة: " & Server.HtmlEncode(ex.Message)
+            upSave.Update()
+            Return
+        End Try
+
+        ' Optional mobile notification and push delivery run after commit so
+        ' missing/unavailable mobile support tables can never block order creation.
+        Dim pushWarning As String = ""
+        Try
+            Using notifyCon As New SqlConnection(conStr)
+                notifyCon.Open()
+                Dim mobileAccountUserID As Integer? = GetMobileAccountForBus(notifyCon, Nothing, savedBusPlate)
+                If mobileAccountUserID.HasValue Then
+                    SaveMobileOrderNotification(notifyCon, Nothing, mobileAccountUserID.Value, savedOrderID, savedBusPlate)
+                    pushWarning = SendMobileOrderPush(mobileAccountUserID.Value, savedOrderID, savedBusPlate)
                 End If
-                ViewState("CreateRepeatAccepted") = Nothing
-                ViewState("CreateRepeatSignature") = Nothing
-                ViewState("CreateRepeatTicks") = Nothing
-                pnlCreateRepeatConfirm.Visible = False
+            End Using
+        Catch notifyEx As Exception
+            System.Diagnostics.Trace.TraceWarning("Mobile notification skipped for order {0}: {1}", savedOrderID, notifyEx.Message)
+            pushWarning = "تم حفظ أمر الحركة، لكن تعذر إنشاء الإشعار داخل التطبيق."
+        End Try
 
-                Dim nextOrderID As Integer
-
-                Using cmd As New SqlCommand("SELECT ISNULL(MAX(orderID), 0) + 1 FROM dbo.ORDERinfo", con, tr)
-
-                    nextOrderID = Convert.ToInt32(cmd.ExecuteScalar())
-                End Using
-
-                Dim sqlInfo As String = "INSERT INTO dbo.ORDERinfo (orderID, CreatorID, [DATE], DriverName, Bus, StartTime, EndTime, startkm, endkm,Notes)  VALUES(@orderID, @CreatorID, @DATE, @DriverName, @Bus, @StartTime, @EndTime, @StartMileage, @EndMileage,@Notes) "
-
-                Using cmd As New SqlCommand(sqlInfo, con, tr)
-
-
-
-                    Dim d As Date
-                    Dim sm As Integer
-                    Dim em As Integer
-
-                    cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
-                    cmd.Parameters.Add("@CreatorID", SqlDbType.Int).Value = creator
-
-                    If Date.TryParse(TextBox10.Text.Trim(), d) Then
-                        cmd.Parameters.Add("@DATE", SqlDbType.Date).Value = d.Date
-                    Else
-                        cmd.Parameters.Add("@DATE", SqlDbType.Date).Value = DBNull.Value
-                    End If
-
-                    cmd.Parameters.Add("@DriverName", SqlDbType.NVarChar, 200).Value = txtDriverName.Text.Trim()
-                    cmd.Parameters.Add("@Bus", SqlDbType.NVarChar, 50).Value = TextBox21.Text.Trim()
-                    cmd.Parameters.Add("@StartTime", SqlDbType.NVarChar, 10).Value = txtStartTime.Text.Trim()
-                    cmd.Parameters.Add("@EndTime", SqlDbType.NVarChar, 10).Value = txtEndTime.Text.Trim()
-                    cmd.Parameters.AddWithValue("@Notes", txtNotes.Text.Trim())
-                    If Integer.TryParse(txtStartMileage.Text.Trim(), sm) Then
-                        cmd.Parameters.Add("@StartMileage", SqlDbType.Int).Value = sm
-                    Else
-                        cmd.Parameters.Add("@StartMileage", SqlDbType.Int).Value = DBNull.Value
-                    End If
-
-                    If Integer.TryParse(txtEndMileage.Text.Trim(), em) Then
-                        cmd.Parameters.Add("@EndMileage", SqlDbType.Int).Value = em
-                    Else
-                        cmd.Parameters.Add("@EndMileage", SqlDbType.Int).Value = DBNull.Value
-                    End If
-
-                    cmd.ExecuteNonQuery()
-                End Using
-
-                For ii As Integer = 1 To 10
-
-                    Dim upID As String = CType(FindControl("txtUpID_" & ii), WebTextBox).Text.Trim()
-
-                    If upID <> "" Then
-                        Dim sqlPickup As String = "                                INSERT INTO dbo.ORDERPICKUP(orderID, ID, NAME, [ADD], PICKUPTIME, SortOrder) VALUES(@orderID, @ID, @NAME, @ADD, @PICKUPTIME, @SortOrder)"
-
-
-                        Using cmd As New SqlCommand(sqlPickup, con, tr)
-
-                            cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
-                            cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = upID
-                            cmd.Parameters.Add("@NAME", SqlDbType.NVarChar, 100).Value = CType(FindControl("txtUpName_" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@ADD", SqlDbType.NVarChar, 200).Value = CType(FindControl("txtUpAddress_" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@PICKUPTIME", SqlDbType.NVarChar, 20).Value = CType(FindControl("txtUpTime_" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@SortOrder", SqlDbType.Int).Value = ii
-                            cmd.ExecuteNonQuery()
-                        End Using
-                    End If
-
-                    Dim arrID As String = CType(FindControl("arrid" & ii), WebTextBox).Text.Trim()
-
-                    If arrID <> "" Then
-                        Dim sqlArrival As String = " INSERT INTO dbo.ORDERARRIVAL (orderID, ID, NAME, [ADD], [TIME], SortOrder)   VALUES  (@orderID, @ID, @NAME, @ADD, @TIME, @SortOrder) "
-
-                        Using cmd As New SqlCommand(sqlArrival, con, tr)
-
-                            cmd.Parameters.Add("@orderID", SqlDbType.Int).Value = nextOrderID
-                            cmd.Parameters.Add("@ID", SqlDbType.NVarChar, 50).Value = arrID
-                            cmd.Parameters.Add("@NAME", SqlDbType.NVarChar, 100).Value = CType(FindControl("arrname" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@ADD", SqlDbType.NVarChar, 200).Value = CType(FindControl("arrAddress_" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@TIME", SqlDbType.NVarChar, 20).Value = CType(FindControl("ArrTime_" & ii), WebTextBox).Text.Trim()
-                            cmd.Parameters.Add("@SortOrder", SqlDbType.Int).Value = ii
-                            cmd.ExecuteNonQuery()
-                        End Using
-                    End If
-
-                Next
-
-                tr.Commit()
-
-                lblOrderNumber.Text = nextOrderID.ToString()
-                lblSaveMsg.ForeColor = System.Drawing.Color.Green
-                lblSaveMsg.Text = "تم حفظ أمر الحركة رقم " & nextOrderID & " بنجاح ✅"
-                LogHelper.WriteLog(creator, Session("UserName"), "Create Order", "MovementOrder", nextOrderID, "Created movement order")
-                Button3.Visible = False
-                lblOrderNumber.Visible = True
-                spOrderNumber.Visible = True
-                Button1.Visible = True
-                ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PrintNewMovementOrder_" & nextOrderID.ToString(), "window.setTimeout(function(){window.print();},350);", True)
-
-            Catch
-                If tr.Connection IsNot Nothing Then tr.Rollback()
-                Throw
-            End Try
-        End Using
-
+        lblOrderNumber.Text = savedOrderID.ToString()
+        lblSaveMsg.ForeColor = If(pushWarning = "", System.Drawing.Color.Green, System.Drawing.Color.DarkOrange)
+        lblSaveMsg.Text = "تم حفظ أمر الحركة رقم " & savedOrderID & " بنجاح ✅" &
+            If(pushWarning = "", "", "<br />" & Server.HtmlEncode(pushWarning))
+        LogHelper.WriteLog(creator, Session("UserName"), "Create Order", "MovementOrder", savedOrderID, "Created movement order")
+        Button3.Visible = False
+        lblOrderNumber.Visible = True
+        spOrderNumber.Visible = True
+        Button1.Visible = True
+        If Not String.IsNullOrWhiteSpace(txtEndMileage.Text) AndAlso Not String.IsNullOrWhiteSpace(txtEndTime.Text) Then
+            pnlMileageReturn.Visible = False
+        End If
+        ScriptManager.RegisterStartupScript(Me, Me.GetType(), "PrintNewMovementOrder_" & savedOrderID.ToString(), "window.setTimeout(function(){window.print();},350);", True)
 
         upMain.Update()
+        upSave.Update()
     End Sub
+
+    Private Function GetMobileAccountForBus(ByVal con As SqlConnection,
+                                            ByVal tran As SqlTransaction,
+                                            ByVal busPlate As String) As Integer?
+        Using cmd As New SqlCommand(
+            "IF OBJECT_ID(N'dbo.MobileBusDriverAccounts', N'U') IS NULL " &
+            "SELECT CAST(NULL AS INT); " &
+            "ELSE " &
+            "SELECT TOP 1 assignment.UserID " &
+            "FROM dbo.Bus AS b " &
+            "INNER JOIN dbo.MobileBusDriverAccounts AS assignment " &
+            "ON assignment.BusID=b.tdid " &
+            "WHERE LTRIM(RTRIM(ISNULL(b.Bus,N'')))=LTRIM(RTRIM(@BusPlate));", con, tran)
+            cmd.Parameters.Add("@BusPlate", SqlDbType.NVarChar, 50).Value = busPlate
+            Dim value As Object = cmd.ExecuteScalar()
+            If value Is Nothing OrElse value Is DBNull.Value Then Return Nothing
+            Return Convert.ToInt32(value, CultureInfo.InvariantCulture)
+        End Using
+    End Function
+
+    Private Sub SaveMobileOrderNotification(ByVal con As SqlConnection,
+                                            ByVal tran As SqlTransaction,
+                                            ByVal userId As Integer,
+                                            ByVal orderId As Integer,
+                                            ByVal busPlate As String)
+        Using cmd As New SqlCommand(
+            "IF OBJECT_ID(N'dbo.notifications', N'U') IS NOT NULL " &
+            "INSERT INTO dbo.notifications ([user],[text],[order],[datetime]) " &
+            "VALUES (@UserID,@Text,@OrderID,GETDATE());", con, tran)
+            cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+            cmd.Parameters.Add("@Text", SqlDbType.NVarChar, -1).Value =
+                "تم إضافة أمر حركة رقم " & orderId.ToString(CultureInfo.InvariantCulture) &
+                " للحافلة " & busPlate
+            cmd.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId
+            cmd.ExecuteNonQuery()
+        End Using
+    End Sub
+
+    Private Function SendMobileOrderPush(ByVal userId As Integer,
+                                         ByVal orderId As Integer,
+                                         ByVal busPlate As String) As String
+        Try
+            Dim appId As String = Convert.ToString(Environment.GetEnvironmentVariable("ONESIGNAL_APP_ID")).Trim()
+            Dim apiKey As String = Convert.ToString(Environment.GetEnvironmentVariable("ONESIGNAL_REST_API_KEY")).Trim()
+            If appId = "" OrElse apiKey = "" Then
+                System.Diagnostics.Trace.TraceWarning("OneSignal push configuration is missing for order {0}.", orderId)
+                Return "خدمة الإشعارات الفورية غير مفعلة؛ تم حفظ الإشعار داخل التطبيق."
+            End If
+
+            Dim subscriptions As New List(Of String)()
+            Using con As New SqlConnection(conStr)
+                Using cmd As New SqlCommand(
+                    "SELECT DISTINCT LTRIM(RTRIM(onesignalId)) FROM dbo.devices " &
+                    "WHERE [user]=@UserID AND NULLIF(LTRIM(RTRIM(ISNULL(onesignalId,N''))),N'') IS NOT NULL", con)
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = userId
+                    con.Open()
+                    Using reader As SqlDataReader = cmd.ExecuteReader()
+                        While reader.Read()
+                            subscriptions.Add(Convert.ToString(reader.GetValue(0)).Trim())
+                        End While
+                    End Using
+                End Using
+            End Using
+
+            If subscriptions.Count = 0 Then
+                System.Diagnostics.Trace.TraceWarning("No OneSignal subscriptions are registered for mobile user {0}.", userId)
+                Return "لا يوجد جهاز مسجل للإشعارات لهذا الحساب؛ تم حفظ الإشعار داخل التطبيق."
+            End If
+
+            Dim payload As New Dictionary(Of String, Object) From {
+                {"app_id", appId},
+                {"target_channel", "push"},
+                {"include_subscription_ids", subscriptions},
+                {"headings", New Dictionary(Of String, String) From {
+                    {"en", "New movement order"},
+                    {"ar", "أمر حركة جديد"}
+                }},
+                {"contents", New Dictionary(Of String, String) From {
+                    {"en", "Bus " & busPlate & " has a new movement order #" & orderId.ToString(CultureInfo.InvariantCulture)},
+                    {"ar", "تم إضافة أمر حركة للحافلة " & busPlate & " رقم " & orderId.ToString(CultureInfo.InvariantCulture)}
+                }},
+                {"data", New Dictionary(Of String, Object) From {
+                    {"type", "dispatch"},
+                    {"oid", orderId}
+                }}
+            }
+
+            Dim request As HttpWebRequest =
+                CType(WebRequest.Create("https://api.onesignal.com/notifications"), HttpWebRequest)
+            request.Method = "POST"
+            request.ContentType = "application/json"
+            request.Headers(HttpRequestHeader.Authorization) = "Key " & apiKey
+            request.Timeout = 10000
+            request.ReadWriteTimeout = 10000
+            Dim requestBody As Byte() =
+                Encoding.UTF8.GetBytes(New JavaScriptSerializer().Serialize(payload))
+            request.ContentLength = requestBody.Length
+            Using requestStream As Stream = request.GetRequestStream()
+                requestStream.Write(requestBody, 0, requestBody.Length)
+            End Using
+
+            Using response As HttpWebResponse = CType(request.GetResponse(), HttpWebResponse)
+                If CInt(response.StatusCode) < 200 OrElse CInt(response.StatusCode) >= 300 Then
+                    System.Diagnostics.Trace.TraceError(
+                        "OneSignal returned HTTP {0} for new-order push {1}.",
+                        CInt(response.StatusCode),
+                        orderId)
+                    Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+                End If
+            End Using
+            Return ""
+        Catch ex As WebException
+            Dim statusCode As Integer? = Nothing
+            Dim response As HttpWebResponse = TryCast(ex.Response, HttpWebResponse)
+            If response IsNot Nothing Then statusCode = CInt(response.StatusCode)
+            If statusCode.HasValue Then
+                System.Diagnostics.Trace.TraceError(
+                    "OneSignal returned HTTP {0} for new-order push {1}: {2}",
+                    statusCode.Value,
+                    orderId,
+                    ex.Message)
+                Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+            End If
+            System.Diagnostics.Trace.TraceError("OneSignal request failed for order {0}: {1}", orderId, ex.Message)
+            If ex.Status = WebExceptionStatus.Timeout Then
+                Return "انتهت مهلة إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+            End If
+            Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+        Catch ex As SqlException
+            System.Diagnostics.Trace.TraceError("Could not load OneSignal subscriptions for order {0}: {1}", orderId, ex.Message)
+            Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+        Catch ex As InvalidOperationException
+            System.Diagnostics.Trace.TraceError("Could not prepare OneSignal push for order {0}: {1}", orderId, ex.Message)
+            Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+        Catch ex As ArgumentException
+            System.Diagnostics.Trace.TraceError("OneSignal push configuration is invalid for order {0}: {1}", orderId, ex.Message)
+            Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+        Catch ex As FormatException
+            System.Diagnostics.Trace.TraceError("OneSignal push configuration is invalid for order {0}: {1}", orderId, ex.Message)
+            Return "تعذر إرسال الإشعار الفوري؛ تم حفظ الإشعار داخل التطبيق."
+        End Try
+    End Function
 
     Private Sub SetArrivalRow(ByVal i As Integer, ByVal empId As String, ByVal nm As String, ByVal add As String)
         SetTxt1("arrid" & i, empId)
@@ -1363,21 +1694,16 @@ Partial Class order
         End If
 
         If nextID <> "" Then
-
-            Dim ctrl As Control = Me.FindControl(nextID)
-
+            Dim ctrl As Control = FindControlRecursive(Me.Page, nextID)
             If ctrl IsNot Nothing Then
-
                 ScriptManager.RegisterStartupScript(
-     Me,
-     Me.GetType(),
-     "LoadCrewMap",
-     "setTimeout(function(){ LoadCrewMap(); }, 300);",
-     True
- )
-
+                    Me,
+                    Me.GetType(),
+                    "FocusNextName",
+                    "setTimeout(function(){ var x=document.getElementById('" & EscapeJavaScriptString(ctrl.ClientID) & "'); if(x){x.focus(); x.select();} },200);",
+                    True
+                )
             End If
-
         End If
 
     End Sub

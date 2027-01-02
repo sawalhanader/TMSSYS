@@ -1,0 +1,513 @@
+/* ============================================================
+   Unified TMSSYS Design System (Blue Theme)
+   Look & feel only — no data or logic changes.
+   ============================================================ */
+
+/* Use the requested brand fonts when installed, with system fallbacks. */
+@font-face {
+  font-family: "TMSUnifiedFont";
+  src: local("Fedra Sans Std"), local("Fedra Sans"), local("Segoe UI"), local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0100-024F, U+2000-206F, U+20AC, U+2122, U+2190-21FF;
+}
+
+@font-face {
+  font-family: "TMSUnifiedFont";
+  src: local("GE SS Two"), local("GE SS Two Light"), local("Tahoma"), local("Segoe UI"), local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  /* Typography */
+  --tms-font-en: "Fedra Sans Std", "Fedra Sans", "Segoe UI", Arial, sans-serif;
+  --tms-font-ar: "GE SS Two", "GE SS Two Light", Tahoma, "Segoe UI", Arial, sans-serif;
+  --tms-font-family: "TMSUnifiedFont", var(--tms-font-en), var(--tms-font-ar);
+
+  /* Unified Blue Palette */
+  --tms-brand: #1d4e78;
+  --tms-brand-hover: #256396;
+  --tms-brand-dark: #123452;
+  --tms-brand-accent: #2f74ad;
+  --tms-brand-soft: #e9f2f9;
+  --tms-brand-border: #bfd4e6;
+
+  /* Neutral Surfaces */
+  --tms-bg: #f3f6fa;
+  --tms-surface: #ffffff;
+  --tms-surface-muted: #f8fafc;
+  --tms-border: #d8e2ec;
+  --tms-ink: #172b3f;
+  --tms-muted: #5d7085;
+
+  /* Semantic Actions */
+  --tms-danger: #b42318;
+  --tms-danger-hover: #912018;
+  --tms-danger-soft: #fef3f2;
+  --tms-danger-border: #fecdca;
+
+  /* Geometry & Elevation */
+  --tms-radius-sm: 6px;
+  --tms-radius: 8px;
+  --tms-radius-card: 12px;
+  --tms-radius-modal: 14px;
+  --tms-shadow-card: 0 2px 10px rgba(18, 52, 82, 0.06);
+  --tms-shadow-modal: 0 20px 55px rgba(15, 23, 42, 0.28);
+}
+
+/* Unified bilingual font across every element and control */
+html,
+body,
+form,
+button,
+input,
+select,
+textarea,
+table,
+th,
+td,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div,
+li,
+summary {
+  font-family: var(--tms-font-family) !important;
+}
+
+:lang(ar),
+[lang="ar"],
+[dir="rtl"] {
+  font-family: var(--tms-font-ar) !important;
+}
+
+:lang(en),
+[lang="en"],
+[dir="ltr"] {
+  font-family: var(--tms-font-en) !important;
+}
+
+/* Keep monospace strictly for 6-digit auth tokens / code */
+.mobile-token-code,
+code,
+pre {
+  font-family: Consolas, "Courier New", monospace !important;
+}
+
+/* Base page surfaces */
+body {
+  background-color: var(--tms-bg);
+  color: var(--tms-ink);
+}
+
+/* Remove repeated explanatory headers inside iframe tabs */
+body.tms-embedded-tab .tms-hide-tab-header {
+  display: none !important;
+}
+
+/* ============================================================
+   Headers, Active Tabs & Brand Bars
+   ============================================================ */
+.page-header,
+.topbar,
+.topBar,
+.header,
+.hero {
+  background: var(--tms-brand) !important;
+  color: #ffffff !important;
+  border-color: var(--tms-brand-dark) !important;
+}
+
+.page-header h1,
+.page-header h2,
+.page-header .page-title,
+.topbar h1,
+.topBar h1,
+.header h1,
+.hero h1,
+.head h1,
+.head h2 {
+  color: #ffffff !important;
+}
+
+.page-header p,
+.topbar p,
+.topBar p,
+.header p,
+.hero p {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+body.tms-embedded-tab .page-header.tms-page-actions {
+  border: 1px solid var(--tms-border) !important;
+  background: var(--tms-surface) !important;
+  color: var(--tms-ink) !important;
+}
+
+/* Accent titles inside cards/forms */
+.card-title,
+.section-title,
+.sub-card-title,
+.popupTitle,
+.menu-title,
+.page-title,
+.title,
+.titleRow .title,
+.routeSummary,
+.order-number-value,
+h1,
+h2,
+h3 {
+  color: var(--tms-brand-dark) !important;
+}
+
+.brand-panel .brand-heading,
+.brand-panel .brand-subheading {
+  color: #ffffff !important;
+}
+
+.card-title::after {
+  background-color: var(--tms-brand-accent) !important;
+}
+
+.section-title {
+  background-color: var(--tms-brand-soft) !important;
+  border-radius: var(--tms-radius-sm) !important;
+}
+
+/* ============================================================
+   Unified Cards
+   ============================================================ */
+.card,
+.sub-card,
+.panel,
+.adj-panel,
+.grid-shell {
+  border-radius: var(--tms-radius-card) !important;
+  border-color: var(--tms-border) !important;
+  box-shadow: var(--tms-shadow-card) !important;
+}
+
+/* ============================================================
+   Unified Inputs & Focus Rings
+   ============================================================ */
+.asp-input,
+.asp-input1,
+.inp,
+.field-input,
+.field-select,
+.search-box,
+.user-type-filter,
+.calendar-select,
+.modal-input,
+.routeSelect {
+  border-radius: var(--tms-radius) !important;
+  border: 1px solid #c5d4e2 !important;
+  background-color: #ffffff;
+  color: var(--tms-ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--tms-brand-accent) !important;
+  box-shadow: 0 0 0 3px rgba(47, 116, 173, 0.16) !important;
+}
+
+/* ============================================================
+   Unified Table Headers
+   (Leaves operational row highlight colors untouched)
+   ============================================================ */
+.grid th,
+.gv th,
+.trip-table thead th,
+.user-grid th,
+.roster-grid th,
+.ground-duty-table th {
+  background-color: var(--tms-brand) !important;
+  color: #ffffff !important;
+  border-color: var(--tms-brand-dark) !important;
+}
+
+/* ============================================================
+   Unified Popups, Modals & Dialogs
+   ============================================================ */
+.popupOverlay,
+.modal-backdrop,
+.mapPopup,
+.crew-search-modal,
+.stage-modal,
+.rosterRecallOverlay,
+.crew-confirm-overlay {
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(4px);
+}
+
+.popupCard,
+.popupBox,
+.modal-card,
+.mapBox,
+.crew-search-window,
+.rosterRecallDialog,
+.crew-confirm-card,
+.call-timing-popup,
+#tmsTickerDialog {
+  border-radius: var(--tms-radius-modal) !important;
+  border: 1px solid var(--tms-border) !important;
+  background: var(--tms-surface) !important;
+  box-shadow: var(--tms-shadow-modal) !important;
+}
+
+.popupHeader,
+.modal-header,
+.crew-search-titlebar,
+.crew-confirm-head {
+  background: var(--tms-brand) !important;
+  color: #ffffff !important;
+  border-radius: var(--tms-radius-modal) var(--tms-radius-modal) 0 0 !important;
+  border-bottom: 1px solid var(--tms-brand-dark) !important;
+}
+
+.popupHeader .popupTitle,
+.modal-header h2,
+.modal-header p,
+.crew-search-titlebar,
+.crew-confirm-heading {
+  color: #ffffff !important;
+}
+
+.popupClose,
+.modal-close,
+.crew-search-close,
+.insert-popup-close,
+.pickup-email-close,
+.bus-crew-close,
+.call-timing-close,
+.crew-roster-map-close,
+.tms-bus-actions-x {
+  border-radius: var(--tms-radius-sm) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  color: #ffffff !important;
+}
+
+.popupClose:hover,
+.modal-close:hover,
+.crew-search-close:hover,
+.insert-popup-close:hover,
+.pickup-email-close:hover,
+.bus-crew-close:hover,
+.call-timing-close:hover,
+.crew-roster-map-close:hover,
+.tms-bus-actions-x:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+/* Shared mobile behavior for standalone pages and pages loaded in frames. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):not([type="file"]),
+select,
+textarea {
+  box-sizing: border-box;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--tms-border) !important;
+  border-radius: var(--tms-radius-sm) !important;
+  background: var(--tms-surface) !important;
+  color: var(--tms-ink) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--tms-brand);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--tms-brand-accent) !important;
+  box-shadow: 0 0 0 3px rgba(47, 116, 173, 0.16) !important;
+}
+
+/* Normalize legacy red page accents while preserving error/destructive states. */
+.pageTitle h1,
+.pill .num,
+.routeSummary,
+.creator-badge,
+.report-pager a {
+  color: var(--tms-brand-dark) !important;
+}
+
+.report-pager span,
+.dashboard .stat,
+.trip th,
+.head {
+  background: var(--tms-brand) !important;
+  color: #ffffff !important;
+}
+
+.daily-km-dialog {
+  border-top-color: var(--tms-brand) !important;
+}
+
+.routeNumber,
+.routeStartNumber {
+  background: var(--tms-brand) !important;
+}
+
+.poiTextLabel {
+  border-color: var(--tms-brand) !important;
+  color: var(--tms-brand-dark) !important;
+}
+
+.drag-handle {
+  color: var(--tms-brand-dark) !important;
+}
+
+.tms-bus-combo .ui-menu-item-wrapper.ui-state-active {
+  border-color: var(--tms-brand) !important;
+  background: var(--tms-brand) !important;
+  color: #ffffff !important;
+}
+
+.row-placeholder td {
+  background: var(--tms-brand-soft) !important;
+  border-color: var(--tms-brand-accent) !important;
+}
+
+.salute {
+  color: var(--tms-brand-dark) !important;
+}
+
+.ack input {
+  accent-color: var(--tms-brand) !important;
+}
+
+.grid-container,
+.grid-shell,
+.grid-wrap,
+.grid-scroll,
+.table-wrap,
+.tablewrap,
+.table-responsive,
+.user-grid-wrap,
+.results-scroll,
+.ticker-scroll,
+.scroll {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 760px) {
+  .page-shell,
+  .workspace,
+  .wrap,
+  .shell,
+  .content,
+  .container,
+  .card,
+  .panel,
+  .grid-shell {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .page-header,
+  .topbar-inner,
+  .header,
+  .hero,
+  .toolbar,
+  .searchbar,
+  .search-row,
+  .filters,
+  .actions,
+  .button-row,
+  .calendarMonthSelector,
+  .calendarFilters,
+  .calendarActions {
+    flex-wrap: wrap;
+  }
+
+  .grid-wrap,
+  .grid-container,
+  .grid-shell,
+  .grid-scroll,
+  .table-wrap,
+  .tablewrap,
+  .table-responsive,
+  .user-grid-wrap,
+  .results-scroll,
+  .ticker-scroll,
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .modal-card,
+  .popupCard,
+  .popupBox,
+  .mapBox,
+  .crew-search-window,
+  .crew-confirm-card,
+  .call-timing-popup {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 520px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .page-shell,
+  .workspace,
+  .wrap,
+  .content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .card,
+  .panel {
+    padding: 14px;
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2,
+  .form-grid,
+  .field-grid,
+  .permission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

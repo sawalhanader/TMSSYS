@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Data
 Imports Microsoft.Data.SqlClient
 Imports System.Configuration
@@ -917,12 +917,21 @@ Public Class TransportationRoster
                 Using tran As SqlTransaction = con.BeginTransaction(IsolationLevel.Serializable)
                     Try
                         Dim factor As Decimal = 1D
-                        Using patternCmd As New SqlCommand("SELECT PatternName FROM dbo.TransportationWorkPatterns WHERE PatternID=@Pattern AND IsActive=1", con, tran)
+                        Using patternCmd As New SqlCommand("SELECT PatternName, HoursPerDay FROM dbo.TransportationWorkPatterns WHERE PatternID=@Pattern AND IsActive=1", con, tran)
                             patternCmd.Parameters.Add("@Pattern", SqlDbType.Int).Value = patternId
-                            Dim patternName As Object = patternCmd.ExecuteScalar()
-                            If patternName Is Nothing OrElse patternName Is DBNull.Value Then Throw New ApplicationException("Invalid working pattern.")
-                            Dim normalized As String = Convert.ToString(patternName).ToLowerInvariant().Replace("-", "").Replace(" ", "")
-                            If normalized.Contains("12") AndAlso (normalized.Contains("hour") OrElse normalized.Contains("hr")) Then factor = 1.33D
+                            Using pr As SqlDataReader = patternCmd.ExecuteReader()
+                                If Not pr.Read() Then Throw New ApplicationException("Invalid working pattern.")
+                                Dim hoursPerDay As Decimal = 0D
+                                If Not Convert.IsDBNull(pr("HoursPerDay")) Then
+                                    Decimal.TryParse(Convert.ToString(pr("HoursPerDay"), CultureInfo.InvariantCulture), NumberStyles.Number, CultureInfo.InvariantCulture, hoursPerDay)
+                                End If
+                                Dim normalized As String = Convert.ToString(pr("PatternName")).ToLowerInvariant().Replace("-", "").Replace(" ", "")
+                                If hoursPerDay >= 12D OrElse (hoursPerDay <= 0D AndAlso normalized.Contains("12")) Then
+                                    factor = 1.33D
+                                Else
+                                    factor = 1.00D
+                                End If
+                            End Using
                         End Using
                         Using cmd As New SqlCommand("UPDATE dbo.TransportationStaff SET EmployeeName=@EmployeeName,SectionID=@SectionID,PatternID=@PatternID,IsActive=@IsActive,ModifiedDate=GETDATE() WHERE StaffID=@StaffID", con, tran)
                             cmd.Parameters.Add("@EmployeeName", SqlDbType.NVarChar, 150).Value = txtName.Text.Trim()
